@@ -110,3 +110,82 @@
   font-weight: 700;
   white-space: nowrap;
 }
+
+/* Shipped results */
+.shipped-tiles {
+  margin: 12px 0 16px;
+}
+
+.cs-data-table caption {
+  caption-side: bottom;
+  text-align: left;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  padding-top: 8px;
+}
+
+.cs-data-table .was {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* How it shipped */
+.ship-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  border-left: 2px solid var(--color-border);
+}
+
+.ship-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 20px;
+  padding: 0 0 20px 20px;
+}
+
+.ship-step::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 2px solid var(--color-bg-paper);
+}
+
+@media (min-width: 768px) {
+  .ship-step { grid-template-columns: 120px minmax(0, 1fr); }
+}
+
+.ship-when {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-link);
+  padding-top: 2px;
+}
+
+.ship-body .cs-h3 {
+  margin-top: 0;
+}
+
+.ship-body p {
+  color: var(--color-text-primary);
+}
+
+.ship-pr {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.875rem;
+}
+
+/* Mobile before/after: narrow phone screenshots */
+.cs-before-after-mobile {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 560px;
+}

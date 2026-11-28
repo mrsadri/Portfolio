@@ -65,6 +65,7 @@ export const translations: Record<string, string> = {
   'resume.html': 'de/resume.html',
   'contact.html': 'de/contact.html',
   'privacy.html': 'de/datenschutz.html',
+  'case-studies/portfolio-as-a-product.html': 'de/case-studies/portfolio-as-a-product.html',
 };
 
 export function alternateFor(path: string, lang: Lang): { href: string; exists: boolean } {

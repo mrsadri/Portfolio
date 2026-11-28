@@ -326,3 +326,21 @@ a.resume-contact-link:hover {
 .exp-highlight > * {
   min-width: 0;
 }
+
+/* Section titles are real headings now; keep the label look */
+h2.resume-section-title,
+h3.skill-category-title {
+  font-family: var(--font-family);
+  line-height: 1.3;
+}
+
+.exp-about {
+  font-size: 0.875rem;
+  font-style: italic;
+  margin-top: 6px;
+}
+
+.resume-background {
+  margin-top: 16px;
+  font-size: 0.9375rem;
+}

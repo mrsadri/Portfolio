@@ -23,7 +23,9 @@ export interface CaseStudy {
     results: Result[];
     jump: { research: string; solution: string; impact: string };
   };
-  heroImage?: { src: string; alt: string; width: number; height: number };
+  /** German 60-second summary (only for case studies that have a German page) */
+  summaryDe?: CaseStudy['summary'];
+  heroImage?: { src: string; alt: string; altDe?: string; width: number; height: number };
   /** Shown while no hero image exists (dev only) */
   heroTodo?: string;
   next: string; // slug of the next case study
@@ -208,7 +210,22 @@ export const caseStudies: CaseStudy[] = [
       ],
       jump: { research: '#measuring', solution: '#changes', impact: '#results' },
     },
-    heroImage: { src: 'images/portfolio/chart-01-scroll-dropoff.png', alt: 'Chart: scroll drop-off by page. Most desktop readers leave the case studies on the first screen.', width: 1797, height: 1152 },
+    summaryDe: {
+      problem:
+        'Mein Portfolio hat eine Aufgabe: Hiring Manager in der EU sollen mich zu einem Gespräch einladen. In 21 Tagen führten 75 Sitzungen zu 1 Kontaktklick und 1 Lebenslauf-Download.',
+      role: 'Product Owner, Designer, Frontend-Entwickler und Researcher, mit Microsoft Clarity für Heatmaps, Scroll-Maps und Aufzeichnungen.',
+      insight:
+        'Ich hatte ausführliche Fallstudien für Leser mit 10 Minuten geschrieben; meine echten Leser haben etwa eine. Sie kommen über einen Link direkt auf eine Fallstudie, lesen einen Bildschirm und gehen.',
+      decision:
+        'Das Portfolio wie ein Produkt behandeln: zuerst die Messung reparieren, dann Widersprüche und tote Klicks beheben, dann jede Fallstudie mit einer 60-Sekunden-Zusammenfassung und einem klaren nächsten Schritt beginnen.',
+      results: [
+        { value: '1,08', label: 'Seiten pro Sitzung (Ausgangswert)', how: 'Clarity, 7.–28. Nov. 2026, 75 Sitzungen' },
+        { value: '80 %', label: 'verließen Divar vor 10 % (Desktop)', how: 'Clarity-Scroll-Map, 15 Desktop-Aufrufe' },
+        { value: '2 von 75', label: 'Sitzungen mit Kontakt oder Lebenslauf', how: 'Ziel nach dem Redesign: 8 % der Sitzungen' },
+      ],
+      jump: { research: '#measuring', solution: '#changes', impact: '#results' },
+    },
+    heroImage: { src: 'images/portfolio/chart-01-scroll-dropoff.png', alt: 'Chart: scroll drop-off by page. Most desktop readers leave the case studies on the first screen.', altDe: 'Diagramm: Scroll-Abbruch je Seite. Die meisten Desktop-Leser verlassen die Fallstudien auf dem ersten Bildschirm.', width: 1797, height: 1152 },
     de: { tag: 'Produktdenken · Analyse', title: 'Mein Portfolio als Produkt gestaltet', cardStat: '21 Tage Besucherdaten zeigten: Man liest einen Bildschirm und geht. Ich habe die Website für Leser mit 60 Sekunden neu gestaltet.', companyDetail: 'Analyse mit Microsoft Clarity' },
     next: 'divar',
   },

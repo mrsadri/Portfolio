@@ -3,13 +3,18 @@
 import { bySlug } from '../data/caseStudies';
 import { url } from '../site';
 
-interface Props { slug: string }
+import type { Lang } from '../i18n';
+
+interface Props { slug: string; lang?: Lang }
+const { lang = 'en' } = Astro.props;
 const next = bySlug(bySlug(Astro.props.slug).next);
+const label = lang === 'de' ? 'Wenig Zeit? Nächste Fallstudie (Englisch)' : 'Short on time? Next case study';
+const nt = lang === 'de' && next.de ? next.de : next;
 ---
 <aside class="cs-next-inline" aria-label="Next case study">
-  <p class="cs-next-inline-label">Short on time? Next case study</p>
+  <p class="cs-next-inline-label">{label}</p>
   <a href={url(next.href)} class="cs-next-inline-link" data-track="cs_next_midpoint">
-    <span class="cs-next-inline-tag">{next.tag}</span>
-    <span class="cs-next-inline-title">{next.title} →</span>
+    <span class="cs-next-inline-tag">{nt.tag}</span>
+    <span class="cs-next-inline-title">{nt.title} →</span>
   </a>
 </aside>
