@@ -195,3 +195,15 @@ section {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* German runs ~30% longer and has long compound words: hyphenate and allow wrapping */
+html[lang="de"] body {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+html[lang="de"] .btn {
+  white-space: normal;
+  text-align: center;
+}

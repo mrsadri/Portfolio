@@ -13,6 +13,8 @@ import Footer from '../components/Footer.astro';
 import ContactModal from '../components/ContactModal.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { absUrl, url, CLARITY_ID } from '../site';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import { ui, alternateFor, type Lang } from '../i18n';
 
 interface Props {
@@ -51,6 +53,10 @@ const ogImage = absUrl('images/og-image.png');
   {!noindex && dePath !== null && <link rel="alternate" hreflang="de" href={absUrl(dePath)} />}
   {!noindex && enPath !== null && <link rel="alternate" hreflang="x-default" href={absUrl(enPath)} />}
 
+  <!-- Preload the two main fonts so text doesn't reflow after first paint -->
+  <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href={frauncesLatin} crossorigin />
+
   <link rel="icon" type="image/svg+xml" href={url('images/favicon.svg')} />
   <link rel="icon" type="image/png" sizes="32x32" href={url('images/favicon-32x32.png')} />
   <link rel="icon" type="image/png" sizes="16x16" href={url('images/favicon-16x16.png')} />
@@ -84,6 +90,10 @@ const ogImage = absUrl('images/og-image.png');
         mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       document.documentElement.setAttribute('data-theme', mode);
+      try {
+        var c = localStorage.getItem('clarity-consent');
+        if (c === 'granted' || c === 'denied') document.documentElement.setAttribute('data-consent', c);
+      } catch (e) {}
     })();
   </script>
 

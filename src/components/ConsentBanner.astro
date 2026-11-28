@@ -8,7 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 ---
-<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookies" hidden>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookies">
   <p>
     {t.consentText}
     <a href={url(lang === 'de' ? 'de/datenschutz.html' : 'privacy.html')}>{t.consentMore}</a>
@@ -33,11 +33,8 @@ const t = ui[lang];
   let stored: string | null = null;
   try { stored = localStorage.getItem(KEY); } catch {}
 
-  if (stored === 'granted' || stored === 'denied') {
-    signal(stored);
-  } else if (banner) {
-    banner.hidden = false;
-  }
+  // The banner is in the page from the first paint (no layout shift); CSS hides it once a choice exists.
+  if (stored === 'granted' || stored === 'denied') signal(stored);
 
   banner?.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-consent]');
@@ -45,6 +42,6 @@ const t = ui[lang];
     const value = btn.dataset.consent as string;
     try { localStorage.setItem(KEY, value); } catch {}
     signal(value);
-    banner.hidden = true;
+    document.documentElement.setAttribute('data-consent', value);
   });
 </script>

@@ -1,0 +1,15 @@
+---
+// Content Masih still needs to provide. Visible as a yellow box in `npm run dev` only;
+// in the production build it renders nothing, so visitors never see it.
+// Find them all with: npm run check:todos
+interface Props { note: string; ratio?: string; inline?: boolean }
+const { note, ratio = '4 / 3', inline = false } = Astro.props;
+const show = import.meta.env.DEV;
+if (!show) console.warn(`[placeholder] TODO(masih): ${note}`);
+---
+{show && (
+  <div class:list={['todo-placeholder', { 'todo-placeholder-inline': inline }]} style={inline ? undefined : `aspect-ratio:${ratio}`}>
+    <strong>TODO(masih)</strong>
+    <span>{note}</span>
+  </div>
+)}

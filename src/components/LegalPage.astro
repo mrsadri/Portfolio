@@ -1,0 +1,13 @@
+---
+import Placeholder from './Placeholder.astro';
+interface Props { title: string; updated: string; todo?: string }
+const { title, updated, todo } = Astro.props;
+---
+<section class="legal-page">
+  <div class="container legal-container">
+    <h1>{title}</h1>
+    <p class="legal-updated">{updated}</p>
+    {todo && <Placeholder note={todo} inline />}
+    <slot />
+  </div>
+</section>

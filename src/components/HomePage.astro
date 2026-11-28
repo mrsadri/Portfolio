@@ -1,0 +1,239 @@
+---
+// Home page body, shared by / (English) and /de/ (German).
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import Placeholder from './Placeholder.astro';
+import { home } from '../data/home';
+import { caseStudies, bySlug } from '../data/caseStudies';
+import { testimonials } from '../data/testimonials';
+import { url, EMAIL } from '../site';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang];
+const metricSlugs = ['divar', 'morph', 'setare-yek', null] as const;
+const featured = ['divar', 'setare-yek', 'morph'].map(bySlug);
+const more = ['portfolio', 'setare-aval', 'bimebazar'].map(bySlug);
+const card = (slug: string) => {
+  const cs = bySlug(slug);
+  return lang === 'de' && cs.de ? { ...cs, ...cs.de } : cs;
+};
+// Recap text for the modal (one source: src/data/caseStudies.ts)
+const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
+---
+<!-- HERO -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow fade-up">{t.eyebrow}</p>
+        <h1 class="hero-name fade-up delay-1">Masih Sadri</h1>
+        <p class="hero-title fade-up delay-2">{t.role}</p>
+        <p class="hero-subtitle fade-up delay-3">{t.subtitle}</p>
+        <div class="hero-tags fade-up delay-4">
+          {t.tags.map((tag) => (
+            <a class="hero-tag" href={url(bySlug(tag.slug).href)} data-track={`hero_tag_${tag.slug}`}>{tag.label}</a>
+          ))}
+        </div>
+        <div class="hero-ctas fade-up delay-5">
+          <a href="#section-case-studies" class="btn btn-primary" data-track="hero_see_work">{t.ctaWork}</a>
+          <a href={url(lang === 'de' ? 'de/resume.html' : 'resume.html')} class="btn btn-outlined" data-track="hero_resume">{t.ctaResume}</a>
+        </div>
+      </div>
+      <div class="hero-portrait-wrap fade-in delay-2">
+        <div class="hero-portrait-frame">
+          <Img src="images/masih-sadri-profile.jpeg" alt={t.portraitAlt} class="hero-portrait" width={336} height={336} loading="eager" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS: each number links to its proof -->
+<section class="metrics-section">
+  <div class="container">
+    <div class="metrics-grid">
+      {t.metrics.map((m, i) => {
+        const slug = metricSlugs[i];
+        return slug ? (
+          <a class={`stat-card fade-up delay-${i}`} href={url(bySlug(slug).href)} data-track={`metric_${slug}`}>
+            <div class="stat-value">{m.value}</div>
+            <div class="stat-label">{m.label}</div>
+            <div class="stat-desc">{m.desc}</div>
+            <span class="stat-link-hint">{t.readCase}</span>
+          </a>
+        ) : (
+          <div class={`stat-card fade-up delay-${i}`}>
+            <div class="stat-value">{m.value}</div>
+            <div class="stat-label">{m.label}</div>
+            <div class="stat-desc">{m.desc}</div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES: moved up, straight after the proof numbers -->
+<section id="section-case-studies" class="case-studies-section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <p class="eyebrow">{t.workEyebrow}</p>
+      <h2>{t.workTitle}</h2>
+      <p>{t.workSub}</p>
+      {t.workNote && <p class="work-note" lang="de">{t.workNote}</p>}
+    </div>
+    <div class="cs-grid">
+      {featured.map((cs, i) => {
+        const c = card(cs.slug);
+        return (
+          <article class:list={['case-study-card', 'fade-up', `delay-${i}`, { featured: i === 0, 'has-thumb': !!cs.heroImage }]}>
+            {cs.heroImage ? (
+              <div class="cs-thumb">
+                <Img src={cs.heroImage.src} alt="" width={cs.heroImage.width} height={cs.heroImage.height} sizes="(min-width: 1024px) 380px, 100vw" />
+              </div>
+            ) : (
+              <>
+                <Placeholder note={`Card thumbnail for ${cs.company}: 1600×1000 px, NDA-safe. Add heroImage for "${cs.slug}" in src/data/caseStudies.ts. Until then the card shows its headline result.`} ratio="16 / 10" />
+                {cs.summary && (
+                  <div class="cs-thumb cs-thumb-stat" aria-hidden="true">
+                    <span class="cs-thumb-value">{lang === 'de' && cs.de ? cs.de.thumbValue : cs.summary.results[0].value}</span>
+                    <span class="cs-thumb-label">{lang === 'de' && cs.de ? cs.de.thumbLabel : cs.summary.results[0].label}</span>
+                  </div>
+                )}
+              </>
+            )}
+            <div class="cs-tag">{c.tag}</div>
+            <h3 class="cs-title">{c.title}</h3>
+            <div class="cs-platform">{cs.company} <span class="cs-platform-detail">· {c.companyDetail}</span></div>
+            <p class="cs-stat">{c.cardStat}</p>
+            <div class="cs-footer">
+              {cs.readTime && <span class="reading-time"><Icon name="clock" /> {lang === 'de' ? cs.readTime.replace('min read', 'Min. (EN)') : cs.readTime}</span>}
+              <button type="button" class="btn btn-outlined btn-sm" data-recap={cs.slug}>{t.recap}</button>
+              <a href={url(cs.href)} class="btn btn-primary btn-sm cs-card-link" hreflang="en">{t.viewCase}</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="more-work fade-up">
+      <h3 class="more-work-title">{t.moreWork}</h3>
+      <ul class="more-work-list">
+        {more.map((cs) => {
+          const c = card(cs.slug);
+          return (
+            <li class="more-work-item">
+              <div>
+                <span class="more-work-tag">{c.tag} · {cs.company}</span>
+                {cs.status === 'published' ? (
+                  <a href={url(cs.href)} class="more-work-link" hreflang="en">{c.title} →</a>
+                ) : (
+                  <span class="more-work-link more-work-nda">{c.title}</span>
+                )}
+                <p class="more-work-desc">{c.cardStat}</p>
+              </div>
+              {cs.status === 'nda' ? (
+                <span class="cs-locked-badge"><Icon name="lock-fill" /> {t.nda}</span>
+              ) : null}
+              <button type="button" class="btn btn-outlined btn-sm" data-recap={cs.slug}>{t.recap}</button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK + HIRING IN GERMANY -->
+<section class="why-hire-section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <p class="eyebrow">{t.howEyebrow}</p>
+      <h2>{t.howTitle}</h2>
+    </div>
+    <div class="why-hire-grid">
+      <div class="differentiators-grid" style="grid-template-columns: 1fr">
+        {t.how.map((h, i) => (
+          <div class={`differentiator-card fade-up delay-${i}`}>
+            <h3 class="differentiator-title">{h.title}</h3>
+            <p>{h.text}</p>
+          </div>
+        ))}
+      </div>
+      <aside class="why-hire-sidebar">
+        <div class="looking-for-card germany-card fade-up">
+          <h3>{t.germanyTitle}</h3>
+          <dl class="germany-list">
+            {t.germanyItems.map((g) => (
+              <div><dt>{g.label}</dt><dd>{g.value}</dd></div>
+            ))}
+          </dl>
+          <Placeholder note={t.germanyTodo} inline />
+          <a href={`mailto:${EMAIL}`} class="btn btn-primary" data-track="germany_email">{t.germanyCta}</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS: scroll-snap row, no autoplay -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <h2>{t.testimonialsTitle}</h2>
+      <p>{t.testimonialsSub}</p>
+      {t.testimonialsNote && <p class="work-note">{t.testimonialsNote}</p>}
+    </div>
+    <div class="testimonial-scroller" id="testimonial-scroller" tabindex="0" aria-label={t.testimonialsTitle}>
+      {testimonials.map((q) => (
+        <figure class="testimonial-card" lang="en">
+          <blockquote class="testimonial-quote">{q.quote}</blockquote>
+          <figcaption class="testimonial-author">
+            <Img src={q.image} alt="" class="testimonial-avatar" width={44} height={44} />
+            <div>
+              <div class="testimonial-author-name">{q.name}</div>
+              <div class="testimonial-author-role">{q.role}</div>
+              <div class="testimonial-relation">{q.relation}</div>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" type="button" data-scroll="-1" aria-label={t.prev} aria-controls="testimonial-scroller"><Icon name="chevron-left" /></button>
+      <button class="carousel-btn" type="button" data-scroll="1" aria-label={t.next} aria-controls="testimonial-scroller"><Icon name="chevron-right" /></button>
+    </div>
+  </div>
+</section>
+
+<!-- LET'S TALK -->
+<section id="section-contact" class="lets-talk">
+  <div class="container">
+    <div class="lets-talk-inner fade-up">
+      <p class="eyebrow" style="text-align:center;margin-bottom:12px">{t.talkEyebrow}</p>
+      <h2>{t.talkTitle}</h2>
+      <p>{t.talkText}</p>
+      <div class="lets-talk-actions">
+        <a href={`mailto:${EMAIL}`} class="btn btn-primary"><Icon name="envelope" /> {t.talkEmail}</a>
+        <a href={url('Masih-Sadri-Resume.pdf')} class="btn btn-outlined" download><Icon name="download" /> {t.talkResume}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECAP MODAL -->
+<dialog id="recap-modal" class="recap-dialog" aria-labelledby="recap-headline" lang="en">
+  <div class="modal">
+    <div class="modal-header">
+      <p id="recap-headline" class="modal-headline"></p>
+      <button type="button" class="modal-close" data-close aria-label="Close recap"><Icon name="x-lg" /></button>
+    </div>
+    <div class="modal-body">
+      <ul id="recap-bullets" class="modal-bullets"></ul>
+      <a id="recap-link" class="btn btn-primary btn-sm" href="#" hidden>{t.viewCase}</a>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="recap-data" set:html={JSON.stringify({ recaps, hrefs: Object.fromEntries(caseStudies.filter((c) => c.status === 'published').map((c) => [c.slug, url(c.href)])) })} />

@@ -332,3 +332,10 @@
   .lets-talk h2 { font-size: 1.5rem; }
   .lets-talk-actions { flex-direction: column; align-items: center; }
 }
+
+/* Resume link in the header stands out a little */
+.nav-link-resume {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+}

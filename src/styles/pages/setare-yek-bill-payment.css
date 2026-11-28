@@ -18,7 +18,7 @@
       flex-shrink: 0;
       width: 32px;
     }
-    .learning-item h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+    .learning-item h5, .learning-item .h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
     .learning-item p  { font-size: 0.875rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
 
     /* ── Refined solution list ── */
@@ -43,7 +43,7 @@
       font-size: 1.125rem;
       flex-shrink: 0;
     }
-    .refined-item h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+    .refined-item h5, .refined-item .h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
     .refined-item p  { font-size: 0.8375rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
 
     /* ── Issue categories (root cause analysis) ── */
@@ -52,7 +52,7 @@
       padding: 10px 0 10px 16px;
       margin-bottom: 14px;
     }
-    .issue-category h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
+    .issue-category h5, .issue-category .h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
     .issue-category ul { margin: 0; padding-left: 18px; }
     .issue-category li { font-size: 0.8375rem; color: var(--color-text-secondary); margin-bottom: 3px; }
 
@@ -168,7 +168,7 @@
       padding: 18px 20px;
       margin-bottom: 12px;
     }
-    .growth-feature-card h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
+    .growth-feature-card h5, .growth-feature-card .h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
     .growth-feature-card p  { font-size: 0.8375rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
     .growth-feature-label {
       font-size: 0.6875rem;

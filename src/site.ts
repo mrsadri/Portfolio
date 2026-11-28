@@ -16,3 +16,15 @@ export function url(path = ''): string {
 export function absUrl(path = ''): string {
   return SITE_URL + path.replace(/^\//, '');
 }
+
+/**
+ * Legal details for the privacy notice and the German Impressum.
+ * TODO(masih): fill in a postal (ladungsfähige) address. Until `address` is set, the Impressum
+ * page is not linked in the footer and is hidden from search engines.
+ * Have the texts checked (e.g. with the e-recht24 generator or a lawyer); they are not legal advice.
+ */
+export const LEGAL = {
+  name: 'Masih Sadri',
+  address: null as string | null, // e.g. 'Musterstraße 1, 10115 Berlin, Deutschland'
+  email: EMAIL,
+};

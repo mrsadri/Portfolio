@@ -1,5 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CaseSummary from '../../components/CaseSummary.astro';
+import CaseHeroVisual from '../../components/CaseHeroVisual.astro';
+import NextCase from '../../components/NextCase.astro';
+import NextStepBar from '../../components/NextStepBar.astro';
 import Icon from '../../components/Icon.astro';
 import '../../styles/case-study.css';
 import '../../styles/pages/setare-yek-bill-payment.css';
@@ -9,7 +13,8 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
     <!-- OVERVIEW -->
     <section class="cs-overview" style="padding-bottom:0">
-      <div class="container">
+      <div class="container cs-hero-grid">
+        <div class="cs-hero-text">
         <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study · Product Design &amp; Growth</p>
         <h1 class="cs-overview-title fade-up delay-1">From 6% to 47%: Turning a Failing Feature Into Core Value</h1>
         <p class="cs-overview-subtitle fade-up delay-2">How I redesigned the SetareYek bill payment flow to grow market share 6%→47% in 4.5 months</p>
@@ -52,8 +57,13 @@ import '../../styles/pages/setare-yek-bill-payment.css';
           </div>
         </div>
 
+        </div>
+        <CaseHeroVisual slug="setare-yek" />
       </div>
     </section>
+
+    <!-- 60-SECOND SUMMARY -->
+    <CaseSummary slug="setare-yek" />
 
     <!-- BODY -->
     <section style="background:var(--color-bg-paper);border-top:1px solid var(--color-divider)">
@@ -85,7 +95,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- CHALLENGE -->
             <div id="challenge" class="cs-section fade-up">
-              <div class="cs-section-title">The Problem</div>
+              <h2 class="cs-section-title">The Problem</h2>
               <p class="cs-section-summary">Bill payment was underused. Users had the feature but avoided it, choosing to pay through banks, ATMs, or external apps instead.</p>
               <div class="cs-body">
                 <p>Baseline market share: <strong>6% of bill payment volume</strong>, measured internally against other SetareYek payment categories.</p>
@@ -104,8 +114,9 @@ import '../../styles/pages/setare-yek-bill-payment.css';
             </div>
 
             <!-- CONTEXT -->
-            <div id="context" class="cs-section fade-up">
-              <div class="cs-section-title">About SetareYek</div>
+            <details id="context" class="cs-section cs-about fade-up">
+              <summary>About SetareYek: background</summary>
+              <h2 class="cs-section-title">About SetareYek</h2>
               <p class="cs-section-summary">SetareYek is the main consumer fintech app of Setare Aval Co., the payment subsidiary of IR-MCI, Iran's largest mobile telecom.</p>
               <div class="cs-metrics-row">
                 <div class="cs-metric-card">
@@ -123,11 +134,11 @@ import '../../styles/pages/setare-yek-bill-payment.css';
                 <p><strong>The opportunity:</strong> Bill payment is a high-frequency, high-stress task every household faces monthly. If we could own it inside the app, we'd become indispensable.</p>
                 <p><strong>The problem:</strong> The feature existed. Almost nobody used it.</p>
               </div>
-            </div>
+            </details>
 
             <!-- SUCCESS METRICS -->
             <div id="metrics" class="cs-section fade-up">
-              <div class="cs-section-title">Success Metrics</div>
+              <h2 class="cs-section-title">Success Metrics</h2>
               <p class="cs-section-summary">North star and non-negotiable guardrails defined before a single wireframe.</p>
               <div class="cs-body">
                 <p><strong>North star:</strong> % of total SetareYek internal payment volume going through in-app bill payment, vs. other payment categories.</p>
@@ -145,34 +156,34 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- CONSTRAINTS -->
             <div id="constraints" class="cs-section fade-up">
-              <div class="cs-section-title">Constraints &amp; Tradeoffs</div>
+              <h2 class="cs-section-title">Constraints &amp; Tradeoffs</h2>
               <p class="cs-section-summary">Four constraints shaped every design decision in this project.</p>
               <div class="learnings-list">
                 <div class="learning-item">
                   <span class="learning-num">1</span>
                   <div>
-                    <h5>Government-regulated payment codes</h5>
+                    <h3 class="h5">Government-regulated payment codes</h3>
                     <p>I couldn't change the 29 digits users had to enter, since that was set by national infrastructure. I had to design <em>around</em> the constraint, not eliminate it. Solution: enter once, store, refresh automatically.</p>
                   </div>
                 </div>
                 <div class="learning-item">
                   <span class="learning-num">2</span>
                   <div>
-                    <h5>Trust gap with landlords</h5>
+                    <h3 class="h5">Trust gap with landlords</h3>
                     <p>Landlords are non-users of the app, but they're gatekeepers of whether tenants can use the feature. Any digital receipt had to be verifiable by someone who'd never installed SetareYek.</p>
                   </div>
                 </div>
                 <div class="learning-item">
                   <span class="learning-num">3</span>
                   <div>
-                    <h5>Loss of administrative paper</h5>
+                    <h3 class="h5">Loss of administrative paper</h3>
                     <p>Killing the paper bill created real-world problems for users (property sales, ADSL registration). The design had to make the digital version <em>more</em> useful than paper, not just equivalent.</p>
                   </div>
                 </div>
                 <div class="learning-item">
                   <span class="learning-num">4</span>
                   <div>
-                    <h5>3 iterations only</h5>
+                    <h3 class="h5">3 iterations only</h3>
                     <p>Each iteration cost roughly 2–3 weeks of dev queue time. I couldn't afford more than three swings before the strategic window closed. This made the Iteration 1 failure especially costly.</p>
                   </div>
                 </div>
@@ -181,7 +192,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- DISCOVERY -->
             <div id="discovery" class="cs-section fade-up">
-              <div class="cs-section-title">Discovery: 6 Frustrations, Not 1</div>
+              <h2 class="cs-section-title">Discovery: 6 Frustrations, Not 1</h2>
               <p class="cs-section-summary">I started expecting to find one main blocker. What I found was structural.</p>
               <div class="cs-body">
                 <p>I ran in-depth interviews with building managers, heads of households, and everyday users, combined with session recordings, drop-off analysis, and contextual inquiry. That meant observing bill payment in real contexts, including a building manager's physical notebook.</p>
@@ -246,7 +257,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- REFRAME -->
             <div id="reframe" class="cs-section fade-up">
-              <div class="cs-section-title">The Strategic Reframe</div>
+              <h2 class="cs-section-title">The Strategic Reframe</h2>
               <p class="cs-section-summary">The lift came from this reframe, not from the visual design.</p>
               <div class="cs-highlights">
                 <div class="cs-highlight" style="font-size:1.125rem;font-weight:700;line-height:1.6">Bill payment couldn't be designed as a faster button. It had to be designed as an <strong>inventory system</strong>: a place where users' bills lived, updated themselves, and could be paid, shared, and referenced over time.</div>
@@ -263,8 +274,10 @@ import '../../styles/pages/setare-yek-bill-payment.css';
             </div>
 
             <!-- ITERATION 1 -->
+            <NextCase slug="setare-yek" />
+
             <div id="iter1" class="cs-section fade-up">
-              <div class="cs-section-title">Iteration 1: The Latency Assumption I Missed</div>
+              <h2 class="cs-section-title">Iteration 1: The Latency Assumption I Missed</h2>
               <p class="cs-section-summary">I designed iteration 1 in 5 days after 14 days of research. Live for ~24 hours before rollback.</p>
               <div class="cs-body">
                 <p>The core idea: a list of bill cards, each showing the current bill price prominently with a "Pay Now" button. Click → pay. Minimal friction.</p>
@@ -281,7 +294,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
               <p class="cs-sub-title">What went wrong</p>
               <div class="issue-category" style="border-left-color:#e03131">
-                <h5>The latency assumption</h5>
+                <h3 class="h5">The latency assumption</h3>
                 <ul>
                   <li>Building a list of bill cards with live price data required fetching the current price for every bill on every list render</li>
                   <li>At scale, this took noticeable time, so the list either loaded slowly or partially</li>
@@ -289,7 +302,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
                 </ul>
               </div>
               <div class="issue-category" style="border-left-color:#f76707">
-                <h5>How I detected it</h5>
+                <h3 class="h5">How I detected it</h3>
                 <ul>
                   <li>The DevOps team identified the bill payment volume drop ~24 hours after launch and flagged it to PM Ali</li>
                   <li>Not fast by my standards now, but fast enough to roll back before the damage compounded</li>
@@ -308,27 +321,27 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- ITERATION 2 -->
             <div id="iter2" class="cs-section fade-up">
-              <div class="cs-section-title">Iteration 2: Three Days to Fix</div>
+              <h2 class="cs-section-title">Iteration 2: Three Days to Fix</h2>
               <p class="cs-section-summary">Three architectural changes. Design completed in 3 days; full iteration shipped after standard dev cycle.</p>
               <div class="refined-list">
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="hand-index" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>"Update Price" instead of "Pay Now" on cards</h5>
+                    <h3 class="h5">"Update Price" instead of "Pay Now" on cards</h3>
                     <p>The card no longer pretended to have live data. Each card showed the saved bill identifier; the price loaded only when the user explicitly tapped "Update Price." This pushed the cost from list-render time to user-initiated action: predictable, controllable, and feedback-clear.</p>
                   </div>
                 </div>
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="hourglass-split" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>Loading states everywhere</h5>
+                    <h3 class="h5">Loading states everywhere</h3>
                     <p>Both the list view and individual cards now had explicit loading states. No more empty screens that looked broken. Users always knew the app was working.</p>
                   </div>
                 </div>
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="archive" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>Saved bill inventory as the core mental model</h5>
+                    <h3 class="h5">Saved bill inventory as the core mental model</h3>
                     <p>Users entered the 29 digits <em>once</em>, named the bill (e.g. "Apartment electricity"), and from then on the bill lived in their inventory. Update price → pay → keep history. The inventory system concept fully implemented.</p>
                   </div>
                 </div>
@@ -338,7 +351,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- ITERATION 3 -->
             <div id="iter3" class="cs-section fade-up">
-              <div class="cs-section-title">Iteration 3: Full Solution + Two Growth Features</div>
+              <h2 class="cs-section-title">Iteration 3: Full Solution + Two Growth Features</h2>
               <p class="cs-section-summary">With the inventory architecture stable, I addressed the remaining 4 frustrations, and proposed two growth features that weren't in the PM's brief.</p>
 
               <p class="cs-sub-title">Solving the remaining 4 frustrations</p>
@@ -346,28 +359,28 @@ import '../../styles/pages/setare-yek-bill-payment.css';
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="share" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>Receipt sharing for landlords</h5>
+                    <h3 class="h5">Receipt sharing for landlords</h3>
                     <p>Users could share digital receipts directly. I wrote in-receipt verification instructions so landlords, who are non-app users, could verify authenticity through Setare Aval's public verification page. Solved frustrations #2 and #5 simultaneously: digital receipts now had administrative weight.</p>
                   </div>
                 </div>
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="sort-down" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>Time-ordered bill list</h5>
+                    <h3 class="h5">Time-ordered bill list</h3>
                     <p>Bills sorted by time-to-pay, with the most urgent on top. Solved frustration #4 (forgetting to pay on time).</p>
                   </div>
                 </div>
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="clock-history" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>Full payment history</h5>
+                    <h3 class="h5">Full payment history</h3>
                     <p>Every paid bill stayed in a searchable history view. Solved frustration #6 (no record of what was paid and when).</p>
                   </div>
                 </div>
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="bookmark-check" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>Persistent bill identifiers</h5>
+                    <h3 class="h5">Persistent bill identifiers</h3>
                     <p>Once entered, the 13- and 16-digit codes never had to be re-entered, since they were tied permanently to that named bill in inventory. Solved frustration #1 at the structural level.</p>
                   </div>
                 </div>
@@ -503,13 +516,13 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
               <div class="growth-feature-card">
                 <div class="growth-feature-label">Feature A</div>
-                <h5>Family package visibility</h5>
+                <h3 class="h5">Family package visibility</h3>
                 <p>Research showed that many bill-payers purchased internet packages and top-ups <em>on behalf of</em> family members. The pain: they didn't know when a family member's package would expire, so renewals were late or guesswork. I designed a view showing how much of each purchased package remained, visible to the buyer, not just the recipient. This turned a one-off transaction into a recurring relationship.</p>
               </div>
 
               <div class="growth-feature-card">
                 <div class="growth-feature-label">Feature B: Auto-referral via gift payment</div>
-                <h5>Pay on behalf of → auto-invite recipient</h5>
+                <h3 class="h5">Pay on behalf of → auto-invite recipient</h3>
                 <p>Extended Feature A: users could pay phone bills <em>on behalf of</em> parents, friends, or family. After a successful gift payment, the app auto-invited the recipient to download SetareYek with a referral code tied to the gift transaction.</p>
               </div>
 
@@ -530,7 +543,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- USABILITY TESTING -->
             <div id="testing" class="cs-section fade-up">
-              <div class="cs-section-title">Usability Testing</div>
+              <h2 class="cs-section-title">Usability Testing</h2>
               <p class="cs-section-summary">After iteration 3 design but before development, I ran 2 weeks of usability testing solo, the safeguard iteration 1 skipped.</p>
               <div class="cs-body">
                 <p><strong>Format:</strong> Mixed. Moderated sessions for the core flows (inventory creation, bill update + payment, receipt sharing) and unmoderated tasks for the discovery flows (history search, family package view).</p>
@@ -550,7 +563,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- IMPACT -->
             <div id="impact" class="cs-section fade-up">
-              <div class="cs-section-title">The Impact</div>
+              <h2 class="cs-section-title">The Impact</h2>
               <p class="cs-section-summary">Bill payment went from being SetareYek's smallest payment line to being the largest in volume.</p>
               <div class="impact-cards-row">
                 <div class="impact-big-card">
@@ -584,26 +597,26 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- WHAT I'D DO DIFFERENTLY -->
             <div id="differently" class="cs-section fade-up">
-              <div class="cs-section-title">What I'd Do Differently</div>
+              <h2 class="cs-section-title">What I'd Do Differently</h2>
               <div class="refined-list">
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="wifi" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>Model latency as a design dimension from the start</h5>
+                    <h3 class="h5">Model latency as a design dimension from the start</h3>
                     <p>I designed for the ideal data state, not the real one. I now treat "what does this look like at the slowest acceptable network speed?" as a required design exercise, not a technical handoff question. Iteration 1 would not have broken in production.</p>
                   </div>
                 </div>
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="diagram-2" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>Run a smaller pilot before full rollout</h5>
+                    <h3 class="h5">Run a smaller pilot before full rollout</h3>
                     <p>Iteration 1 went to 100% of users at launch. If I'd run it on a 5% cohort first, the price-fetch cost would have shown up the same way but with much less business damage and a faster rollback.</p>
                   </div>
                 </div>
                 <div class="refined-item">
                   <div class="refined-icon"><Icon name="bar-chart-line" style="color:var(--color-primary)" /></div>
                   <div>
-                    <h5>Build the measurement dashboard before iteration 1 ships, not after</h5>
+                    <h3 class="h5">Build the measurement dashboard before iteration 1 ships, not after</h3>
                     <p>We caught the 24-hour drop because DevOps was watching infrastructure metrics, not because I'd instrumented the design for measurement. A senior designer owns the measurement framework as part of the design, not as a post-launch ask.</p>
                   </div>
                 </div>
@@ -612,40 +625,40 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
             <!-- LEARNINGS -->
             <div id="learnings" class="cs-section fade-up">
-              <div class="cs-section-title">Key Learnings</div>
+              <h2 class="cs-section-title">Key Learnings</h2>
               <div class="learnings-list">
                 <div class="learning-item">
                   <span class="learning-num">1</span>
                   <div>
-                    <h5>Reframe before you redesign</h5>
+                    <h3 class="h5">Reframe before you redesign</h3>
                     <p>I came in expecting "make payment faster." The real solution was "build an inventory system." That reframe, not the visual design, is what drove the 6%→47% lift.</p>
                   </div>
                 </div>
                 <div class="learning-item">
                   <span class="learning-num">2</span>
                   <div>
-                    <h5>Design doesn't exist in isolation</h5>
+                    <h3 class="h5">Design doesn't exist in isolation</h3>
                     <p>Even perfect UX fails without technical performance. Latency is a design dimension. The 24-hour rollback was a direct consequence of not treating it as one.</p>
                   </div>
                 </div>
                 <div class="learning-item">
                   <span class="learning-num">3</span>
                   <div>
-                    <h5>Emotional needs are functional needs</h5>
+                    <h3 class="h5">Emotional needs are functional needs</h3>
                     <p>The receipt wasn't decoration; it was the entire value proposition. A landlord who can't verify a digital payment doesn't accept it. Design the full trust chain, not just the flow.</p>
                   </div>
                 </div>
                 <div class="learning-item">
                   <span class="learning-num">4</span>
                   <div>
-                    <h5>Failure can be your most valuable data</h5>
+                    <h3 class="h5">Failure can be your most valuable data</h3>
                     <p>Owning the iteration 1 rollback without defending it, redesigning in 3 days, and using the failure to set testing standards: that was the senior move. The fast rollback mattered more than the fast launch.</p>
                   </div>
                 </div>
                 <div class="learning-item">
                   <span class="learning-num">5</span>
                   <div>
-                    <h5>The brief is the floor, not the ceiling</h5>
+                    <h3 class="h5">The brief is the floor, not the ceiling</h3>
                     <p>Family package visibility and auto-referral were my proposals, not the PM's. Both shipped. Auto-referral acquired ~20K active users. Discovery work pays for itself when you use it to see beyond the brief.</p>
                   </div>
                 </div>
@@ -681,13 +694,13 @@ import '../../styles/pages/setare-yek-bill-payment.css';
         <div class="cs-related-grid">
           <a href="divar-secure-call.html" class="cs-related-card">
             <div class="cs-related-card-tag">Trust &amp; Safety</div>
-            <h4>The Story of Reducing Harassment by 60% on Divar</h4>
+            <h3 class="h4">The Story of Reducing Harassment by 60% on Divar</h3>
             <p>We reduced harassment reports by 60% by building a proxy number system that still protects 1.2M weekly users in Iran's largest marketplace.</p>
             <span class="cs-related-card-link">Read the case study →</span>
           </a>
           <a href="setare-aval-engagement.html" class="cs-related-card">
             <div class="cs-related-card-tag">Retention &amp; Growth</div>
-            <h4>Turning One-Time Visitors into Lifelong Customers at Setare Aval</h4>
+            <h3 class="h4">Turning One-Time Visitors into Lifelong Customers at Setare Aval</h3>
             <p>Re-architected lifecycle journeys that doubled retained revenue and converted referral cohorts into 60k+ daily active users.</p>
             <span class="cs-related-card-link">Read the case study →</span>
           </a>
@@ -716,4 +729,5 @@ import '../../styles/pages/setare-yek-bill-payment.css';
     import '../../scripts/case-study.js';
     import '../../scripts/code-blocks.js';
   </script>
+  <NextStepBar slug="setare-yek" />
 </Base>

@@ -1,0 +1,126 @@
+---
+// Contact page body, shared by /contact.html and /de/contact.html.
+// Employers first (email, LinkedIn), mentorship further down.
+import Icon from './Icon.astro';
+import Placeholder from './Placeholder.astro';
+import { url, EMAIL, LINKEDIN, TELEGRAM, GITHUB } from '../site';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// TODO(masih): paste a working booking link (zeeg, Calendly, cal.com). The old zeeg.me pages return 404.
+// While it is null, the booking buttons open an email with a subject line instead.
+const BOOKING_URL: string | null = null;
+
+const text = {
+  en: {
+    eyebrow: 'Contact',
+    title: "Let's talk about your team",
+    desc: "I'm looking for a Senior Product Designer role in fintech, marketplace or SaaS, focused on trust, safety or conversion. Relocating to Germany; also open to Austria and the wider EU.",
+    hiringTitle: 'Hiring? The fastest ways to reach me',
+    methods: [
+      { icon: 'envelope-fill', title: 'Email', desc: 'Best for roles and interview requests. I reply within 24–48 hours.', href: `mailto:${EMAIL}?subject=Senior%20Product%20Designer%20role`, action: EMAIL, external: false },
+      { icon: 'linkedin', title: 'LinkedIn', desc: 'Connect or send a message.', href: LINKEDIN, action: 'View profile', external: true },
+      { icon: 'file-earmark-pdf', title: 'CV (PDF)', desc: 'One page, in English.', href: url('Masih-Sadri-Resume.pdf'), action: 'Download CV', external: false },
+      { icon: 'telegram', title: 'Telegram', desc: 'For a quick chat.', href: TELEGRAM, action: 'Message on Telegram', external: true },
+    ],
+    callTitle: 'Prefer a call?',
+    callDesc: 'Book a 20-minute intro call and we can see whether there is a fit.',
+    callCta: BOOKING_URL ? 'Choose a time' : 'Email to book a call',
+    callMail: 'Intro%20call',
+    mentorEyebrow: 'For designers',
+    mentorTitle: 'Mentorship and portfolio reviews',
+    mentorDesc: "I've mentored 200+ designers. If you're a designer looking for guidance, I'm happy to help.",
+    mentorCards: [
+      { duration: '20 min', title: 'Career talk (free)', desc: 'We talk about career paths and work experience. To confirm, please donate $1 to a charity of your choice.', mail: 'Career%20talk' },
+      { duration: '75 min', title: 'Design mentorship', desc: 'Weekly sessions to grow your UX/UI skills: portfolio reviews, critique and career advice.', mail: 'Design%20mentorship' },
+    ],
+    mentorCta: BOOKING_URL ? 'Choose a time' : 'Email to book',
+    github: 'Code and side projects on GitHub',
+  },
+  de: {
+    eyebrow: 'Kontakt',
+    title: 'Sprechen wir über Ihr Team',
+    desc: 'Ich suche eine Stelle als Senior Product Designer in Fintech, auf Marktplätzen oder im SaaS-Bereich, mit Fokus auf Trust & Safety oder Conversion. Umzug nach Deutschland geplant; offen auch für Österreich und die EU.',
+    hiringTitle: 'Sie stellen ein? So erreichen Sie mich am schnellsten',
+    methods: [
+      { icon: 'envelope-fill', title: 'E-Mail', desc: 'Am besten für Stellen und Gesprächsanfragen. Antwort innerhalb von 24–48 Stunden.', href: `mailto:${EMAIL}?subject=Senior%20Product%20Designer`, action: EMAIL, external: false },
+      { icon: 'linkedin', title: 'LinkedIn', desc: 'Vernetzen oder Nachricht senden.', href: LINKEDIN, action: 'Profil ansehen', external: true },
+      { icon: 'file-earmark-pdf', title: 'Lebenslauf (PDF)', desc: 'Eine Seite, auf Englisch.', href: url('Masih-Sadri-Resume.pdf'), action: 'Lebenslauf herunterladen', external: false },
+      { icon: 'telegram', title: 'Telegram', desc: 'Für eine kurze Nachricht.', href: TELEGRAM, action: 'Auf Telegram schreiben', external: true },
+    ],
+    callTitle: 'Lieber ein Gespräch?',
+    callDesc: 'Buchen Sie ein 20-minütiges Kennenlerngespräch, um zu sehen, ob es passt.',
+    callCta: BOOKING_URL ? 'Termin wählen' : 'Per E-Mail Termin anfragen',
+    callMail: 'Kennenlerngespr%C3%A4ch',
+    mentorEyebrow: 'Für Designer',
+    mentorTitle: 'Mentoring und Portfolio-Reviews',
+    mentorDesc: 'Ich habe über 200 Designer begleitet. Wenn Sie als Designer Unterstützung suchen, helfe ich gern.',
+    mentorCards: [
+      { duration: '20 Min.', title: 'Karrieregespräch (kostenlos)', desc: 'Wir sprechen über Karrierewege und Berufserfahrung. Zur Bestätigung bitte 1 $ an eine gemeinnützige Organisation Ihrer Wahl spenden.', mail: 'Karrieregespr%C3%A4ch' },
+      { duration: '75 Min.', title: 'Design-Mentoring', desc: 'Wöchentliche Sitzungen für Ihre UX/UI-Fähigkeiten: Portfolio-Reviews, Feedback und Karriereberatung.', mail: 'Design-Mentoring' },
+    ],
+    mentorCta: BOOKING_URL ? 'Termin wählen' : 'Per E-Mail buchen',
+    github: 'Code und Nebenprojekte auf GitHub',
+  },
+}[lang];
+
+const book = (subject: string) => BOOKING_URL ?? `mailto:${EMAIL}?subject=${subject}`;
+---
+<section class="contact-hero">
+  <div class="container">
+    <p class="eyebrow fade-up" style="text-align:center;margin-bottom:8px">{text.eyebrow}</p>
+    <h1 class="fade-up delay-1">{text.title}</h1>
+    <p class="contact-hero-desc fade-up delay-2">{text.desc}</p>
+  </div>
+</section>
+
+<section class="contact-methods-section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <h2>{text.hiringTitle}</h2>
+    </div>
+    <div class="contact-methods-grid">
+      {text.methods.map((m, i) => (
+        <div class={`contact-method-card fade-up delay-${i}`}>
+          <div class="contact-method-icon"><Icon name={m.icon} /></div>
+          <h3>{m.title}</h3>
+          <p>{m.desc}</p>
+          <a href={m.href} class="contact-method-action" {...(m.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...(m.icon === 'file-earmark-pdf' ? { download: true } : {})}>
+            {m.action} <Icon name="arrow-right" />
+          </a>
+        </div>
+      ))}
+    </div>
+    <div class="contact-call fade-up">
+      <div>
+        <h3>{text.callTitle}</h3>
+        <p>{text.callDesc}</p>
+      </div>
+      <a href={book(text.callMail)} class="btn btn-primary" data-track="booking_intro_call" {...(BOOKING_URL ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{text.callCta}</a>
+      {!BOOKING_URL && <Placeholder note="Booking link missing: set BOOKING_URL in src/components/ContactPage.astro." inline />}
+    </div>
+  </div>
+</section>
+
+<section class="mentorship-section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <p class="eyebrow">{text.mentorEyebrow}</p>
+      <h2>{text.mentorTitle}</h2>
+      <p>{text.mentorDesc}</p>
+    </div>
+    <div class="mentorship-grid">
+      {text.mentorCards.map((c, i) => (
+        <div class={`mentorship-card fade-up delay-${i}`}>
+          <span class="mentorship-duration">{c.duration}</span>
+          <h3>{c.title}</h3>
+          <p>{c.desc}</p>
+          <a href={book(c.mail)} class="btn btn-outlined" style="width:fit-content" data-track="booking_mentorship">{text.mentorCta}</a>
+        </div>
+      ))}
+    </div>
+    <p class="contact-github fade-up"><a href={GITHUB} target="_blank" rel="noopener noreferrer"><Icon name="github" /> {text.github}</a></p>
+  </div>
+</section>

@@ -1,0 +1,112 @@
+/* Portfolio-as-a-product case study */
+.cs-figure {
+  margin: 20px 0 0;
+}
+
+.cs-figure img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.cs-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.cs-figure-pair,
+.cs-before-after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .cs-figure-pair,
+  .cs-before-after {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.cs-before-after + .cs-before-after {
+  margin-top: 24px;
+}
+
+.cs-h3 {
+  font-family: var(--font-family);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin: 20px 0 6px;
+}
+
+.cs-list {
+  list-style: disc;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.cs-list-numbered {
+  list-style: decimal;
+}
+
+.cs-list li {
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+
+.cs-note {
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.cs-hmw {
+  margin: 12px 0 20px;
+  padding: 20px 24px;
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-subtle);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-family: var(--font-family-serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.cs-table-wrap {
+  overflow-x: auto;
+  margin: 8px 0 16px;
+}
+
+.cs-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.cs-data-table th,
+.cs-data-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text-primary);
+}
+
+.cs-data-table th[scope="row"] {
+  font-weight: 500;
+}
+
+.cs-data-table thead th {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.cs-data-table td {
+  font-weight: 700;
+  white-space: nowrap;
+}

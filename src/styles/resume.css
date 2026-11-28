@@ -322,3 +322,7 @@ a.resume-contact-link:hover {
   font-size: 0.875rem;
   color: var(--color-text-secondary);
 }
+
+.exp-highlight > * {
+  min-width: 0;
+}

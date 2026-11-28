@@ -112,24 +112,18 @@
 }
 
 /* ============ MODAL / DIALOG ============ */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 250ms ease;
-  backdrop-filter: blur(4px);
+.recap-dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  width: min(560px, calc(100vw - 32px));
+  max-height: 90vh;
+  margin: auto;
 }
 
-.modal-overlay.open {
-  opacity: 1;
-  pointer-events: all;
+.recap-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
 }
 
 .modal {
@@ -140,14 +134,10 @@
   max-width: 560px;
   max-height: 90vh;
   overflow-y: auto;
-  transform: scale(0.95) translateY(8px);
-  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 250ms ease;
-  opacity: 0;
 }
 
-.modal-overlay.open .modal {
-  transform: scale(1) translateY(0);
-  opacity: 1;
+.modal-body .btn {
+  margin-top: 16px;
 }
 
 .modal-header {
@@ -214,17 +204,26 @@
   font-weight: 700;
 }
 
-/* ============ TESTIMONIAL CAROUSEL ============ */
-.testimonial-carousel {
-  position: relative;
-  overflow: hidden;
-}
-
-.testimonial-track {
+/* ============ TESTIMONIALS (scroll-snap) ============ */
+.testimonial-scroller {
   display: flex;
   gap: 24px;
-  transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 2px;
+  padding: 4px 2px 16px;
+  scrollbar-width: thin;
+}
+
+.testimonial-scroller:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+.testimonial-card {
+  scroll-snap-align: start;
+  margin: 0;
 }
 
 .testimonial-card {
@@ -654,7 +653,7 @@ a.stat-card:focus-visible {
   box-shadow: var(--shadow-3);
 }
 
-.consent-banner[hidden] {
+[data-consent] .consent-banner {
   display: none;
 }
 
@@ -712,4 +711,40 @@ a.stat-card:focus-visible {
 
 .mobile-drawer-socials {
   align-items: center;
+}
+
+/* ============ TODO PLACEHOLDER (dev only) ============ */
+.todo-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  border: 2px dashed #c99a00;
+  border-radius: var(--radius-md);
+  background: #fff7d1;
+  color: #5c4500;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.todo-placeholder strong {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.todo-placeholder-inline {
+  display: inline-flex;
+  padding: 8px 12px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-link);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
 }

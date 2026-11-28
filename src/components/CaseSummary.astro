@@ -1,0 +1,38 @@
+---
+// "60-second summary" under a case-study hero: the essentials first, depth below.
+import { bySlug } from '../data/caseStudies';
+import Icon from './Icon.astro';
+
+interface Props { slug: string }
+const cs = bySlug(Astro.props.slug);
+const s = cs.summary!;
+---
+<section class="cs-summary" aria-labelledby="cs-summary-title">
+  <div class="container">
+    <div class="cs-summary-card">
+      <p class="eyebrow">The 60-second version</p>
+      <h2 id="cs-summary-title" class="cs-summary-title">What happened, in short</h2>
+      <dl class="cs-summary-list">
+        <div><dt>Problem</dt><dd>{s.problem}</dd></div>
+        <div><dt>My role</dt><dd>{s.role}</dd></div>
+        <div><dt>Key insight</dt><dd>{s.insight}</dd></div>
+        <div><dt>Decision</dt><dd>{s.decision}</dd></div>
+      </dl>
+      <ul class="cs-summary-results" aria-label="Results">
+        {s.results.map((r) => (
+          <li>
+            <span class="cs-summary-value">{r.value}</span>
+            <span class="cs-summary-label">{r.label}</span>
+            <span class="cs-summary-how">{r.how}</span>
+          </li>
+        ))}
+      </ul>
+      <nav class="cs-jump" aria-label="Jump to">
+        <span class="cs-jump-label">Jump to</span>
+        <a href={s.jump.research} data-track="cs_jump_research">See the research <Icon name="arrow-down" /></a>
+        <a href={s.jump.solution} data-track="cs_jump_solution">See the solution <Icon name="arrow-down" /></a>
+        <a href={s.jump.impact} data-track="cs_jump_impact">See the impact <Icon name="arrow-down" /></a>
+      </nav>
+    </div>
+  </div>
+</section>

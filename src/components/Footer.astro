@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { url, LINKEDIN, EMAIL } from '../site';
+import { url, LINKEDIN, EMAIL, LEGAL } from '../site';
 import { ui, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -14,7 +14,7 @@ const t = ui[lang];
       <a href={`mailto:${EMAIL}`}><Icon name="envelope" /> Email</a>
       <a href={LINKEDIN} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
       <a href={url(lang === 'de' ? 'de/datenschutz.html' : 'privacy.html')}>{t.privacy}</a>
-      {t.imprint && <a href={url('de/impressum.html')}>{t.imprint}</a>}
+      {t.imprint && LEGAL.address && <a href={url('de/impressum.html')}>{t.imprint}</a>}
     </nav>
   </div>
 </footer>

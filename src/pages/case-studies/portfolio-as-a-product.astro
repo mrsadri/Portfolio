@@ -1,0 +1,290 @@
+---
+// Case study: this portfolio, treated as a product. Source text: docs/portfolio-case-study/portfolio-case-study.md
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import CaseSummary from '../../components/CaseSummary.astro';
+import CaseHeroVisual from '../../components/CaseHeroVisual.astro';
+import NextCase from '../../components/NextCase.astro';
+import NextStepBar from '../../components/NextStepBar.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import '../../styles/case-study.css';
+import '../../styles/pages/portfolio-as-a-product.css';
+
+const big = '(min-width: 1024px) 860px, 100vw';
+---
+<Base
+  title="Designing My Portfolio Like a Product | Masih Sadri"
+  description="Case study: what 21 days of Microsoft Clarity data taught me about my own portfolio, and how I redesigned it for a hiring manager with 60 seconds."
+  path="case-studies/portfolio-as-a-product.html"
+  ogType="article"
+  bodyClass="page-case-study"
+>
+  <section class="cs-overview" style="padding-bottom:0">
+    <div class="container cs-hero-grid">
+      <div class="cs-hero-text">
+        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study · Product thinking</p>
+        <h1 class="cs-overview-title fade-up delay-1">Designing My Portfolio Like a Product</h1>
+        <p class="cs-overview-subtitle fade-up delay-2">What 21 days of real visitor data taught me about my own portfolio, and how I fixed it</p>
+        <div class="cs-meta-grid fade-up delay-3">
+          <div class="cs-meta-item"><div class="cs-meta-label">Product</div><div class="cs-meta-value">This portfolio</div></div>
+          <div class="cs-meta-item"><div class="cs-meta-label">My role</div><div class="cs-meta-value">Owner, designer, builder, researcher</div></div>
+          <div class="cs-meta-item"><div class="cs-meta-label">Users</div><div class="cs-meta-value">EU hiring managers and recruiters</div></div>
+          <div class="cs-meta-item"><div class="cs-meta-label">Research</div><div class="cs-meta-value">Microsoft Clarity, 7–28 Nov 2026</div></div>
+        </div>
+        <div class="cs-stats-row fade-up delay-4">
+          <div class="cs-stat-pill"><div class="cs-stat-pill-value">75</div><div class="cs-stat-pill-label">Sessions analysed</div><div class="cs-stat-pill-desc">Heatmaps, scroll maps, recordings</div></div>
+          <div class="cs-stat-pill"><div class="cs-stat-pill-value">1.08</div><div class="cs-stat-pill-label">Pages per session</div><div class="cs-stat-pill-desc">Baseline before the redesign</div></div>
+        </div>
+      </div>
+      <CaseHeroVisual slug="portfolio" />
+    </div>
+  </section>
+
+  <CaseSummary slug="portfolio" />
+
+  <section style="background:var(--color-bg-paper);border-top:1px solid var(--color-divider)">
+    <div class="container">
+      <div class="cs-layout" style="padding-top:24px">
+        <nav class="cs-outline" aria-label="Section outline">
+          <div class="cs-outline-title">Contents</div>
+          <ul class="cs-outline-list">
+            <li><a href="#context" class="cs-outline-link">Why a portfolio is a product</a></li>
+            <li><a href="#base" class="cs-outline-link">The base version</a></li>
+            <li><a href="#measuring" class="cs-outline-link">Measuring it</a></li>
+            <li><a href="#findings" class="cs-outline-link">What I found</a></li>
+            <li><a href="#reframe" class="cs-outline-link">Reframing the problem</a></li>
+            <li><a href="#changes" class="cs-outline-link">What I changed</a></li>
+            <li><a href="#results" class="cs-outline-link">Results</a></li>
+            <li><a href="#reflection" class="cs-outline-link">Reflection</a></li>
+          </ul>
+        </nav>
+
+        <div class="cs-content">
+          <div id="context" class="cs-section fade-up">
+            <h2 class="cs-section-title">Why a portfolio is a product</h2>
+            <p class="cs-section-summary">My portfolio has one job: get a hiring manager in the EU to invite me to an interview.</p>
+            <div class="cs-body">
+              <!-- TODO(masih): the source draft said "8 years of experience"; the resume says 6+. Years are left out here until you decide. -->
+              <p>I'm a Senior Product Designer relocating to Germany. The person I need to convince doesn't read a portfolio the way I wrote it. They open a link from a CV or LinkedIn, often between other tasks, and decide in about a minute whether to keep reading.</p>
+              <p>So I set out to design the portfolio for that reader and to measure whether it works, the same way I would treat any product I ship.</p>
+            </div>
+          </div>
+
+          <div id="base" class="cs-section fade-up">
+            <h2 class="cs-section-title">The base version: built fast, on purpose</h2>
+            <p class="cs-section-summary">Live and real first, perfect later. 24 commits in 13 days (2–14 May 2026).</p>
+            <div class="cs-body">
+              <ul class="cs-list">
+                <li><strong>No framework at first.</strong> Plain HTML, CSS and JavaScript on GitHub Pages, deployed by a GitHub Action.</li>
+                <li><strong>AI plus hand refinement.</strong> AI scaffolded pages and components; I reviewed, rewrote and corrected them. Many commits fix facts and numbers, for example "10x" became "~8x" because 6% to 47% is 7.8x.</li>
+                <li><strong>Analytics from the start.</strong> Microsoft Clarity went in on 5 May, so every later change could be judged with data.</li>
+                <li><strong>Design decisions.</strong> Warm cream and terracotta with Fraunces and Inter; proof first with four impact numbers under the hero; two depths of reading (Quick Recap and full case study); rigour shown with SQL, constraints and "what I'd do differently".</li>
+              </ul>
+            </div>
+            <figure class="cs-figure">
+              <Img src="images/portfolio/chart-05-build-timeline.png" alt="Build timeline: 24 commits in 13 days" width={1600} height={900} sizes={big} />
+              <figcaption>Build timeline from the GitHub history.</figcaption>
+            </figure>
+            <div class="cs-figure-pair">
+              <figure class="cs-figure">
+                <Img src="images/portfolio/site-02-home-case-study-cards.jpg" alt="The original homepage case-study cards" width={1600} height={1000} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption>Original cards: Quick Recap plus full case study.</figcaption>
+              </figure>
+              <figure class="cs-figure">
+                <Img src="images/portfolio/site-05-divar-case-study-top.jpg" alt="The original first screen of the Divar case study" width={1600} height={1000} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption>Original case-study hero: strong, but the right half was empty.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div id="measuring" class="cs-section fade-up">
+            <h2 class="cs-section-title">Measuring it</h2>
+            <p class="cs-section-summary">Microsoft Clarity, last 21 days (7–28 November 2026).</p>
+            <div class="cs-body">
+              <div class="cs-table-wrap">
+                <table class="cs-data-table">
+                  <tbody>
+                    <tr><th scope="row">Sessions / unique users</th><td>75 / 64</td></tr>
+                    <tr><th scope="row">Pages per session</th><td>1.08</td></tr>
+                    <tr><th scope="row">Average scroll depth</th><td>45%</td></tr>
+                    <tr><th scope="row">Active time per session</th><td>25 sec</td></tr>
+                    <tr><th scope="row">Devices</th><td>64% desktop, 36% mobile</td></tr>
+                    <tr><th scope="row">Rage clicks / JS errors</th><td>0 / 0</td></tr>
+                    <tr><th scope="row">Dead clicks</th><td>4% of sessions</td></tr>
+                    <tr><th scope="row">Contact clicks / CV downloads</th><td>1 / 1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>The right people are coming: Germany, my target market, is the largest audience (55%), and LinkedIn is the main referral source.</p>
+              <p class="cs-note">75 sessions is a small sample, and some page-level numbers rest on fewer than 20 views. I treat them as strong signals to check against recordings, not as final truths.</p>
+            </div>
+            <div class="cs-figure-pair">
+              <figure class="cs-figure">
+                <Img src="images/portfolio/clarity-01-dashboard-21-days.jpg" alt="Clarity dashboard, last 21 days" width={1600} height={1000} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption>Clarity dashboard, 21 days.</figcaption>
+              </figure>
+              <figure class="cs-figure">
+                <Img src="images/portfolio/chart-02-traffic.png" alt="Traffic sources and countries: Germany largest, LinkedIn main referrer" width={1600} height={1000} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption>Traffic sources and countries.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <NextCase slug="portfolio" />
+
+          <div id="findings" class="cs-section fade-up">
+            <h2 class="cs-section-title">What I found</h2>
+            <p class="cs-section-summary">People arrive, read one screen and leave.</p>
+            <div class="cs-body">
+              <h3 class="cs-h3">1. Case studies lose readers on the first screen</h3>
+              <p>On desktop, 12 of 15 visitors (80%) left the Divar case study before 10% of the page, and nobody clicked anything. On Bill Payment, 63% had left by 15%, only 1 of 8 passed 30%, and nobody reached the end.</p>
+              <p><strong>Why:</strong> the hero already delivers the punchline (60%, 1.2M). The next thing a reader saw was "What is Divar?", background a busy hiring manager doesn't need, followed by about 13 screens with no shortcut to the problem, my decisions and the evidence.</p>
+            </div>
+            <div class="cs-figure-pair">
+              <figure class="cs-figure">
+                <Img src="images/portfolio/clarity-02-divar-scroll-heatmap.jpg" alt="Divar scroll heatmap on desktop: most readers stop at the top" width={800} height={500} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption>Divar scroll heatmap, desktop.</figcaption>
+              </figure>
+              <figure class="cs-figure">
+                <Img src="images/portfolio/chart-06-page-length.png" alt="Page length compared with where readers leave" width={1600} height={1000} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption>Page length vs where readers leave.</figcaption>
+              </figure>
+            </div>
+            <div class="cs-body">
+              <h3 class="cs-h3">2. Visits don't become conversations</h3>
+              <p>Most visits start and end on the same page: 1 contact click and 1 CV download in 75 sessions. Many visitors land directly on a case study (17 sessions started on Divar), probably from links in my applications, and found no strong next step there.</p>
+              <h3 class="cs-h3">3. Things look clickable but aren't</h3>
+              <p>On the homepage, 5 of 10 desktop clicks were on the hero tag pills, which were plain text. "View Case Study →" scrolled to a list instead of opening a case study, and an NDA card with no page sat in a prime slot.</p>
+            </div>
+            <div class="cs-figure-pair">
+              <figure class="cs-figure">
+                <Img src="images/portfolio/clarity-03-home-click-heatmap.jpg" alt="Click heatmap on the homepage: clusters on the hero tags" width={800} height={500} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption>Clicks cluster on the non-clickable hero tags.</figcaption>
+              </figure>
+              <figure class="cs-figure">
+                <Img src="images/portfolio/chart-04-home-clicks.png" alt="Homepage desktop clicks: theme switch 4, case-study cards 1" width={1600} height={1000} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption>The theme switch got as many clicks as all primary buttons.</figcaption>
+              </figure>
+            </div>
+            <div class="cs-body">
+              <h3 class="cs-h3">4. Attention goes to the wrong places</h3>
+              <p>Morph, behind one of my four headline numbers, got 1 visit in 21 days. Setare Aval Engagement got none, because it was only linked from the bottom of other case studies.</p>
+              <h3 class="cs-h3">5. Small trust leaks</h3>
+              <p>The Quick Recaps contradicted the case studies ("4% to 47%" vs 6% to 47%; "voice-masking" vs proxy calling). Link previews used a relative image path, so LinkedIn, my main referral source, likely showed no image.</p>
+            </div>
+          </div>
+
+          <div id="reframe" class="cs-section fade-up">
+            <h2 class="cs-section-title">Reframing the problem</h2>
+            <blockquote class="cs-hmw">How might we help a busy EU hiring manager understand within 60 seconds what I'm great at, believe it, and take one clear next step, whichever page they land on?</blockquote>
+            <div class="cs-body">
+              <ol class="cs-list cs-list-numbered">
+                <li><strong>Every page is a landing page.</strong></li>
+                <li><strong>The 60-second layer comes first;</strong> depth is there for anyone who wants it.</li>
+                <li><strong>If it looks clickable, it is clickable.</strong></li>
+                <li><strong>One number, one source.</strong> Every claim matches everywhere it appears.</li>
+                <li><strong>Measure before and after.</strong></li>
+              </ol>
+            </div>
+          </div>
+
+          <div id="changes" class="cs-section fade-up">
+            <h2 class="cs-section-title">What I changed</h2>
+            <p class="cs-section-summary">Measurement and trust first, then the 60-second layer.</p>
+            <div class="cs-body">
+              <h3 class="cs-h3">Trust and measurement</h3>
+              <ul class="cs-list">
+                <li>Every Quick Recap and card now reads from one data file, so numbers can't drift apart.</li>
+                <li>Hero tags and impact numbers link to their case studies; whole cards are clickable; the theme switch is a quiet icon.</li>
+                <li>Working LinkedIn previews, one canonical home URL, and Clarity events for CV downloads, contact clicks and case-study opens.</li>
+              </ul>
+              <h3 class="cs-h3">The 60-second layer</h3>
+              <ul class="cs-list">
+                <li>Every case study opens with a product visual and a summary: problem, role, insight, decision, and three results with how they were measured.</li>
+                <li>Jump links to research, solution and impact; company background collapsed; a "next case study" card halfway down.</li>
+                <li>A sticky bar with Download CV, Contact and Next case study, so a reader who lands from an application always has a next step.</li>
+              </ul>
+              <h3 class="cs-h3">For the German market</h3>
+              <ul class="cs-list">
+                <li>A German version of the home, resume and contact pages, Germany first in the relocation line, and a privacy notice with cookie consent.</li>
+                <li>Rebuilt on Astro: shared layouts, optimised images and self-hosted fonts, with every old URL still working.</li>
+              </ul>
+            </div>
+            <div class="cs-before-after">
+              <figure class="cs-figure">
+                <Img src="images/portfolio/site-05-divar-case-study-top.jpg" alt="Before: Divar case study first screen" width={1600} height={1000} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption><strong>Before:</strong> hero, then background.</figcaption>
+              </figure>
+              <figure class="cs-figure">
+                <Img src="images/portfolio/after-01-divar-summary.png" alt="After: Divar case study with product visual and 60-second summary" width={1280} height={1300} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption><strong>After:</strong> product visual and the 60-second summary.</figcaption>
+              </figure>
+            </div>
+            <div class="cs-before-after">
+              <figure class="cs-figure">
+                <Img src="images/portfolio/site-02-home-case-study-cards.jpg" alt="Before: homepage case-study cards" width={1600} height={1000} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption><strong>Before:</strong> text-only cards, NDA card in a prime slot.</figcaption>
+              </figure>
+              <figure class="cs-figure">
+                <Img src="images/portfolio/after-02-home-cards.png" alt="After: homepage cards with visuals and a More work list" width={1280} height={1240} sizes="(min-width: 1024px) 420px, 100vw" />
+                <figcaption><strong>After:</strong> visual cards, one clear action, "More work" below.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div id="results" class="cs-section fade-up">
+            <h2 class="cs-section-title">Results</h2>
+            <p class="cs-section-summary">Measuring now: the next 21-day window is compared with this baseline.</p>
+            <div class="cs-body">
+              <div class="cs-table-wrap">
+                <table class="cs-data-table">
+                  <thead><tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Target</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Desktop readers reaching 25% of Divar</th><td>20%</td><td>50%</td></tr>
+                    <tr><th scope="row">Desktop readers reaching 25% of Bill Payment</th><td>38%</td><td>50%</td></tr>
+                    <tr><th scope="row">Pages per session</th><td>1.08</td><td>1.5</td></tr>
+                    <tr><th scope="row">Sessions with contact click or CV download</th><td>2.7%</td><td>8%</td></tr>
+                    <tr><th scope="row">Dead-click sessions</th><td>4%</td><td>0%</td></tr>
+                    <tr><th scope="row">Visits to Morph</th><td>1</td><td>10+</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <Placeholder note="After the second 21-day Clarity run (about 3 weeks after the redesign goes live), add an 'Actual' column to this table and 2–3 sentences on what changed and what didn't." inline />
+            </div>
+          </div>
+
+          <div id="reflection" class="cs-section fade-up">
+            <h2 class="cs-section-title">Reflection</h2>
+            <div class="cs-body">
+              <ul class="cs-list">
+                <li><strong>Shipping fast was the right call.</strong> A live version with analytics taught me more in three weeks than another month of polishing would have.</li>
+                <li><strong>I designed for the reader I wanted, not the reader I had.</strong> I wrote for someone with 10 minutes. My real reader has about one.</li>
+                <li><strong>AI made building fast, but every claim still needs a human check.</strong> The mismatched recap text is the reminder.</li>
+                <li><strong>The portfolio is now a product I run, not a page I made.</strong> It has users, a goal, metrics and a roadmap.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lets-talk">
+    <div class="container">
+      <div class="lets-talk-inner fade-up">
+        <p class="eyebrow" style="text-align:center;margin-bottom:12px">Let's connect</p>
+        <h2>Liked how I work?</h2>
+        <p>I'd love to bring the same approach to your product.</p>
+        <div class="lets-talk-actions">
+          <a href="../contact.html" class="btn btn-primary" data-contact-modal>Get in Touch</a>
+          <a href="../#section-case-studies" class="btn btn-outlined">All Case Studies</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <NextStepBar slug="portfolio" />
+  <script>
+    import '../../scripts/case-study.js';
+  </script>
+</Base>
