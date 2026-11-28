@@ -594,3 +594,16 @@ a.hero-tag::after {
 .cs-grid .cs-footer .reading-time {
   flex-basis: 100%;
 }
+
+/* thiings.co icons: Brezel (Germany) and Riesenrad (Vienna) */
+.germany-icons {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.germany-icons img {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 4px 8px rgba(26, 17, 8, 0.12));
+}

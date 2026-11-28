@@ -63,6 +63,7 @@ export const home = {
       "I'm looking for a Senior Product Designer role in fintech, marketplace or SaaS, focused on trust, safety or conversion. If that fits your team, I'd love to hear from you.",
     talkEmail: 'Email me',
     talkResume: 'Download CV (PDF)',
+    talkCall: 'Book a 20-min call',
   },
   de: {
     title: 'Masih Sadri | Senior Product Designer',
@@ -125,5 +126,6 @@ export const home = {
       'Ich suche eine Stelle als Senior Product Designer in Fintech, auf Marktplätzen oder im SaaS-Bereich, mit Fokus auf Trust & Safety oder Conversion. Wenn das zu Ihrem Team passt, freue ich mich auf Ihre Nachricht.',
     talkEmail: 'E-Mail schreiben',
     talkResume: 'Lebenslauf herunterladen (PDF, EN)',
+    talkCall: '20-Min.-Gespräch buchen',
   },
 };

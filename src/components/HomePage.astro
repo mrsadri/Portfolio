@@ -6,7 +6,7 @@ import Placeholder from './Placeholder.astro';
 import { home } from '../data/home';
 import { caseStudies, bySlug } from '../data/caseStudies';
 import { testimonials } from '../data/testimonials';
-import { url, EMAIL } from '../site';
+import { url, EMAIL, INTRO_CALL_URL } from '../site';
 import { translations, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -168,6 +168,10 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
       </div>
       <aside class="why-hire-sidebar">
         <div class="looking-for-card germany-card fade-up">
+          <div class="germany-icons" aria-hidden="true">
+            <Img src="images/thiings/pretzel.avif" alt="" width={48} height={48} />
+            <Img src="images/thiings/ferris-wheel.avif" alt="" width={48} height={48} />
+          </div>
           <h3>{t.germanyTitle}</h3>
           <dl class="germany-list">
             {t.germanyItems.map((g) => (
@@ -215,11 +219,12 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
 <section id="section-contact" class="lets-talk">
   <div class="container">
     <div class="lets-talk-inner fade-up">
-      <p class="eyebrow" style="text-align:center;margin-bottom:12px">{t.talkEyebrow}</p>
+      <p class="eyebrow u-center-mb12">{t.talkEyebrow}</p>
       <h2>{t.talkTitle}</h2>
       <p>{t.talkText}</p>
       <div class="lets-talk-actions">
         <a href={`mailto:${EMAIL}`} class="btn btn-primary"><Icon name="envelope" /> {t.talkEmail}</a>
+        <a href={INTRO_CALL_URL} class="btn btn-outlined" target="_blank" rel="noopener noreferrer" data-track="booking_intro_call_home"><Icon name="calendar-check" /> {t.talkCall}</a>
         <a href={url('Masih-Sadri-Resume.pdf')} class="btn btn-outlined" download><Icon name="download" /> {t.talkResume}</a>
       </div>
     </div>
