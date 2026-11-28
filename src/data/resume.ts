@@ -25,7 +25,7 @@ export const resume = {
   phone: { label: '+98 912 565 4675', href: 'tel:+989125654675', note: 'WhatsApp' },
   telegram: { label: '@masihsadri', href: 'https://t.me/masihsadri' },
   location: 'Yerevan, Armenia',
-  availability: 'Relocating to Germany · also open to Austria, the EU and the UK',
+  availability: 'Relocating to Germany · also open to Austria, the EU and the UK · 4 weeks notice',
   permit: 'Work permit via the EU Blue Card (degree recognised as equivalent in anabin; needs a job offer, no sponsorship fees for the employer)',
   summary:
     'Senior Product Designer with **7+ years** building trust, safety, and conversion experiences for digital products at regional consumer scale (**50M+ users**). I work end-to-end across research, design, and usability testing, and validate decisions with my own **SQL and behavioural analysis**. Domain depth across fintech, marketplaces, classifieds, and insurance. Co-led an open-source design system (Morph) adopted by **8.7K+ designers globally**.',
@@ -132,7 +132,7 @@ export const resumeDe: typeof resume = {
   title: 'Senior Product Designer',
   location: 'Jerewan, Armenien',
   phone: { ...resume.phone, note: 'WhatsApp' },
-  availability: 'Umzug nach Deutschland geplant · auch offen für Österreich, die übrige EU und Großbritannien',
+  availability: 'Umzug nach Deutschland geplant · auch offen für Österreich, die übrige EU und Großbritannien · Kündigungsfrist 4 Wochen',
   permit: 'Arbeitserlaubnis über die Blaue Karte EU (Abschluss laut anabin gleichwertig; Voraussetzung ist ein Jobangebot, keine Gebühren für Arbeitgeber)',
   summary:
     'Senior Product Designer mit **über 7 Jahren** Erfahrung in Trust & Safety und Conversion für digitale Produkte mit großer Reichweite (**über 50 Mio. Nutzer**). Ich arbeite durchgängig von der Nutzerforschung über das Design bis zum Usability-Test und überprüfe Entscheidungen mit eigenen **SQL- und Verhaltensanalysen**. Branchen: Fintech, Marktplätze, Kleinanzeigen und Versicherungen. Mitverantwortlich für das Open-Source-Designsystem Morph, das **mehr als 8.700 Designer** nutzen.',

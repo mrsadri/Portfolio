@@ -49,8 +49,9 @@ export const home = {
       { label: 'Work permit', value: 'EU Blue Card route: degree recognised as equivalent in anabin (university H+, Bachelor “entspricht”); needs a job offer, no sponsorship fees for the employer' },
       { label: 'Languages', value: 'German B1 (ÖSD, February 2027) · English C1 (IELTS 7.5 speaking) · Persian (native)' },
       { label: 'Experience', value: '7+ years in fintech, marketplaces and insurance, B2C and B2B' },
+      { label: 'Notice period', value: '4 weeks' },
     ],
-    // TODO(masih): optional: add earliest start date and notice period to germanyItems.
+    // Start date intentionally left out; notice period is in germanyItems.
     germanyCta: 'Get in touch',
     testimonialsTitle: 'What People Say',
     testimonialsSub: 'Managers, colleagues and mentees on working with me',
@@ -112,8 +113,9 @@ export const home = {
       { label: 'Arbeitserlaubnis', value: 'Blaue Karte EU: Abschluss laut anabin gleichwertig (Hochschule H+, Bachelor „entspricht“); Voraussetzung ist ein Jobangebot, keine Gebühren für Arbeitgeber' },
       { label: 'Sprachen', value: 'Deutsch B1 (ÖSD, Februar 2027) · Englisch C1 (IELTS 7,5 Sprechen) · Persisch (Muttersprache)' },
       { label: 'Erfahrung', value: 'Über 7 Jahre in Fintech, Marktplätzen und Versicherungen, B2C und B2B' },
+      { label: 'Kündigungsfrist', value: '4 Wochen' },
     ],
-    // TODO(masih): optional: Starttermin und Kündigungsfrist in germanyItems ergänzen.
+    // Starttermin bewusst weggelassen; Kündigungsfrist steht in germanyItems.
     germanyCta: 'Kontakt aufnehmen',
     testimonialsTitle: 'Das sagen andere',
     testimonialsSub: 'Vorgesetzte, Kolleginnen und Kollegen und Mentees über die Zusammenarbeit',
