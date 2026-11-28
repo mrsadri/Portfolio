@@ -163,6 +163,18 @@ export const caseStudies: CaseStudy[] = [
     cardStat: 'Doubled retained revenue in 6 months with lifecycle messaging and a gamified referral journey.',
     chips: ['retention', 'growth'],
     readTime: '3 min read',
+    heroImage: { src: 'images/setare-aval-interview-session.avif', alt: 'Setare Aval customer engagement interview session', width: 955, height: 1024 },
+    summary: {
+      problem: 'Growth had plateaued because the funnel leaked after the first purchase. Activation treated every user the same, and referrals gave nothing back, so people churned after their first benefit.',
+      role: 'End-to-end product designer, bridging product, marketing, customer success and engineering. Feb 2021 – Jan 2022.',
+      insight: 'Users wanted tangible milestones, and high-intent cohorts responded to educational nudges more than to promotions.',
+      decision: 'Lifecycle messaging by intent (explorers, earners, loyalists), a gamified referral journey with tiered rewards, and a growth guild with a 2-week experiment cadence.',
+      results: [
+        { value: '2×', label: 'retained revenue', how: 'Within 6 months of staged rollout' },
+        { value: '+60K', label: 'daily active users', how: 'Referral programme participants who became daily actives' },
+      ],
+      jump: { research: '#insights', solution: '#solution', impact: '#solution' },
+    },
     recap: {
       headline: 'How lifecycle messaging and a gamified referral journey doubled retained revenue',
       bullets: [

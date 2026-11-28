@@ -106,10 +106,13 @@
   gap: 16px;
 }
 
+/* Phones: keep a compact 2×2 grid instead of four full-width cards */
 @media (max-width: 420px) {
-  .metrics-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .metrics-grid { gap: 10px; }
+  .metrics-grid .stat-card { padding: 16px 10px; }
+  .metrics-grid .stat-value { font-size: 1.6rem; }
+  .metrics-grid .stat-label { font-size: 0.8125rem; }
+  .metrics-grid .stat-desc { font-size: 0.75rem; }
 }
 
 @media (min-width: 768px) {

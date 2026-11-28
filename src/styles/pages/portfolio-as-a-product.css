@@ -180,7 +180,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 6px;
+  min-height: 44px;
   font-size: 0.875rem;
 }
 
@@ -188,4 +188,10 @@
 .cs-before-after-mobile {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 560px;
+}
+
+@media (max-width: 480px) {
+  .cs-data-table { font-size: 0.8125rem; }
+  .cs-data-table th,
+  .cs-data-table td { padding: 8px; }
 }

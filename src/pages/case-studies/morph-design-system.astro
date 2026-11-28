@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RelatedCases from '../../components/RelatedCases.astro';
 import CaseSummary from '../../components/CaseSummary.astro';
 import CaseHeroVisual from '../../components/CaseHeroVisual.astro';
 import NextCase from '../../components/NextCase.astro';
@@ -19,7 +20,7 @@ import '../../styles/pages/morph-design-system.css';
         <h1 class="cs-overview-title fade-up delay-1">Morph: Building the Most-Adopted RTL Design System on Figma Community</h1>
         <p class="cs-overview-subtitle fade-up delay-2">How I co-led an open-source design system that 8,700+ designers globally have copied, still growing four years after launch.</p>
 
-        <div class="cs-meta-grid fade-up delay-3">
+        <div class="cs-meta-grid cs-meta-grid--2col fade-up delay-3">
           <div class="cs-meta-item"><div class="cs-meta-label">Role</div><div class="cs-meta-value">Design System Lead (co-led with Hossein Mahmoudvand)</div></div>
           <div class="cs-meta-item"><div class="cs-meta-label">Company</div><div class="cs-meta-value">Setare Aval, payment subsidiary of IR-MCI</div></div>
           <div class="cs-meta-item"><div class="cs-meta-label">Timeline</div><div class="cs-meta-value">v1 internal Jan 2020 · public release ~1 year later · still maintained</div></div>
@@ -219,32 +220,7 @@ import '../../styles/pages/morph-design-system.css';
       </div>
     </section>
 
-    <!-- RELATED -->
-    <section class="cs-related">
-      <div class="container">
-        <p class="cs-related-tag">Keep Exploring</p>
-        <h2>More ways I design for impact</h2>
-        <p class="cs-related-sub">Pick another case study, peek inside my story, or reach out directly.</p>
-        <div class="cs-related-grid">
-          <a href="divar-secure-call.html" class="cs-related-card">
-            <div class="cs-related-card-tag">Trust &amp; Safety</div>
-            <h3 class="h4">The Story of Reducing Harassment by 60% on Divar</h3>
-            <p>We reduced harassment reports by 60% by building a proxy number system that still protects 1.2M weekly users in Iran's largest marketplace.</p>
-            <span class="cs-related-card-link">Read the case study →</span>
-          </a>
-          <a href="setare-yek-bill-payment.html" class="cs-related-card">
-            <div class="cs-related-card-tag">Product Design &amp; Growth</div>
-            <h3 class="h4">From 6% to 47%: Turning a Failing Feature Into Core Value</h3>
-            <p>Grew bill payment market share from 6% to 47% in 4.5 months by solving trust, transparency, and recurring workflow challenges.</p>
-            <span class="cs-related-card-link">Read the case study →</span>
-          </a>
-        </div>
-        <div class="cs-related-cta">
-          <a href="../my-story.html" class="btn-dark-primary">Visit My Story</a>
-          <a href="../contact.html" class="btn-dark-ghost">Start a conversation</a>
-        </div>
-      </div>
-    </section>
+    <RelatedCases slug="morph" />
 
     <section class="lets-talk">
       <div class="container">
