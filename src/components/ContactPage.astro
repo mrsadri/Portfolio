@@ -2,16 +2,12 @@
 // Contact page body, shared by /contact.html and /de/contact.html.
 // Employers first (email, LinkedIn), mentorship further down.
 import Icon from './Icon.astro';
-import Placeholder from './Placeholder.astro';
-import { url, EMAIL, LINKEDIN, TELEGRAM, GITHUB } from '../site';
+import { url, EMAIL, LINKEDIN, TELEGRAM, GITHUB, INTRO_CALL_URL } from '../site';
 import type { Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-// TODO(masih): paste a working booking link (zeeg, Calendly, cal.com). The old zeeg.me pages return 404.
-// While it is null, the booking buttons open an email with a subject line instead.
-const BOOKING_URL: string | null = null;
 
 const text = {
   en: {
@@ -26,9 +22,8 @@ const text = {
       { icon: 'telegram', title: 'Telegram', desc: 'For a quick chat.', href: TELEGRAM, action: 'Message on Telegram', external: true },
     ],
     callTitle: 'Prefer a call?',
-    callDesc: 'Book a 20-minute intro call and we can see whether there is a fit.',
-    callCta: BOOKING_URL ? 'Choose a time' : 'Email to book a call',
-    callMail: 'Intro%20call',
+    callDesc: 'Book a 20-minute intro call on Google Meet and we can see whether there is a fit.',
+    callCta: 'Book a 20-min call',
     mentorEyebrow: 'For designers',
     mentorTitle: 'Mentorship and portfolio reviews',
     mentorDesc: "I've mentored 200+ designers. If you're a designer looking for guidance, I'm happy to help.",
@@ -36,7 +31,7 @@ const text = {
       { duration: '20 min', title: 'Career talk (free)', desc: 'We talk about career paths and work experience. To confirm, please donate $1 to a charity of your choice.', mail: 'Career%20talk' },
       { duration: '75 min', title: 'Design mentorship', desc: 'Weekly sessions to grow your UX/UI skills: portfolio reviews, critique and career advice.', mail: 'Design%20mentorship' },
     ],
-    mentorCta: BOOKING_URL ? 'Choose a time' : 'Email to book',
+    mentorCta: 'Email to book',
     github: 'Code and side projects on GitHub',
   },
   de: {
@@ -51,9 +46,8 @@ const text = {
       { icon: 'telegram', title: 'Telegram', desc: 'Für eine kurze Nachricht.', href: TELEGRAM, action: 'Auf Telegram schreiben', external: true },
     ],
     callTitle: 'Lieber ein Gespräch?',
-    callDesc: 'Buchen Sie ein 20-minütiges Kennenlerngespräch, um zu sehen, ob es passt.',
-    callCta: BOOKING_URL ? 'Termin wählen' : 'Per E-Mail Termin anfragen',
-    callMail: 'Kennenlerngespr%C3%A4ch',
+    callDesc: 'Buchen Sie ein 20-minütiges Kennenlerngespräch per Google Meet, um zu sehen, ob es passt.',
+    callCta: '20-Min.-Gespräch buchen',
     mentorEyebrow: 'Für Designer',
     mentorTitle: 'Mentoring und Portfolio-Reviews',
     mentorDesc: 'Ich habe über 200 Designer begleitet. Wenn Sie als Designer Unterstützung suchen, helfe ich gern.',
@@ -61,12 +55,13 @@ const text = {
       { duration: '20 Min.', title: 'Karrieregespräch (kostenlos)', desc: 'Wir sprechen über Karrierewege und Berufserfahrung. Zur Bestätigung bitte 1 $ an eine gemeinnützige Organisation Ihrer Wahl spenden.', mail: 'Karrieregespr%C3%A4ch' },
       { duration: '75 Min.', title: 'Design-Mentoring', desc: 'Wöchentliche Sitzungen für Ihre UX/UI-Fähigkeiten: Portfolio-Reviews, Feedback und Karriereberatung.', mail: 'Design-Mentoring' },
     ],
-    mentorCta: BOOKING_URL ? 'Termin wählen' : 'Per E-Mail buchen',
+    mentorCta: 'Per E-Mail buchen',
     github: 'Code und Nebenprojekte auf GitHub',
   },
 }[lang];
 
-const book = (subject: string) => BOOKING_URL ?? `mailto:${EMAIL}?subject=${subject}`;
+// Mentorship is booked by email; the calendar page is only for 20-minute intro calls.
+const mentorMail = (subject: string) => `mailto:${EMAIL}?subject=${subject}`;
 ---
 <section class="contact-hero">
   <div class="container">
@@ -98,8 +93,7 @@ const book = (subject: string) => BOOKING_URL ?? `mailto:${EMAIL}?subject=${subj
         <h3>{text.callTitle}</h3>
         <p>{text.callDesc}</p>
       </div>
-      <a href={book(text.callMail)} class="btn btn-primary" data-track="booking_intro_call" {...(BOOKING_URL ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{text.callCta}</a>
-      {!BOOKING_URL && <Placeholder note="Booking link missing: set BOOKING_URL in src/components/ContactPage.astro." inline />}
+      <a href={INTRO_CALL_URL} class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-track="booking_intro_call"><Icon name="calendar-check" /> {text.callCta}</a>
     </div>
   </div>
 </section>
@@ -117,7 +111,7 @@ const book = (subject: string) => BOOKING_URL ?? `mailto:${EMAIL}?subject=${subj
           <span class="mentorship-duration">{c.duration}</span>
           <h3>{c.title}</h3>
           <p>{c.desc}</p>
-          <a href={book(c.mail)} class="btn btn-outlined u-fit" data-track="booking_mentorship">{text.mentorCta}</a>
+          <a href={mentorMail(c.mail)} class="btn btn-outlined u-fit" data-track="booking_mentorship">{text.mentorCta}</a>
         </div>
       ))}
     </div>
