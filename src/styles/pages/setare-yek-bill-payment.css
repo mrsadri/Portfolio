@@ -1,0 +1,208 @@
+/* Styles specific to case-studies/setare-yek-bill-payment.html (moved from an inline <style> block) */
+    /* ── Numbered learning / constraint items ── */
+    .learnings-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+    .learning-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--color-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+    .learning-num {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-border);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 32px;
+    }
+    .learning-item h5, .learning-item .h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+    .learning-item p  { font-size: 0.875rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
+
+    /* ── Refined solution list ── */
+    .refined-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+    .refined-item {
+      background: var(--color-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .refined-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--color-brand-muted);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      flex-shrink: 0;
+    }
+    .refined-item h5, .refined-item .h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+    .refined-item p  { font-size: 0.8375rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
+
+    /* ── Issue categories (root cause analysis) ── */
+    .issue-category {
+      border-left: 3px solid var(--color-border);
+      padding: 10px 0 10px 16px;
+      margin-bottom: 14px;
+    }
+    .issue-category h5, .issue-category .h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
+    .issue-category ul { margin: 0; padding-left: 18px; }
+    .issue-category li { font-size: 0.8375rem; color: var(--color-text-secondary); margin-bottom: 3px; }
+
+    /* ── Impact metric cards (big) ── */
+    .impact-cards-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .impact-big-card {
+      flex: 1;
+      min-width: 140px;
+      background: var(--color-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+    }
+    .impact-big-card.danger {
+      background: #fff5f5;
+      border-color: #ffc9c9;
+    }
+    [data-theme="dark"] .impact-big-card.danger {
+      background: rgba(224, 49, 49, 0.08);
+      border-color: rgba(224, 49, 49, 0.3);
+    }
+    .impact-big-card.growth {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    [data-theme="dark"] .impact-big-card.growth {
+      background: rgba(55, 178, 77, 0.08);
+      border-color: rgba(55, 178, 77, 0.3);
+    }
+    .impact-big-num {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .impact-big-card.danger .impact-big-num { color: #e03131; }
+    .impact-big-card.growth .impact-big-num { color: #1f7a33; }
+    [data-theme="dark"] .impact-big-card.growth .impact-big-num { color: #51cf66; }
+    .impact-big-label { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+    .impact-big-sub   { font-size: 0.75rem; color: var(--color-text-secondary); }
+
+    /* ── Iteration label divider ── */
+    .iteration-label {
+      text-align: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      padding: 24px 0 8px;
+      border-top: 1px solid var(--color-divider);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Sub-heading ── */
+    .cs-sub-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin: 20px 0 8px;
+    }
+
+    /* ── Frustration table ── */
+    .frustration-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.8375rem;
+    }
+    .frustration-table th {
+      text-align: left;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-secondary);
+      padding: 8px 12px;
+      border-bottom: 2px solid var(--color-border);
+    }
+    .frustration-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: top;
+      color: var(--color-text-secondary);
+      line-height: 1.55;
+    }
+    .frustration-table tr:last-child td { border-bottom: none; }
+    .frustration-table .fnum {
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+    .frustration-table .fname {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+    .frustration-table tr:hover td { background: var(--color-subtle); }
+
+    /* ── Growth feature card ── */
+    .growth-feature-card {
+      background: var(--color-subtle);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-primary);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .growth-feature-card h5, .growth-feature-card .h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
+    .growth-feature-card p  { font-size: 0.8375rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
+    .growth-feature-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+
+    /* ── LinkedIn card ── */
+    .linkedin-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--color-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      text-decoration: none;
+      transition: border-color 160ms ease, background 160ms ease;
+      margin-top: 16px;
+      max-width: 300px;
+    }
+    .linkedin-card:hover { border-color: #0a66c2; background: rgba(10, 102, 194, 0.06); }
+    .linkedin-card-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #0a66c2; color: #fff;
+      font-size: 0.8125rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; letter-spacing: 0.03em;
+    }
+    .linkedin-card-info { flex: 1; min-width: 0; }
+    .linkedin-card-name { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); white-space: nowrap; }
+    .linkedin-card-role { font-size: 0.75rem; color: var(--color-text-secondary); margin-top: 2px; white-space: nowrap; }
+    .linkedin-card-icon { font-size: 1.125rem; color: #0a66c2; flex-shrink: 0; }
+  

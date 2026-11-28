@@ -1,0 +1,15 @@
+---
+import { bySlug } from '../data/caseStudies';
+import Img from './Img.astro';
+import Placeholder from './Placeholder.astro';
+
+interface Props { slug: string }
+const cs = bySlug(Astro.props.slug);
+---
+{cs.heroImage ? (
+  <figure class="cs-hero-visual fade-in delay-2">
+    <Img src={cs.heroImage.src} alt={cs.heroImage.alt} width={cs.heroImage.width} height={cs.heroImage.height} loading="eager" sizes="(min-width: 1024px) 440px, 100vw" />
+  </figure>
+) : cs.heroTodo ? (
+  <div class="cs-hero-visual"><Placeholder note={cs.heroTodo} /></div>
+) : null}

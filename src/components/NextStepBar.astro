@@ -1,0 +1,28 @@
+---
+// Sticky "next step" bar on case studies: appears after the hero, hides near the page end.
+import Icon from './Icon.astro';
+import { bySlug } from '../data/caseStudies';
+import { url } from '../site';
+
+interface Props { slug: string }
+const next = bySlug(bySlug(Astro.props.slug).next);
+---
+<div class="next-step-bar" id="next-step-bar" data-visible="false">
+  <div class="next-step-inner">
+    <a href={url('Masih-Sadri-Resume.pdf')} class="btn btn-primary btn-sm" download data-track="resume_pdf_download_bar"><Icon name="download" /> Download CV</a>
+    <a href={url('contact.html')} class="btn btn-outlined btn-sm" data-contact-modal data-track="contact_bar"><Icon name="envelope" /> Contact</a>
+    <a href={url(next.href)} class="next-step-next" data-track="cs_next_bar">Next: {next.company} →</a>
+  </div>
+</div>
+<script>
+  const bar = document.getElementById('next-step-bar');
+  const hero = document.querySelector('.cs-overview');
+  const end = document.querySelector('.cs-related, .lets-talk');
+  if (bar && hero && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    let atEnd = false;
+    const update = () => bar.setAttribute('data-visible', String(pastHero && !atEnd));
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(hero);
+    if (end) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting || e.boundingClientRect.top < 0; update(); }).observe(end);
+  }
+</script>

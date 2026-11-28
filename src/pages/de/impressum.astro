@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import LegalPage from '../../components/LegalPage.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { LEGAL } from '../../site';
+import '../../styles/legal.css';
+---
+<Base title="Impressum | Masih Sadri" description="Impressum von Masih Sadri." path="de/impressum.html" lang="de" bodyClass="page-legal" noindex={!LEGAL.address}>
+  <LegalPage title="Impressum" updated="Angaben gemäß § 5 DDG">
+    <p>{LEGAL.name}</p>
+    {LEGAL.address ? <p>{LEGAL.address}</p> : <Placeholder note="Ladungsfähige Postanschrift in LEGAL.address (src/site.ts) eintragen." inline />}
+    <h2>Kontakt</h2>
+    <p>E-Mail: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></p>
+    <h2>Verantwortlich für den Inhalt</h2>
+    <p>{LEGAL.name} (Anschrift wie oben)</p>
+  </LegalPage>
+</Base>

@@ -1,0 +1,47 @@
+---
+// Small, non-blocking consent banner for Microsoft Clarity cookies (EEA/UK/CH visitors need consent).
+// Until the visitor accepts, Clarity runs without cookies. The choice is remembered in localStorage.
+import { url } from '../site';
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookies">
+  <p>
+    {t.consentText}
+    <a href={url(lang === 'de' ? 'de/datenschutz.html' : 'privacy.html')}>{t.consentMore}</a>
+  </p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-outlined btn-sm" data-consent="denied">{t.consentDecline}</button>
+    <button type="button" class="btn btn-primary btn-sm" data-consent="granted">{t.consentAccept}</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'clarity-consent';
+  const banner = document.getElementById('consent-banner');
+
+  function signal(value: string) {
+    const w = window as unknown as { clarity?: (...args: unknown[]) => void };
+    if (typeof w.clarity === 'function') {
+      w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: value });
+    }
+  }
+
+  let stored: string | null = null;
+  try { stored = localStorage.getItem(KEY); } catch {}
+
+  // The banner is in the page from the first paint (no layout shift); CSS hides it once a choice exists.
+  if (stored === 'granted' || stored === 'denied') signal(stored);
+
+  banner?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-consent]');
+    if (!btn) return;
+    const value = btn.dataset.consent as string;
+    try { localStorage.setItem(KEY, value); } catch {}
+    signal(value);
+    document.documentElement.setAttribute('data-consent', value);
+  });
+</script>

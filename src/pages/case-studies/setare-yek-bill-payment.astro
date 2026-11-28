@@ -1,0 +1,733 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseSummary from '../../components/CaseSummary.astro';
+import CaseHeroVisual from '../../components/CaseHeroVisual.astro';
+import NextCase from '../../components/NextCase.astro';
+import NextStepBar from '../../components/NextStepBar.astro';
+import Icon from '../../components/Icon.astro';
+import '../../styles/case-study.css';
+import '../../styles/pages/setare-yek-bill-payment.css';
+---
+<Base title="SetareYek Bill Payment | Masih Sadri" description="Case study: a research-led redesign grew SetareYek's bill payment share from 6% to 47% in 4.5 months, through one rollback and three iterations." path="case-studies/setare-yek-bill-payment.html" ogType="article" bodyClass="page-case-study">
+
+
+    <!-- OVERVIEW -->
+    <section class="cs-overview" style="padding-bottom:0">
+      <div class="container cs-hero-grid">
+        <div class="cs-hero-text">
+        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study · Product Design &amp; Growth</p>
+        <h1 class="cs-overview-title fade-up delay-1">From 6% to 47%: Turning a Failing Feature Into Core Value</h1>
+        <p class="cs-overview-subtitle fade-up delay-2">How I redesigned the SetareYek bill payment flow to grow market share 6%→47% in 4.5 months</p>
+        <p class="cs-overview-subtitle fade-up delay-2" style="font-size:1rem">I came in expecting one blocker. I found six. The fix wasn't a faster flow; it was a different mental model. The redesign required one production rollback, three iterations, and two self-proposed growth features the PM hadn't asked for.</p>
+
+        <div class="cs-meta-grid fade-up delay-3">
+          <div class="cs-meta-item">
+            <div class="cs-meta-label">Company</div>
+            <div class="cs-meta-value">Setare Aval (SetareYek)</div>
+          </div>
+          <div class="cs-meta-item">
+            <div class="cs-meta-label">My Role</div>
+            <div class="cs-meta-value">Sole Designer</div>
+          </div>
+          <div class="cs-meta-item">
+            <div class="cs-meta-label">Timeline</div>
+            <div class="cs-meta-value">4.5 months</div><!-- TODO(masih): add the year. "2022–2023" conflicted with the resume, which says you left Setare Aval in Mar 2022. -->
+          </div>
+          <div class="cs-meta-item">
+            <div class="cs-meta-label">Stakeholder</div>
+            <div class="cs-meta-value">Ali YaseriPour (PM)</div>
+          </div>
+        </div>
+
+        <div class="cs-stats-row fade-up delay-4">
+          <div class="cs-stat-pill">
+            <div class="cs-stat-pill-value">6%→47%</div>
+            <div class="cs-stat-pill-label">Bill payment market share</div>
+            <div class="cs-stat-pill-desc">vs. other in-app payment categories</div>
+          </div>
+          <div class="cs-stat-pill">
+            <div class="cs-stat-pill-value">20K</div>
+            <div class="cs-stat-pill-label">New users acquired</div>
+            <div class="cs-stat-pill-desc">Auto-referral feature (self-proposed)</div>
+          </div>
+          <div class="cs-stat-pill">
+            <div class="cs-stat-pill-value">1M+</div>
+            <div class="cs-stat-pill-label">Google Play installs</div>
+            <div class="cs-stat-pill-desc">SetareYek platform scale</div>
+          </div>
+        </div>
+
+        </div>
+        <CaseHeroVisual slug="setare-yek" />
+      </div>
+    </section>
+
+    <!-- 60-SECOND SUMMARY -->
+    <CaseSummary slug="setare-yek" />
+
+    <!-- BODY -->
+    <section style="background:var(--color-bg-paper);border-top:1px solid var(--color-divider)">
+      <div class="container">
+        <div class="cs-layout" style="padding-top:24px">
+
+          <!-- OUTLINE -->
+          <nav class="cs-outline" aria-label="Section outline">
+            <div class="cs-outline-title">Contents</div>
+            <ul class="cs-outline-list">
+              <li><a href="#challenge" class="cs-outline-link">The Problem</a></li>
+              <li><a href="#context" class="cs-outline-link">About SetareYek</a></li>
+              <li><a href="#metrics" class="cs-outline-link">Success Metrics</a></li>
+              <li><a href="#constraints" class="cs-outline-link">Constraints &amp; Tradeoffs</a></li>
+              <li><a href="#discovery" class="cs-outline-link">Discovery: 6 Frustrations</a></li>
+              <li><a href="#reframe" class="cs-outline-link">The Strategic Reframe</a></li>
+              <li><a href="#iter1" class="cs-outline-link">Iteration 1: Latency Assumption</a></li>
+              <li><a href="#iter2" class="cs-outline-link">Iteration 2: 3-Day Fix</a></li>
+              <li><a href="#iter3" class="cs-outline-link">Iteration 3: Full Solution</a></li>
+              <li><a href="#testing" class="cs-outline-link">Usability Testing</a></li>
+              <li><a href="#impact" class="cs-outline-link">The Impact</a></li>
+              <li><a href="#differently" class="cs-outline-link">What I'd Do Differently</a></li>
+              <li><a href="#learnings" class="cs-outline-link">Key Learnings</a></li>
+            </ul>
+          </nav>
+
+          <!-- CONTENT -->
+          <div class="cs-content">
+
+            <!-- CHALLENGE -->
+            <div id="challenge" class="cs-section fade-up">
+              <h2 class="cs-section-title">The Problem</h2>
+              <p class="cs-section-summary">Bill payment was underused. Users had the feature but avoided it, choosing to pay through banks, ATMs, or external apps instead.</p>
+              <div class="cs-body">
+                <p>Baseline market share: <strong>6% of bill payment volume</strong>, measured internally against other SetareYek payment categories.</p>
+                <p>The strategic stakes: if SetareYek didn't make in-app bill payment compelling soon, banks and dedicated fintech apps would lock in the habit. The PM wanted me to find out <em>why</em> users weren't using it, and then fix it.</p>
+              </div>
+              <ul class="cs-bullets">
+                <li class="cs-bullet">High drop-off at specific steps in the payment flow</li>
+                <li class="cs-bullet">Users spending unusually long on single screens</li>
+                <li class="cs-bullet">Many abandoned attempts before payment confirmation</li>
+                <li class="cs-bullet">Users who'd paid once rarely returning to pay again</li>
+              </ul>
+              <blockquote class="cs-quote">
+                <p class="cs-quote-text">"People pay bills every month; it's not optional. So why are they avoiding our app?"</p>
+                <div class="cs-quote-author">The research question I started with</div>
+              </blockquote>
+            </div>
+
+            <!-- CONTEXT -->
+            <details id="context" class="cs-section cs-about fade-up">
+              <summary>About SetareYek: background</summary>
+              <h2 class="cs-section-title">About SetareYek</h2>
+              <p class="cs-section-summary">SetareYek is the main consumer fintech app of Setare Aval Co., the payment subsidiary of IR-MCI, Iran's largest mobile telecom.</p>
+              <div class="cs-metrics-row">
+                <div class="cs-metric-card">
+                  <div class="cs-metric-value">1M+</div>
+                  <div class="cs-metric-label">Google Play installs</div>
+                  <div class="cs-metric-desc">Additional Cafe Bazaar installs not publicly disclosed</div>
+                </div>
+                <div class="cs-metric-card">
+                  <div class="cs-metric-value">Blue ocean</div>
+                  <div class="cs-metric-label">Strategic context</div>
+                  <div class="cs-metric-desc">In-app bill payment turning competitive, with the first-mover window closing</div>
+                </div>
+              </div>
+              <div class="cs-body">
+                <p><strong>The opportunity:</strong> Bill payment is a high-frequency, high-stress task every household faces monthly. If we could own it inside the app, we'd become indispensable.</p>
+                <p><strong>The problem:</strong> The feature existed. Almost nobody used it.</p>
+              </div>
+            </details>
+
+            <!-- SUCCESS METRICS -->
+            <div id="metrics" class="cs-section fade-up">
+              <h2 class="cs-section-title">Success Metrics</h2>
+              <p class="cs-section-summary">North star and non-negotiable guardrails defined before a single wireframe.</p>
+              <div class="cs-body">
+                <p><strong>North star:</strong> % of total SetareYek internal payment volume going through in-app bill payment, vs. other payment categories.</p>
+              </div>
+              <div class="cs-key-findings">
+                <div class="cs-key-findings-header"><Icon name="shield-check" /> Non-negotiable guardrails</div>
+                <ul class="cs-key-findings-list">
+                  <li class="cs-key-findings-item">Must not break the existing flow for power users</li>
+                  <li class="cs-key-findings-item">Must work on the spectrum of devices used across Iran (low-end Android included)</li>
+                  <li class="cs-key-findings-item">Must not introduce new friction in pursuit of new features</li>
+                  <li class="cs-key-findings-item">Receipt sharing must satisfy landlords (verifiable by non-app users)</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- CONSTRAINTS -->
+            <div id="constraints" class="cs-section fade-up">
+              <h2 class="cs-section-title">Constraints &amp; Tradeoffs</h2>
+              <p class="cs-section-summary">Four constraints shaped every design decision in this project.</p>
+              <div class="learnings-list">
+                <div class="learning-item">
+                  <span class="learning-num">1</span>
+                  <div>
+                    <h3 class="h5">Government-regulated payment codes</h3>
+                    <p>I couldn't change the 29 digits users had to enter, since that was set by national infrastructure. I had to design <em>around</em> the constraint, not eliminate it. Solution: enter once, store, refresh automatically.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">2</span>
+                  <div>
+                    <h3 class="h5">Trust gap with landlords</h3>
+                    <p>Landlords are non-users of the app, but they're gatekeepers of whether tenants can use the feature. Any digital receipt had to be verifiable by someone who'd never installed SetareYek.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">3</span>
+                  <div>
+                    <h3 class="h5">Loss of administrative paper</h3>
+                    <p>Killing the paper bill created real-world problems for users (property sales, ADSL registration). The design had to make the digital version <em>more</em> useful than paper, not just equivalent.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">4</span>
+                  <div>
+                    <h3 class="h5">3 iterations only</h3>
+                    <p>Each iteration cost roughly 2–3 weeks of dev queue time. I couldn't afford more than three swings before the strategic window closed. This made the Iteration 1 failure especially costly.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DISCOVERY -->
+            <div id="discovery" class="cs-section fade-up">
+              <h2 class="cs-section-title">Discovery: 6 Frustrations, Not 1</h2>
+              <p class="cs-section-summary">I started expecting to find one main blocker. What I found was structural.</p>
+              <div class="cs-body">
+                <p>I ran in-depth interviews with building managers, heads of households, and everyday users, combined with session recordings, drop-off analysis, and contextual inquiry. That meant observing bill payment in real contexts, including a building manager's physical notebook.</p>
+                <p>Six distinct frustrations were each contributing to abandonment:</p>
+              </div>
+
+              <div style="overflow-x:auto;margin:16px 0">
+                <table class="frustration-table">
+                  <thead>
+                    <tr>
+                      <th style="width:32px">#</th>
+                      <th style="width:200px">Frustration</th>
+                      <th>What I learned</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="fnum">1</td>
+                      <td class="fname">Flow too difficult</td>
+                      <td>Users had to enter a 13-digit bill code and a 16-digit payment code every time, then request the bill. Pure friction, from scratch each monthly cycle.</td>
+                    </tr>
+                    <tr>
+                      <td class="fnum">2</td>
+                      <td class="fname">No proof for landlords</td>
+                      <td>Users preferred paper receipts because landlords asked for proof. Online payment broke this trust loop between tenant and landlord.</td>
+                    </tr>
+                    <tr>
+                      <td class="fnum">3</td>
+                      <td class="fname">Physical bills got lost</td>
+                      <td>Municipalities mailed bills, users misplaced them, and then couldn't pay because they had no codes. No fallback.</td>
+                    </tr>
+                    <tr>
+                      <td class="fnum">4</td>
+                      <td class="fname">Forgetting to pay on time</td>
+                      <td>No reminder system. Late fees were a constant complaint, and a reason to distrust the app after the fact.</td>
+                    </tr>
+                    <tr>
+                      <td class="fnum">5</td>
+                      <td class="fname">Paper had administrative value</td>
+                      <td>Users needed paper bills as proof for selling property or registering for ADSL internet. Going digital felt like losing legal leverage.</td>
+                    </tr>
+                    <tr>
+                      <td class="fnum">6</td>
+                      <td class="fname">No payment history</td>
+                      <td>Users wanted to see what they'd paid and when, for both memory and documentation. The app had no record of past payments.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <blockquote class="cs-quote">
+                <p class="cs-quote-text">"Entering this 13-digit code every single month is torture."</p>
+                <div class="cs-quote-author">Head of Household</div>
+                <div class="cs-quote-role">Pays all family bills monthly · Constantly forgets due dates · Needs to avoid re-entering codes</div>
+              </blockquote>
+              <blockquote class="cs-quote">
+                <p class="cs-quote-text">"I make photocopies of every receipt and give them to residents. I need proof that it's paid."</p>
+                <div class="cs-quote-author">Building Manager, Age 55+</div>
+                <div class="cs-quote-role">Manages utilities for entire apartment building · Zero tolerance for ambiguity · Needs official documentation</div>
+              </blockquote>
+            </div>
+
+            <!-- REFRAME -->
+            <div id="reframe" class="cs-section fade-up">
+              <h2 class="cs-section-title">The Strategic Reframe</h2>
+              <p class="cs-section-summary">The lift came from this reframe, not from the visual design.</p>
+              <div class="cs-highlights">
+                <div class="cs-highlight" style="font-size:1.125rem;font-weight:700;line-height:1.6">Bill payment couldn't be designed as a faster button. It had to be designed as an <strong>inventory system</strong>: a place where users' bills lived, updated themselves, and could be paid, shared, and referenced over time.</div>
+              </div>
+              <div class="cs-body">
+                <p><strong>This single insight changed every downstream decision.</strong></p>
+                <p>The physical world already had this system. Building managers kept notebooks of bill IDs. Households set calendar reminders. People made photocopies of receipts. The digital design needed to replace each of these behaviours, not just the payment step.</p>
+              </div>
+              <ul class="cs-bullets">
+                <li class="cs-bullet">Keep notebooks of bill IDs → <strong>Digital bill inventory</strong> (enter once, stored permanently)</li>
+                <li class="cs-bullet">Set calendar reminders → <strong>Smart due-date notifications</strong></li>
+                <li class="cs-bullet">Make photocopies of receipts → <strong>Shareable official digital receipts</strong> with landlord verification</li>
+              </ul>
+            </div>
+
+            <!-- ITERATION 1 -->
+            <NextCase slug="setare-yek" />
+
+            <div id="iter1" class="cs-section fade-up">
+              <h2 class="cs-section-title">Iteration 1: The Latency Assumption I Missed</h2>
+              <p class="cs-section-summary">I designed iteration 1 in 5 days after 14 days of research. Live for ~24 hours before rollback.</p>
+              <div class="cs-body">
+                <p>The core idea: a list of bill cards, each showing the current bill price prominently with a "Pay Now" button. Click → pay. Minimal friction.</p>
+                <p>It went into the dev queue, launched 14 days later. Live for ~24 hours before rollback.</p>
+              </div>
+
+              <div class="impact-cards-row">
+                <div class="impact-big-card danger">
+                  <div class="impact-big-num">24h</div>
+                  <div class="impact-big-label">Time to production failure</div>
+                  <div class="impact-big-sub">~24h before rollback</div>
+                </div>
+              </div>
+
+              <p class="cs-sub-title">What went wrong</p>
+              <div class="issue-category" style="border-left-color:#e03131">
+                <h3 class="h5">The latency assumption</h3>
+                <ul>
+                  <li>Building a list of bill cards with live price data required fetching the current price for every bill on every list render</li>
+                  <li>At scale, this took noticeable time, so the list either loaded slowly or partially</li>
+                  <li>Users who'd previously used the old flow opened the new screen, saw nothing, and left</li>
+                </ul>
+              </div>
+              <div class="issue-category" style="border-left-color:#f76707">
+                <h3 class="h5">How I detected it</h3>
+                <ul>
+                  <li>The DevOps team identified the bill payment volume drop ~24 hours after launch and flagged it to PM Ali</li>
+                  <li>Not fast by my standards now, but fast enough to roll back before the damage compounded</li>
+                </ul>
+              </div>
+
+              <div class="cs-key-findings">
+                <div class="cs-key-findings-header"><Icon name="exclamation-triangle-fill" /> What I should have caught earlier</div>
+                <ul class="cs-key-findings-list">
+                  <li class="cs-key-findings-item">I designed for an idealised state where data was already available. I didn't model the network and rendering cost of fetching live bill prices for every card on first paint.</li>
+                  <li class="cs-key-findings-item">A senior designer should treat latency as a UX dimension, not a technical handoff question.</li>
+                </ul>
+              </div>
+              <p class="cs-note">What I chose NOT to do here: patch the failure and re-launch quickly. The broken state was giving me exactly the insight I needed about what the system had to handle.</p>
+            </div>
+
+            <!-- ITERATION 2 -->
+            <div id="iter2" class="cs-section fade-up">
+              <h2 class="cs-section-title">Iteration 2: Three Days to Fix</h2>
+              <p class="cs-section-summary">Three architectural changes. Design completed in 3 days; full iteration shipped after standard dev cycle.</p>
+              <div class="refined-list">
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="hand-index" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">"Update Price" instead of "Pay Now" on cards</h3>
+                    <p>The card no longer pretended to have live data. Each card showed the saved bill identifier; the price loaded only when the user explicitly tapped "Update Price." This pushed the cost from list-render time to user-initiated action: predictable, controllable, and feedback-clear.</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="hourglass-split" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Loading states everywhere</h3>
+                    <p>Both the list view and individual cards now had explicit loading states. No more empty screens that looked broken. Users always knew the app was working.</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="archive" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Saved bill inventory as the core mental model</h3>
+                    <p>Users entered the 29 digits <em>once</em>, named the bill (e.g. "Apartment electricity"), and from then on the bill lived in their inventory. Update price → pay → keep history. The inventory system concept fully implemented.</p>
+                  </div>
+                </div>
+              </div>
+              <p class="cs-note"><strong>Frustrations resolved at this stage:</strong> #1 (flow too difficult, via persistent identifiers) and #3 (physical bills lost, via the inventory itself) were solved at the architectural level here, not at the feature level.</p>
+            </div>
+
+            <!-- ITERATION 3 -->
+            <div id="iter3" class="cs-section fade-up">
+              <h2 class="cs-section-title">Iteration 3: Full Solution + Two Growth Features</h2>
+              <p class="cs-section-summary">With the inventory architecture stable, I addressed the remaining 4 frustrations, and proposed two growth features that weren't in the PM's brief.</p>
+
+              <p class="cs-sub-title">Solving the remaining 4 frustrations</p>
+              <div class="refined-list">
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="share" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Receipt sharing for landlords</h3>
+                    <p>Users could share digital receipts directly. I wrote in-receipt verification instructions so landlords, who are non-app users, could verify authenticity through Setare Aval's public verification page. Solved frustrations #2 and #5 simultaneously: digital receipts now had administrative weight.</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="sort-down" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Time-ordered bill list</h3>
+                    <p>Bills sorted by time-to-pay, with the most urgent on top. Solved frustration #4 (forgetting to pay on time).</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="clock-history" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Full payment history</h3>
+                    <p>Every paid bill stayed in a searchable history view. Solved frustration #6 (no record of what was paid and when).</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="bookmark-check" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Persistent bill identifiers</h3>
+                    <p>Once entered, the 13- and 16-digit codes never had to be re-entered, since they were tied permanently to that named bill in inventory. Solved frustration #1 at the structural level.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cs-key-findings" style="margin:16px 0">
+                <div class="cs-key-findings-header"><Icon name="map" /> Frustration mapping recap</div>
+                <ul class="cs-key-findings-list">
+                  <li class="cs-key-findings-item"><strong>Iteration 2 (architecture)</strong> → solved #1 (flow too difficult) and #3 (physical bills lost)</li>
+                  <li class="cs-key-findings-item"><strong>Iteration 3 (features)</strong> → solved #2 (no proof for landlords), #4 (forgetting to pay on time), #5 (paper had administrative value), #6 (no payment history)</li>
+                  <li class="cs-key-findings-item">All 6 frustrations addressed across the redesign.</li>
+                </ul>
+              </div>
+
+              <figure style="margin:24px 0 0">
+                <div class="flowchart-wrapper">
+                  <svg class="flowchart-svg" viewBox="0 0 762 542" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Notification decision flow after purchasing internet or top-up for another user">
+                    <defs>
+                      <marker id="fc-arrow-bp" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                        <polygon class="fc-arrowhead" points="0 0, 8 3, 0 6"/>
+                      </marker>
+                    </defs>
+
+                    <!-- ── CONNECTORS (drawn behind nodes) ── -->
+
+                    <!-- Start → Diamond 1 -->
+                    <line class="fc-line" x1="138" y1="100" x2="210" y2="100" marker-end="url(#fc-arrow-bp)"/>
+
+                    <!-- Diamond 1 Yes → Msg A (top) -->
+                    <line class="fc-line" x1="358" y1="100" x2="473" y2="100" marker-end="url(#fc-arrow-bp)"/>
+                    <text class="fc-edge-label" x="404" y="93">Yes</text>
+
+                    <!-- Diamond 1 No → Diamond 2 (stepped path) -->
+                    <line class="fc-line" x1="285" y1="173" x2="285" y2="220"/>
+                    <line class="fc-line" x1="285" y1="220" x2="195" y2="220"/>
+                    <line class="fc-line" x1="195" y1="220" x2="195" y2="263" marker-end="url(#fc-arrow-bp)"/>
+                    <text class="fc-edge-label" x="293" y="202">No</text>
+
+                    <!-- Diamond 2 Yes → Diamond 3 -->
+                    <line class="fc-line" x1="265" y1="335" x2="358" y2="335" marker-end="url(#fc-arrow-bp)"/>
+                    <text class="fc-edge-label" x="291" y="328">Yes</text>
+
+                    <!-- Diamond 3 Yes → Msg A (mid) -->
+                    <line class="fc-line" x1="490" y1="335" x2="583" y2="335" marker-end="url(#fc-arrow-bp)"/>
+                    <text class="fc-edge-label" x="516" y="328">Yes</text>
+
+                    <!-- Diamond 3 No → Msg B (stepped path) -->
+                    <line class="fc-line" x1="425" y1="400" x2="425" y2="415"/>
+                    <line class="fc-line" x1="425" y1="415" x2="583" y2="415" marker-end="url(#fc-arrow-bp)"/>
+                    <text class="fc-edge-label" x="433" y="411">No</text>
+
+                    <!-- Diamond 2 No → Msg C (long stepped path) -->
+                    <line class="fc-line" x1="195" y1="405" x2="195" y2="499"/>
+                    <line class="fc-line" x1="195" y1="499" x2="583" y2="499" marker-end="url(#fc-arrow-bp)"/>
+                    <text class="fc-edge-label" x="203" y="460">No</text>
+
+                    <!-- ── NODES ── -->
+
+                    <!-- Start box -->
+                    <rect class="fc-box" x="8" y="55" width="130" height="90" rx="8"/>
+                    <text class="fc-box-text" x="73" y="76">
+                      <tspan x="73" dy="0">After making a</tspan>
+                      <tspan x="73" dy="13">purchase (internet</tspan>
+                      <tspan x="73" dy="13">package or mobile</tspan>
+                      <tspan x="73" dy="13">top-up) for</tspan>
+                      <tspan x="73" dy="13">another user</tspan>
+                    </text>
+
+                    <!-- Diamond 1 -->
+                    <polygon class="fc-diamond" points="285,27 358,100 285,173 212,100"/>
+                    <text class="fc-diamond-text" x="285" y="72">
+                      <tspan x="285" dy="0">Has this user, for</tspan>
+                      <tspan x="285" dy="11">whom the internet</tspan>
+                      <tspan x="285" dy="11">or top-up has been</tspan>
+                      <tspan x="285" dy="11">purchased, recently</tspan>
+                      <tspan x="285" dy="11">been invited to</tspan>
+                      <tspan x="285" dy="11">the app?</tspan>
+                    </text>
+
+                    <!-- Msg A (top) -->
+                    <rect class="fc-box" x="473" y="72" width="167" height="56" rx="8"/>
+                    <text class="fc-box-text" x="556" y="94">
+                      <tspan x="556" dy="0">Send him</tspan>
+                      <tspan x="556" dy="14">message A</tspan>
+                    </text>
+
+                    <!-- Diamond 2 -->
+                    <polygon class="fc-diamond" points="195,265 265,335 195,405 125,335"/>
+                    <text class="fc-diamond-text" x="195" y="323">
+                      <tspan x="195" dy="0">Is the user a</tspan>
+                      <tspan x="195" dy="11">member of</tspan>
+                      <tspan x="195" dy="11">Setare Aval?</tspan>
+                    </text>
+
+                    <!-- Diamond 3 -->
+                    <polygon class="fc-diamond" points="425,270 490,335 425,400 360,335"/>
+                    <text class="fc-diamond-text" x="425" y="329">
+                      <tspan x="425" dy="0">Is he an</tspan>
+                      <tspan x="425" dy="11">active user?</tspan>
+                    </text>
+
+                    <!-- Msg A (mid) -->
+                    <rect class="fc-box" x="583" y="307" width="167" height="56" rx="8"/>
+                    <text class="fc-box-text" x="666" y="329">
+                      <tspan x="666" dy="0">Send him</tspan>
+                      <tspan x="666" dy="14">message A</tspan>
+                    </text>
+
+                    <!-- Msg B -->
+                    <rect class="fc-box" x="583" y="382" width="167" height="66" rx="8"/>
+                    <text class="fc-box-text" x="666" y="403">
+                      <tspan x="666" dy="0">Send him message B</tspan>
+                      <tspan x="666" dy="13">(We will invite him</tspan>
+                      <tspan x="666" dy="13">to be more active)</tspan>
+                    </text>
+
+                    <!-- Msg C -->
+                    <rect class="fc-box" x="583" y="466" width="167" height="66" rx="8"/>
+                    <text class="fc-box-text" x="666" y="481">
+                      <tspan x="666" dy="0">Send him message C</tspan>
+                      <tspan x="666" dy="13">(We will send him</tspan>
+                      <tspan x="666" dy="13">referral code &amp; intro)</tspan>
+                    </text>
+                  </svg>
+                </div>
+                <figcaption style="font-size:0.8rem;color:var(--color-text-secondary);text-align:center;margin-top:8px;font-style:italic">Iteration 3: full bill inventory flow with history, receipt sharing, and time-ordered list</figcaption>
+              </figure>
+
+              <p class="cs-sub-title">Two growth features I proposed (not in PM brief)</p>
+              <div class="cs-body">
+                <p>During discovery I noticed two patterns the PM hadn't asked about. I held them, validated them through the same research method as the core feature, and proposed them for iteration 3, backed by data, not opportunism.</p>
+              </div>
+
+              <div class="growth-feature-card">
+                <div class="growth-feature-label">Feature A</div>
+                <h3 class="h5">Family package visibility</h3>
+                <p>Research showed that many bill-payers purchased internet packages and top-ups <em>on behalf of</em> family members. The pain: they didn't know when a family member's package would expire, so renewals were late or guesswork. I designed a view showing how much of each purchased package remained, visible to the buyer, not just the recipient. This turned a one-off transaction into a recurring relationship.</p>
+              </div>
+
+              <div class="growth-feature-card">
+                <div class="growth-feature-label">Feature B: Auto-referral via gift payment</div>
+                <h3 class="h5">Pay on behalf of → auto-invite recipient</h3>
+                <p>Extended Feature A: users could pay phone bills <em>on behalf of</em> parents, friends, or family. After a successful gift payment, the app auto-invited the recipient to download SetareYek with a referral code tied to the gift transaction.</p>
+              </div>
+
+              <div class="impact-cards-row">
+                <div class="impact-big-card growth">
+                  <div class="impact-big-num">~60K</div>
+                  <div class="impact-big-label">Referral invitations sent</div>
+                  <div class="impact-big-sub">First 2 months of Feature B</div>
+                </div>
+                <div class="impact-big-card growth">
+                  <div class="impact-big-num">~1 in 3</div>
+                  <div class="impact-big-label">Referral conversion rate</div>
+                  <div class="impact-big-sub">~20K new active users acquired</div>
+                </div>
+              </div>
+              <p class="cs-note">Both features were my proposals; neither was in the PM's original brief. The growth impact was on top of the 6%→47% payment-share lift, not part of it.</p>
+            </div>
+
+            <!-- USABILITY TESTING -->
+            <div id="testing" class="cs-section fade-up">
+              <h2 class="cs-section-title">Usability Testing</h2>
+              <p class="cs-section-summary">After iteration 3 design but before development, I ran 2 weeks of usability testing solo, the safeguard iteration 1 skipped.</p>
+              <div class="cs-body">
+                <p><strong>Format:</strong> Mixed. Moderated sessions for the core flows (inventory creation, bill update + payment, receipt sharing) and unmoderated tasks for the discovery flows (history search, family package view).</p>
+                <p><strong>Recruitment:</strong> SetareYek's existing user base and personal network, covering both personas: Head of Household and Building Manager.</p>
+                <p><strong>Four core flows tested:</strong> inventory creation, bill update + payment, receipt sharing with landlord verification, payment history search.</p>
+                <p><strong>What I found and fixed before dev:</strong></p>
+              </div>
+              <ul class="cs-bullets">
+                <li class="cs-bullet">Tap target issues on the bill cards, especially for the older Building Manager persona</li>
+                <li class="cs-bullet">The "share" affordance was unclear, so users didn't realise digital receipts could be sent outside the app</li>
+                <li class="cs-bullet">Verification instruction copy needed simplification for non-technical landlords</li>
+              </ul>
+              <div class="cs-highlights">
+                <div class="cs-highlight">This testing window is the reason iteration 3 didn't break in production. Iteration 1 skipped it.</div>
+              </div>
+            </div>
+
+            <!-- IMPACT -->
+            <div id="impact" class="cs-section fade-up">
+              <h2 class="cs-section-title">The Impact</h2>
+              <p class="cs-section-summary">Bill payment went from being SetareYek's smallest payment line to being the largest in volume.</p>
+              <div class="impact-cards-row">
+                <div class="impact-big-card">
+                  <div class="impact-big-num">6%→47%</div>
+                  <div class="impact-big-label">Bill payment market share</div>
+                  <div class="impact-big-sub">vs. other in-app payment categories</div>
+                </div>
+                <div class="impact-big-card">
+                  <div class="impact-big-num">4.5 mo</div>
+                  <div class="impact-big-label">Design to peak adoption</div>
+                  <div class="impact-big-sub">2.5 mo design + dev, 2 mo ramp</div>
+                </div>
+              </div>
+              <p class="cs-note">Source: internal application payment share, measured against other payment categories within SetareYek. Nationwide scope.</p>
+
+              <p class="cs-sub-title">Quantitative results</p>
+              <ul class="cs-bullets">
+                <li class="cs-bullet">Bill payment market share grew from 6% to 47% of in-app payment share (vs. other SetareYek payment categories) across 3 iterations</li>
+                <li class="cs-bullet">~20,000 new active users acquired in first 2 months of the auto-referral feature</li>
+                <li class="cs-bullet">~1 in 3 referrals converted from gift payment invitations (~60,000 invitations sent in that window)</li>
+                <li class="cs-bullet">Total time to peak: ~4.5 months (2.5 months design + development, 2 months adoption ramp)</li>
+              </ul>
+
+              <p class="cs-sub-title">Qualitative results</p>
+              <ul class="cs-bullets">
+                <li class="cs-bullet">Users who'd previously churned returned, because the inventory model removed the re-entry friction that drove abandonment</li>
+                <li class="cs-bullet">Landlords accepted digital receipts, because the verification instructions solved the trust loop outside the app</li>
+                <li class="cs-bullet">Bill payment became a primary value proposition rather than a neglected feature</li>
+              </ul>
+            </div>
+
+            <!-- WHAT I'D DO DIFFERENTLY -->
+            <div id="differently" class="cs-section fade-up">
+              <h2 class="cs-section-title">What I'd Do Differently</h2>
+              <div class="refined-list">
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="wifi" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Model latency as a design dimension from the start</h3>
+                    <p>I designed for the ideal data state, not the real one. I now treat "what does this look like at the slowest acceptable network speed?" as a required design exercise, not a technical handoff question. Iteration 1 would not have broken in production.</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="diagram-2" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Run a smaller pilot before full rollout</h3>
+                    <p>Iteration 1 went to 100% of users at launch. If I'd run it on a 5% cohort first, the price-fetch cost would have shown up the same way but with much less business damage and a faster rollback.</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="bar-chart-line" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Build the measurement dashboard before iteration 1 ships, not after</h3>
+                    <p>We caught the 24-hour drop because DevOps was watching infrastructure metrics, not because I'd instrumented the design for measurement. A senior designer owns the measurement framework as part of the design, not as a post-launch ask.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LEARNINGS -->
+            <div id="learnings" class="cs-section fade-up">
+              <h2 class="cs-section-title">Key Learnings</h2>
+              <div class="learnings-list">
+                <div class="learning-item">
+                  <span class="learning-num">1</span>
+                  <div>
+                    <h3 class="h5">Reframe before you redesign</h3>
+                    <p>I came in expecting "make payment faster." The real solution was "build an inventory system." That reframe, not the visual design, is what drove the 6%→47% lift.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">2</span>
+                  <div>
+                    <h3 class="h5">Design doesn't exist in isolation</h3>
+                    <p>Even perfect UX fails without technical performance. Latency is a design dimension. The 24-hour rollback was a direct consequence of not treating it as one.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">3</span>
+                  <div>
+                    <h3 class="h5">Emotional needs are functional needs</h3>
+                    <p>The receipt wasn't decoration; it was the entire value proposition. A landlord who can't verify a digital payment doesn't accept it. Design the full trust chain, not just the flow.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">4</span>
+                  <div>
+                    <h3 class="h5">Failure can be your most valuable data</h3>
+                    <p>Owning the iteration 1 rollback without defending it, redesigning in 3 days, and using the failure to set testing standards: that was the senior move. The fast rollback mattered more than the fast launch.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">5</span>
+                  <div>
+                    <h3 class="h5">The brief is the floor, not the ceiling</h3>
+                    <p>Family package visibility and auto-referral were my proposals, not the PM's. Both shipped. Auto-referral acquired ~20K active users. Discovery work pays for itself when you use it to see beyond the brief.</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="cs-sub-title" style="margin-top:28px">A note on PM</p>
+              <div class="cs-body">
+                <p>Special thanks to Ali YaseriPour, who gave me space to push beyond the original scope. Family Package Visibility and Auto-Referral were not in his original brief, and he backed both proposals against business risk. The 20K acquisitions wouldn't exist without that trust.</p>
+              </div>
+              <a href="https://www.linkedin.com/in/mohammad-ali-yaseri-231a97b6/" target="_blank" rel="noopener noreferrer" class="linkedin-card">
+                <div class="linkedin-card-avatar">AY</div>
+                <div class="linkedin-card-info">
+                  <div class="linkedin-card-name">Ali YaseriPour</div>
+                  <div class="linkedin-card-role">Product Manager · Setare Aval</div>
+                </div>
+                <Icon name="linkedin" class="linkedin-card-icon" />
+              </a>
+
+              <p class="cs-note" style="margin-top:24px">Confidentiality: Market share figures (6%→47%) measured internally against other SetareYek payment categories, not against external competitors. Adoption timeframe of 4.5 months represents design close to peak adoption. Company named with permission. SQL queries and database access were performed with explicit PM approval.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED -->
+    <section class="cs-related">
+      <div class="container">
+        <p class="cs-related-tag">Keep Exploring</p>
+        <h2>More ways I design for impact</h2>
+        <p class="cs-related-sub">Dive into other collaborations or get to know the person behind the work. Pick another case study, peek inside my story, or reach out directly.</p>
+        <div class="cs-related-grid">
+          <a href="divar-secure-call.html" class="cs-related-card">
+            <div class="cs-related-card-tag">Trust &amp; Safety</div>
+            <h3 class="h4">The Story of Reducing Harassment by 60% on Divar</h3>
+            <p>We reduced harassment reports by 60% by building a proxy number system that still protects 1.2M weekly users in Iran's largest marketplace.</p>
+            <span class="cs-related-card-link">Read the case study →</span>
+          </a>
+          <a href="setare-aval-engagement.html" class="cs-related-card">
+            <div class="cs-related-card-tag">Retention &amp; Growth</div>
+            <h3 class="h4">Turning One-Time Visitors into Lifelong Customers at Setare Aval</h3>
+            <p>Re-architected lifecycle journeys that doubled retained revenue and converted referral cohorts into 60k+ daily active users.</p>
+            <span class="cs-related-card-link">Read the case study →</span>
+          </a>
+        </div>
+        <div class="cs-related-cta">
+          <a href="../my-story.html" class="btn-dark-primary">Visit My Story</a>
+          <a href="../contact.html" class="btn-dark-ghost">Start a conversation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lets-talk">
+      <div class="container">
+        <div class="lets-talk-inner fade-up">
+          <p class="eyebrow" style="text-align:center;margin-bottom:12px">Let's Connect</p>
+          <h2>Liked What You Saw?</h2>
+          <p>I'm open to discussing new projects, design challenges, or potential collaborations.</p>
+          <div class="lets-talk-actions">
+            <a href="../contact.html" class="btn btn-primary" data-contact-modal data-contact-page="../contact.html">Get in Touch</a>
+            <a href="../#section-case-studies" class="btn btn-outlined">All Case Studies</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  <script>
+    import '../../scripts/case-study.js';
+    import '../../scripts/code-blocks.js';
+  </script>
+  <NextStepBar slug="setare-yek" />
+</Base>

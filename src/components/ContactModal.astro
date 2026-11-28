@@ -1,0 +1,25 @@
+---
+// "Get in touch" dialog. Email first: EU recruiters rarely use Telegram.
+import Icon from './Icon.astro';
+import { url, EMAIL, LINKEDIN, TELEGRAM } from '../site';
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<dialog id="contact-modal" class="cm-dialog" aria-labelledby="cm-title">
+  <div class="cm-card">
+    <button type="button" class="cm-close" data-close aria-label={t.close}><Icon name="x-lg" /></button>
+    <div class="cm-icon"><Icon name="envelope" /></div>
+    <h2 class="cm-title" id="cm-title">{t.modalTitle}</h2>
+    <p class="cm-desc">{t.modalDesc}</p>
+    <a href={`mailto:${EMAIL}`} class="cm-cta"><Icon name="envelope" /> {t.modalEmail}</a>
+    <p class="cm-alt-row">
+      {t.modalAlt}:
+      <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+      <a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a> ·
+      <a href={url(lang === 'de' ? 'de/contact.html' : 'contact.html')}>{lang === 'de' ? 'Kontaktseite' : 'Contact page'}</a>
+    </p>
+  </div>
+</dialog>

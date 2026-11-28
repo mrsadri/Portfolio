@@ -1,0 +1,33 @@
+.legal-page {
+  padding: 64px 0 96px;
+}
+
+.legal-container {
+  max-width: 760px;
+}
+
+.legal-page h1 {
+  margin-bottom: 8px;
+}
+
+.legal-updated {
+  font-size: 0.875rem;
+  margin-bottom: 32px;
+}
+
+.legal-page h2 {
+  font-size: 1.25rem;
+  margin: 32px 0 8px;
+}
+
+.legal-page p,
+.legal-page li {
+  color: var(--color-text-primary);
+  line-height: 1.7;
+}
+
+.legal-page ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 8px 0;
+}

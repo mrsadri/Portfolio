@@ -1,0 +1,830 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseSummary from '../../components/CaseSummary.astro';
+import CaseHeroVisual from '../../components/CaseHeroVisual.astro';
+import NextCase from '../../components/NextCase.astro';
+import NextStepBar from '../../components/NextStepBar.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import '../../styles/case-study.css';
+import '../../styles/pages/divar-secure-call.css';
+---
+<Base title="Divar Secure Call | Masih Sadri" description="Case study: as solo designer, Masih Sadri cut harassment reports on Divar by 60% with a proxy-calling system that protects 1.2M users every week." path="case-studies/divar-secure-call.html" ogType="article" bodyClass="page-case-study">
+
+
+    <!-- OVERVIEW -->
+    <section class="cs-overview" style="padding-bottom:0">
+      <div class="container cs-hero-grid">
+        <div class="cs-hero-text">
+        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study · Trust &amp; Safety</p>
+        <h1 class="cs-overview-title fade-up delay-1">Solving Harassment at Scale</h1>
+        <p class="cs-overview-subtitle fade-up delay-2">How I Protected 1.2M Users on Iran's Largest Marketplace</p>
+        <p class="cs-overview-subtitle fade-up delay-2" style="font-size:1rem">We reduced harassment incidents by 60% inside Divar's clothing category by building a proxy calling experience that now protects 1.2M weekly users.</p>
+
+        <div class="cs-meta-grid fade-up delay-3">
+          <div class="cs-meta-item">
+            <div class="cs-meta-label">Company</div>
+            <div class="cs-meta-value">Divar</div>
+          </div>
+          <div class="cs-meta-item">
+            <div class="cs-meta-label">Category</div>
+            <div class="cs-meta-value">Fashion &amp; Clothing</div>
+          </div>
+          <div class="cs-meta-item">
+            <div class="cs-meta-label">My Role</div>
+            <div class="cs-meta-value">Senior UX Designer (Solo)</div>
+          </div>
+          <div class="cs-meta-item">
+            <div class="cs-meta-label">Timeline</div>
+            <div class="cs-meta-value">May – June 2023</div>
+          </div>
+        </div>
+
+        <div class="cs-stats-row fade-up delay-4">
+          <div class="cs-stat-pill">
+            <div class="cs-stat-pill-value">▼60%</div>
+            <div class="cs-stat-pill-label">Harassment reports</div>
+            <div class="cs-stat-pill-desc">Within 8 weeks of launch</div>
+          </div>
+          <div class="cs-stat-pill">
+            <div class="cs-stat-pill-value">1.2M</div>
+            <div class="cs-stat-pill-label">Weekly users safeguarded</div>
+            <div class="cs-stat-pill-desc">Ongoing safety infrastructure</div>
+          </div>
+        </div>
+
+        </div>
+        <CaseHeroVisual slug="divar" />
+      </div>
+    </section>
+
+    <!-- 60-SECOND SUMMARY -->
+    <CaseSummary slug="divar" />
+
+    <!-- BODY -->
+    <section style="background:var(--color-bg-paper);border-top:1px solid var(--color-divider)">
+      <div class="container">
+        <div class="cs-layout" style="padding-top:24px">
+
+          <!-- OUTLINE -->
+          <nav class="cs-outline" aria-label="Section outline">
+            <div class="cs-outline-title">Contents</div>
+            <ul class="cs-outline-list">
+              <li><a href="#context" class="cs-outline-link">About Divar</a></li>
+              <li><a href="#issue" class="cs-outline-link">The Issue</a></li>
+              <li><a href="#metrics" class="cs-outline-link">Success Metrics</a></li>
+              <li><a href="#constraints" class="cs-outline-link">Constraints &amp; Tradeoffs</a></li>
+              <li><a href="#digging" class="cs-outline-link">Finding the Real Problem</a></li>
+              <li><a href="#investigation" class="cs-outline-link">Investigation Process</a></li>
+              <li><a href="#inv-a" class="cs-outline-link">Investigation A: Social Media</a></li>
+              <li><a href="#inv-b" class="cs-outline-link">Investigation B: User Defense</a></li>
+              <li><a href="#solution" class="cs-outline-link">Picking the Solution</a></li>
+              <li><a href="#journey" class="cs-outline-link">Implementation Journey</a></li>
+              <li><a href="#iter2" class="cs-outline-link">Pilot &amp; Iterations</a></li>
+              <li><a href="#impact" class="cs-outline-link">The Impact</a></li>
+              <li><a href="#differently" class="cs-outline-link">What I'd Do Differently</a></li>
+              <li><a href="#learnings" class="cs-outline-link">Key Learnings</a></li>
+              <li><a href="#reflection" class="cs-outline-link">Reflection</a></li>
+            </ul>
+          </nav>
+
+          <!-- CONTENT -->
+          <div class="cs-content">
+
+            <!-- CONTEXT -->
+            <details id="context" class="cs-section cs-about fade-up">
+              <summary>About Divar: background</summary>
+              <h2 class="cs-section-title">The Context</h2>
+              <p class="cs-section-summary">What is Divar Classified Ads Platform?</p>
+              <div class="cs-body">
+                <p>Divar is Iran's largest and most popular online classified ads platform (launched in 2012). It serves as a go-to marketplace for everyday transactions, covering categories like real estate, vehicles, jobs, services, and personal items.</p>
+              </div>
+              <Img src="images/divar-introduction.png" width={1626} height={885} alt="Divar platform introduction" class="cs-section-image" loading="lazy" />
+              <div class="cs-metrics-row">
+                <div class="cs-metric-card">
+                  <div class="cs-metric-value">53M+</div>
+                  <div class="cs-metric-label">Buyers &amp; sellers</div><!-- TODO(masih): weekly or annual? Must match the resume. -->
+                </div>
+                <div class="cs-metric-card">
+                  <div class="cs-metric-value">180M+</div>
+                  <div class="cs-metric-label">Annual Ads Published</div>
+                </div>
+                <div class="cs-metric-card">
+                  <div class="cs-metric-value">72B+</div>
+                  <div class="cs-metric-label">Annual Ad Views</div>
+                </div>
+              </div>
+            </details>
+
+            <!-- ISSUE -->
+            <div id="issue" class="cs-section fade-up">
+              <h2 class="cs-section-title">The Issue</h2>
+              <p class="cs-section-summary">Customer care centres were flooded with harassment reports in the Clothing &amp; Apparel category.</p>
+              <ul class="cs-bullets">
+                <li class="cs-bullet">Sellers were deleting listings or churning entirely, fearing repeat incidents.</li>
+                <li class="cs-bullet">Even after victims deleted listings, calls continued because their numbers were already exposed.</li>
+                <li class="cs-bullet">Divar risked losing a category that anchored daily engagement.</li>
+              </ul>
+              <blockquote class="cs-quote">
+                <p class="cs-quote-text">"It was infuriating. I took down my Divar ad hoping to stop the calls, but they kept coming. Someone told me my number was in a Telegram group."</p>
+                <div class="cs-quote-author">Layla, 32</div>
+                <div class="cs-quote-role">Professional artist selling bespoke clothing</div>
+              </blockquote>
+            </div>
+
+            <!-- SUCCESS METRICS -->
+            <div id="metrics" class="cs-section fade-up">
+              <h2 class="cs-section-title">Success Metrics</h2>
+              <p class="cs-section-summary">Before designing anything, we defined what success looked like, and where we could not compromise.</p>
+              <div class="cs-body">
+                <p><strong>North star:</strong> Reduce harassment-tagged calls from the call centre.</p>
+              </div>
+              <div class="cs-key-findings">
+                <div class="cs-key-findings-header"><Icon name="shield-check" /> Non-negotiable guardrails</div>
+                <ul class="cs-key-findings-list">
+                  <li class="cs-key-findings-item">Must not reduce legitimate buyer-seller call volume</li>
+                  <li class="cs-key-findings-item">Must not harm seller trust or increase listing abandonment</li>
+                  <li class="cs-key-findings-item">Must work on older Android devices (47% of the user base at the time)</li>
+                  <li class="cs-key-findings-item">Must not increase app size significantly</li>
+                  <li class="cs-key-findings-item">Must not expose real phone numbers at any point in the flow</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- CONSTRAINTS -->
+            <div id="constraints" class="cs-section fade-up">
+              <h2 class="cs-section-title">Constraints &amp; Tradeoffs</h2>
+              <p class="cs-section-summary">Six constraints shaped every decision before a single wireframe was drawn.</p>
+              <div class="learnings-list">
+                <div class="learning-item">
+                  <span class="learning-num">1</span>
+                  <div>
+                    <h3 class="h5">Older device compatibility</h3>
+                    <p>VoIP was an obvious solution, but 47% of users were on older Android versions where VoIP quality was inconsistent and implementation would significantly increase app size. Rejected early.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">2</span>
+                  <div>
+                    <h3 class="h5">Trust erosion risk from hiding numbers</h3>
+                    <p>Research showed that sellers who hid phone numbers received fewer responses from legitimate buyers. Any solution that made sellers feel less reachable would backfire.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">3</span>
+                  <div>
+                    <h3 class="h5">The anonymity problem</h3>
+                    <p>Hiding numbers entirely attracted a new problem: scammers could operate without accountability. The solution needed to protect sellers without enabling bad actors.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">4</span>
+                  <div>
+                    <h3 class="h5">No ground truth on how harassment was actually happening</h3>
+                    <p>The call centre knew <em>that</em> harassment was occurring but not <em>how</em> phone numbers were being obtained. My first instinct turned out to be only part of the story.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">5</span>
+                  <div>
+                    <h3 class="h5">56% pilot failure rate</h3>
+                    <p>The first implementation failed hard. The constraints I learned from that failure shaped every subsequent iteration.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">6</span>
+                  <div>
+                    <h3 class="h5">Timeline pressure</h3>
+                    <p>The category was losing sellers in real time. Speed mattered, but a bad fast solution was worse than a slower right one.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DIGGING -->
+            <div id="digging" class="cs-section fade-up">
+              <h2 class="cs-section-title">Digging to Find the Real Problem</h2>
+              <p class="cs-section-summary">I interviewed harassed sellers and analysed behavioural data to understand:</p>
+              <ol class="cs-numbered-list">
+                <li>How did this happen?</li>
+                <li>How were users currently trying to solve or prevent it?</li>
+              </ol>
+              <div class="cs-section-images side-by-side-asymmetric">
+                <Img src="images/divar-interview-left.png" width={1041} height={846} alt="Interview session: researcher with seller" class="cs-section-image" loading="lazy" />
+                <Img src="images/divar-interview-right.png" width={568} height={846} alt="Interview session: notes and findings" class="cs-section-image" loading="lazy" />
+              </div>
+            </div>
+
+            <!-- PROCESS -->
+            <div id="investigation" class="cs-section fade-up">
+              <h2 class="cs-section-title">The Process of Investigation</h2>
+              <p class="cs-section-summary">The breakthrough came from connecting qualitative stories to quantitative signals.</p>
+              <div class="process-flow">
+                <div class="process-step">
+                  <span class="process-step-num">1</span>
+                  User Quote
+                </div>
+                <span class="process-arrow">→</span>
+                <div class="process-step">
+                  <span class="process-step-num">2</span>
+                  Form Assumption
+                </div>
+                <span class="process-arrow">→</span>
+                <div class="process-step">
+                  <span class="process-step-num">3</span>
+                  Validate by Data
+                </div>
+              </div>
+            </div>
+
+            <!-- INV A -->
+            <div id="inv-a" class="cs-section fade-up">
+              <h2 class="cs-section-title">Investigation A: The Social Media Link</h2>
+              <div class="finding-card">
+                <div class="card-label">User Quote</div>
+                <blockquote class="cs-quote" style="margin:0">
+                  <p class="cs-quote-text">"One caller even knew my eye colour. They clearly found my WhatsApp through the phone number on Divar."</p>
+                  <div class="cs-quote-author">Sara, 26</div>
+                  <div class="cs-quote-role">Fashion retail worker</div>
+                </blockquote>
+              </div>
+
+              <p class="cs-sub-title">Assumption:</p>
+              <div class="cs-body">
+                <p>Users are being harassed through their phone numbers being cross-referenced on social media platforms.</p>
+              </div>
+
+              <p class="cs-sub-title">Validation:</p>
+              <div class="cs-body">
+                <p>I sampled 1,000 fashion sellers and compared WhatsApp profile characteristics between a random sample and known harassment victims. I classified them into three types:</p>
+                <p><strong>A.</strong> Phone number with WhatsApp account + profile image<br>
+                <strong>B.</strong> Phone number with WhatsApp account, without profile image<br>
+                <strong>C.</strong> Phone number with no WhatsApp account</p>
+              </div>
+
+              <div class="chart-box">
+                <div class="bar-chart">
+                  <p class="bar-chart-title">% of sellers by WhatsApp account type</p>
+                  <div class="bar-row">
+                    <span class="bar-label">Random Sample</span>
+                    <div class="bar-track">
+                      <div class="bar-fill blue"  style="width:42%"></div>
+                      <div class="bar-fill green" style="width:28%"></div>
+                      <div class="bar-fill gray"  style="width:30%"></div>
+                    </div>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-label">Victims of Harassment</span>
+                    <div class="bar-track">
+                      <div class="bar-fill blue"  style="width:71%"></div>
+                      <div class="bar-fill green" style="width:16%"></div>
+                      <div class="bar-fill gray"  style="width:13%"></div>
+                    </div>
+                  </div>
+                  <div class="bar-legend">
+                    <span><span style="color:var(--color-primary)" aria-hidden="true">■</span> WA account + profile image</span>
+                    <span><span style="color:#37b24d" aria-hidden="true">■</span> WA account, no image</span>
+                    <span>■ No WA account</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <div class="code-block-header">
+                  <span class="code-block-lang">SQL</span>
+                  <div class="code-block-header-actions">
+                    <span class="code-block-toggle-hint"><span class="hint-text">Show query</span> <Icon name="chevron-down" /></span>
+                    <button class="code-block-copy" aria-label="Copy code"><Icon name="clipboard" /> <span class="copy-label">Copy</span></button>
+                  </div>
+                </div>
+                <code><span class="code-comment">-- WhatsApp profile type: random sample vs harassment victims</span>
+<span class="code-kw">WITH</span> seller_sample <span class="code-kw">AS</span> (
+    <span class="code-kw">SELECT</span>
+        s.user_id,
+        <span class="code-kw">CASE</span>
+            <span class="code-kw">WHEN</span> w.has_account = <span class="code-kw">TRUE</span>  <span class="code-kw">AND</span> w.has_profile_image = <span class="code-kw">TRUE</span>  <span class="code-kw">THEN</span> <span class="code-str">'WA + image'</span>
+            <span class="code-kw">WHEN</span> w.has_account = <span class="code-kw">TRUE</span>  <span class="code-kw">AND</span> w.has_profile_image = <span class="code-kw">FALSE</span> <span class="code-kw">THEN</span> <span class="code-str">'WA, no image'</span>
+            <span class="code-kw">ELSE</span> <span class="code-str">'No WA account'</span>
+        <span class="code-kw">END AS</span> wa_type,
+        <span class="code-kw">CASE</span>
+            <span class="code-kw">WHEN</span> h.user_id <span class="code-kw">IS NOT NULL</span> <span class="code-kw">THEN</span> <span class="code-str">'Victims of Harassment'</span>
+            <span class="code-kw">ELSE</span> <span class="code-str">'Random Sample'</span>
+        <span class="code-kw">END AS</span> cohort
+    <span class="code-kw">FROM</span> sellers s
+    <span class="code-kw">LEFT JOIN</span> whatsapp_profiles w  <span class="code-kw">ON</span> s.phone_number = w.phone_number
+    <span class="code-kw">LEFT JOIN</span> harassment_reports h <span class="code-kw">ON</span> s.user_id = h.reported_user_id
+    <span class="code-kw">WHERE</span> s.category_name = <span class="code-str">'Fashion/Apparel'</span>
+      <span class="code-kw">AND</span> s.created_at >= <span class="code-fn">CURRENT_DATE</span> - <span class="code-fn">INTERVAL</span> <span class="code-str">'2 months'</span>
+)
+<span class="code-kw">SELECT</span>
+    cohort,
+    wa_type,
+    <span class="code-fn">COUNT</span>(*) * <span class="code-num">100.0</span> /
+        <span class="code-fn">SUM</span>(<span class="code-fn">COUNT</span>(*)) <span class="code-kw">OVER</span> (<span class="code-kw">PARTITION BY</span> cohort) <span class="code-kw">AS</span> pct
+<span class="code-kw">FROM</span> seller_sample
+<span class="code-kw">GROUP BY</span> cohort, wa_type
+<span class="code-kw">ORDER BY</span> cohort, wa_type;
+
+<span class="code-comment">-- Note: Table and column names are changed for company privacy</span></code>
+              </div>
+
+              <div class="cs-key-findings">
+                <div class="cs-key-findings-header"><Icon name="lightbulb-fill" /> Key Findings</div>
+                <ul class="cs-key-findings-list">
+                  <li class="cs-key-findings-item">Harassment victims were significantly more likely to have a recognisable profile image on social media.</li>
+                </ul>
+              </div>
+              <p class="cs-note">We could not recommend sellers hide profile pictures, since this reduces trust with legitimate customers.</p>
+            </div>
+
+            <!-- INV B -->
+            <div id="inv-b" class="cs-section fade-up">
+              <h2 class="cs-section-title">Investigation B: User Defense Mechanisms</h2>
+              <div class="finding-card">
+                <div class="card-label">User Quote</div>
+                <blockquote class="cs-quote" style="margin:0">
+                  <p class="cs-quote-text">"I stopped publishing my phone number on my ads. It felt unprofessional, but it was the only way to avoid harassment."</p>
+                  <div class="cs-quote-author">Zahra, 28</div>
+                  <div class="cs-quote-role">Freelance graphic designer</div>
+                </blockquote>
+              </div>
+
+              <p class="cs-sub-title">Assumption:</p>
+              <div class="cs-body">
+                <p>Sellers are hiding phone numbers and relying on in-app messaging to avoid harassment.</p>
+              </div>
+
+              <p class="cs-sub-title">Validation: Cross-Category Comparison</p>
+              <div class="cs-body">
+                <p>I compared the % of ads with hidden phone numbers in Fashion vs. other categories.</p>
+              </div>
+              <div class="chart-box">
+                <div class="bar-chart">
+                  <p class="bar-chart-title">Proportion of shown phone numbers per category</p>
+                  <div class="bar-row">
+                    <span class="bar-label">Automotive</span>
+                    <div class="bar-track">
+                      <div class="bar-fill green" style="width:85%"></div>
+                      <div class="bar-fill gray"  style="width:15%"></div>
+                    </div>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-label">Real Estate</span>
+                    <div class="bar-track">
+                      <div class="bar-fill green" style="width:79%"></div>
+                      <div class="bar-fill gray"  style="width:21%"></div>
+                    </div>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-label">Services</span>
+                    <div class="bar-track">
+                      <div class="bar-fill green" style="width:72%"></div>
+                      <div class="bar-fill gray"  style="width:28%"></div>
+                    </div>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-label">Fashion &amp; Clothes</span>
+                    <div class="bar-track">
+                      <div class="bar-fill green" style="width:34%"></div>
+                      <div class="bar-fill gray"  style="width:66%"></div>
+                    </div>
+                  </div>
+                  <div class="bar-legend">
+                    <span><span style="color:#37b24d" aria-hidden="true">■</span> Shown number</span>
+                    <span>■ Hidden number</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <div class="code-block-header">
+                  <span class="code-block-lang">SQL</span>
+                  <div class="code-block-header-actions">
+                    <span class="code-block-toggle-hint"><span class="hint-text">Show query</span> <Icon name="chevron-down" /></span>
+                    <button class="code-block-copy" aria-label="Copy code"><Icon name="clipboard" /> <span class="copy-label">Copy</span></button>
+                  </div>
+                </div>
+                <code><span class="code-comment">-- Cross-category hidden number analysis</span>
+<span class="code-kw">SELECT</span>
+    category_name,
+    <span class="code-fn">COUNT</span>(<span class="code-kw">CASE WHEN</span> phone_number_visible = <span class="code-kw">FALSE</span>
+          <span class="code-kw">THEN</span> <span class="code-num">1</span> <span class="code-kw">END</span>) * <span class="code-num">100.0</span> / <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> pct_hidden,
+    <span class="code-fn">COUNT</span>(<span class="code-kw">CASE WHEN</span> phone_number_visible = <span class="code-kw">TRUE</span>
+          <span class="code-kw">THEN</span> <span class="code-num">1</span> <span class="code-kw">END</span>) * <span class="code-num">100.0</span> / <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> pct_shown,
+    <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> total_ads
+<span class="code-kw">FROM</span>
+    advertisements
+<span class="code-kw">WHERE</span>
+    created_at >= <span class="code-fn">CURRENT_DATE</span> - <span class="code-fn">INTERVAL</span> <span class="code-str">'2 months'</span>
+    <span class="code-kw">AND</span> status = <span class="code-str">'active'</span>
+<span class="code-kw">GROUP BY</span>
+    category_name
+<span class="code-kw">ORDER BY</span>
+    pct_hidden <span class="code-kw">DESC</span>;
+
+<span class="code-comment">-- Note: Table and column names are changed for company privacy</span></code>
+              </div>
+
+              <p class="cs-sub-title">Validation: Experience-Based Behaviour</p>
+              <div class="cs-body">
+                <p>I examined posting patterns over the past two months, comparing:</p>
+              </div>
+              <ul class="cs-bullets">
+                <li class="cs-bullet"><strong>First-time sellers:</strong> % showing phone numbers in their initial ads</li>
+                <li class="cs-bullet"><strong>Experienced sellers:</strong> % showing phone numbers in subsequent ads (2nd, 3rd listings)</li>
+              </ul>
+
+              <div class="chart-box">
+                <div class="line-chart-wrap">
+                  <p class="bar-chart-title">% ads with hidden phone number over listing sequence</p>
+                  <svg viewBox="0 0 460 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+                    <line x1="40" y1="10" x2="40" y2="110" stroke-width="1"/>
+                    <line x1="40" y1="110" x2="440" y2="110" stroke-width="1"/>
+                    <line x1="40" y1="35" x2="440" y2="35" stroke-width="1" stroke-dasharray="4"/>
+                    <line x1="40" y1="60" x2="440" y2="60" stroke-width="1" stroke-dasharray="4"/>
+                    <line x1="40" y1="85" x2="440" y2="85" stroke-width="1" stroke-dasharray="4"/>
+                    <text x="36" y="113" font-size="10" text-anchor="middle">1st</text>
+                    <text x="140" y="113" font-size="10" text-anchor="middle">2nd</text>
+                    <text x="240" y="113" font-size="10" text-anchor="middle">3rd</text>
+                    <text x="340" y="113" font-size="10" text-anchor="middle">4th+</text>
+                    <text x="36" y="38" font-size="9" text-anchor="end">75%</text>
+                    <text x="36" y="63" font-size="9" text-anchor="end">50%</text>
+                    <text x="36" y="88" font-size="9" text-anchor="end">25%</text>
+                    <polyline points="40,72 140,42 240,38 340,36" fill="none" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="40"  cy="72" r="4" fill="#3b5bdb"/>
+                    <circle cx="140" cy="42" r="4" fill="#3b5bdb"/>
+                    <circle cx="240" cy="38" r="4" fill="#3b5bdb"/>
+                    <circle cx="340" cy="36" r="4" fill="#3b5bdb"/>
+                    <polyline points="40,92 140,90 240,89 340,88" fill="none" stroke="#37b24d" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="40"  cy="92" r="4" fill="#37b24d"/>
+                    <circle cx="140" cy="90" r="4" fill="#37b24d"/>
+                    <circle cx="240" cy="89" r="4" fill="#37b24d"/>
+                    <circle cx="340" cy="88" r="4" fill="#37b24d"/>
+                    <rect x="300" y="14" width="10" height="3" fill="#3b5bdb" rx="1"/>
+                    <text x="314" y="18" font-size="9">Fashion &amp; Clothing</text>
+                    <rect x="300" y="24" width="10" height="3" fill="#37b24d" rx="1"/>
+                    <text x="314" y="28" font-size="9">Other Categories</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <div class="code-block-header">
+                  <span class="code-block-lang">SQL</span>
+                  <div class="code-block-header-actions">
+                    <span class="code-block-toggle-hint"><span class="hint-text">Show query</span> <Icon name="chevron-down" /></span>
+                    <button class="code-block-copy" aria-label="Copy code"><Icon name="clipboard" /> <span class="copy-label">Copy</span></button>
+                  </div>
+                </div>
+                <code><span class="code-comment">-- Experience-based posting behaviour analysis</span>
+<span class="code-kw">WITH</span> user_ads_ranked <span class="code-kw">AS</span> (
+    <span class="code-kw">SELECT</span>
+        user_id,
+        ad_id,
+        category_name,
+        phone_number_visible,
+        created_at,
+        <span class="code-fn">ROW_NUMBER</span>() <span class="code-kw">OVER</span> (
+            <span class="code-kw">PARTITION BY</span> user_id
+            <span class="code-kw">ORDER BY</span> created_at
+        ) <span class="code-kw">AS</span> ad_sequence_number
+    <span class="code-kw">FROM</span>
+        advertisements
+    <span class="code-kw">WHERE</span>
+        created_at >= <span class="code-fn">CURRENT_DATE</span> - <span class="code-fn">INTERVAL</span> <span class="code-str">'2 months'</span>
+)
+<span class="code-kw">SELECT</span>
+    <span class="code-kw">CASE</span>
+        <span class="code-kw">WHEN</span> ad_sequence_number = <span class="code-num">1</span> <span class="code-kw">THEN</span> <span class="code-str">'1st Ad'</span>
+        <span class="code-kw">WHEN</span> ad_sequence_number = <span class="code-num">2</span> <span class="code-kw">THEN</span> <span class="code-str">'2nd Ad'</span>
+        <span class="code-kw">WHEN</span> ad_sequence_number = <span class="code-num">3</span> <span class="code-kw">THEN</span> <span class="code-str">'3rd Ad'</span>
+        <span class="code-kw">ELSE</span> <span class="code-str">'4th+ Ad'</span>
+    <span class="code-kw">END AS</span> ad_number,
+    <span class="code-fn">COUNT</span>(<span class="code-kw">CASE WHEN</span> category_name = <span class="code-str">'Fashion/Apparel'</span>
+              <span class="code-kw">AND</span> phone_number_visible = <span class="code-kw">FALSE</span>
+          <span class="code-kw">THEN</span> <span class="code-num">1</span> <span class="code-kw">END</span>) * <span class="code-num">100.0</span> /
+    <span class="code-fn">NULLIF</span>(<span class="code-fn">COUNT</span>(<span class="code-kw">CASE WHEN</span> category_name = <span class="code-str">'Fashion/Apparel'</span>
+                <span class="code-kw">THEN</span> <span class="code-num">1</span> <span class="code-kw">END</span>), <span class="code-num">0</span>) <span class="code-kw">AS</span> fashion_pct_hidden,
+    <span class="code-fn">COUNT</span>(<span class="code-kw">CASE WHEN</span> category_name != <span class="code-str">'Fashion/Apparel'</span>
+              <span class="code-kw">AND</span> phone_number_visible = <span class="code-kw">FALSE</span>
+          <span class="code-kw">THEN</span> <span class="code-num">1</span> <span class="code-kw">END</span>) * <span class="code-num">100.0</span> /
+    <span class="code-fn">NULLIF</span>(<span class="code-fn">COUNT</span>(<span class="code-kw">CASE WHEN</span> category_name != <span class="code-str">'Fashion/Apparel'</span>
+                <span class="code-kw">THEN</span> <span class="code-num">1</span> <span class="code-kw">END</span>), <span class="code-num">0</span>) <span class="code-kw">AS</span> other_pct_hidden
+<span class="code-kw">FROM</span>
+    user_ads_ranked
+<span class="code-kw">GROUP BY</span>
+    <span class="code-kw">CASE</span>
+        <span class="code-kw">WHEN</span> ad_sequence_number = <span class="code-num">1</span> <span class="code-kw">THEN</span> <span class="code-str">'1st Ad'</span>
+        <span class="code-kw">WHEN</span> ad_sequence_number = <span class="code-num">2</span> <span class="code-kw">THEN</span> <span class="code-str">'2nd Ad'</span>
+        <span class="code-kw">WHEN</span> ad_sequence_number = <span class="code-num">3</span> <span class="code-kw">THEN</span> <span class="code-str">'3rd Ad'</span>
+        <span class="code-kw">ELSE</span> <span class="code-str">'4th+ Ad'</span>
+    <span class="code-kw">END</span>
+<span class="code-kw">ORDER BY</span>
+    <span class="code-fn">MIN</span>(ad_sequence_number);
+
+<span class="code-comment">-- Note: Table and column names are changed for company privacy</span></code>
+              </div>
+
+              <div class="cs-key-findings">
+                <div class="cs-key-findings-header"><Icon name="lightbulb-fill" /> Key Findings</div>
+                <ul class="cs-key-findings-list">
+                  <li class="cs-key-findings-item">Most experienced fashion sellers hide their phone numbers, at a higher rate than in any other category.</li>
+                  <li class="cs-key-findings-item">Sellers learn defensive behaviour immediately, with a sharp decrease between 1st and 2nd ad in the clothing category.</li>
+                  <li class="cs-key-findings-item">Data shows fashion sellers have been forced to adopt systematic self-protection strategies.</li>
+                </ul>
+              </div>
+              <div class="cs-body">
+                <p>And we know what people do to prevent it: <strong>They use in-app messaging instead of sharing their numbers.</strong></p>
+              </div>
+            </div>
+
+
+<!-- SOLUTION -->
+            <NextCase slug="divar" />
+
+            <div id="solution" class="cs-section fade-up">
+              <h2 class="cs-section-title">Pick the Right Solution</h2>
+              <p class="cs-section-summary">We evaluated three potential approaches to solve the privacy issue.</p>
+              <div class="solutions-grid">
+                <div class="sol-card rejected">
+                  <div class="sol-card-header">
+                    <div class="sol-num">Option 1</div>
+                    <span class="sol-rejected-badge">✕ Rejected</span>
+                  </div>
+                  <div class="sol-title">User Education on Harasser Tactics</div>
+                  <p>Informing users about how harassers typically identify them.</p>
+                  <ul style="margin-top:8px;padding-left:16px">
+                    <li style="font-size:0.75rem;color:var(--color-text-secondary);margin-bottom:3px">Could damage Divar's reputation</li>
+                    <li style="font-size:0.75rem;color:var(--color-text-secondary);margin-bottom:3px">Might discourage users from posting</li>
+                    <li style="font-size:0.75rem;color:var(--color-text-secondary)">Sophisticated harassers would adapt</li>
+                  </ul>
+                </div>
+                <div class="sol-card rejected">
+                  <div class="sol-card-header">
+                    <div class="sol-num">Option 2</div>
+                    <span class="sol-rejected-badge">✕ Rejected</span>
+                  </div>
+                  <div class="sol-title">In-App VoIP Calls</div>
+                  <p>Voice over Internet Protocol calls within the app, making user phone numbers invisible.</p>
+                  <ul style="margin-top:8px;padding-left:16px">
+                    <li style="font-size:0.75rem;color:var(--color-text-secondary);margin-bottom:3px">Expensive to scale</li>
+                    <li style="font-size:0.75rem;color:var(--color-text-secondary);margin-bottom:3px">Inconsistent internet quality across Iran</li>
+                    <li style="font-size:0.75rem;color:var(--color-text-secondary);margin-bottom:3px">47% of users on older Android couldn't use it</li>
+                    <li style="font-size:0.75rem;color:var(--color-text-secondary)">Increased app size significantly</li>
+                  </ul>
+                </div>
+                <div class="sol-card chosen">
+                  <div class="sol-card-header">
+                    <div class="sol-num">Option 3</div>
+                    <span class="sol-chosen-badge">✓ Chosen</span>
+                  </div>
+                  <div class="sol-title">Intermediary Numbers for Secure Calls</div>
+                  <p>When a buyer clicks "view contact number," display a Divar intermediary number instead of the seller's real number. Calls are forwarded behind the scenes.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- JOURNEY -->
+            <div id="journey" class="cs-section fade-up">
+              <h2 class="cs-section-title">The Implementation Journey</h2>
+              <p class="cs-sub-title">The First Attempt</p>
+              <div class="cs-body">
+                <p>We ran a 3-hour pilot in the clothing category. Nothing visible changed: instead of showing the post publisher's number, we showed a Divar proxy number and diverted calls from the ad viewer to the post publisher.</p>
+              </div>
+              <figure style="max-width:480px;margin:16px auto 0">
+                <Img src="images/divar-new-interface.png" width={726} height={774} alt="Proxy number flow in the calling interface" style="width:100%;border-radius:var(--radius-md);display:block" loading="lazy" />
+                <figcaption style="font-size:0.8rem;color:var(--color-text-secondary);text-align:center;margin-top:8px;font-style:italic">First prototype: buyer sees a Divar proxy number instead of the seller's real number</figcaption>
+              </figure>
+            </div>
+
+            <!-- ITER 2 -->
+            <div id="iter2" class="cs-section fade-up">
+              <div class="cs-body">
+                <p>The results were… problematic.</p>
+              </div>
+              <div class="impact-cards-row">
+                <div class="impact-big-card danger">
+                  <div class="impact-big-num">56%</div>
+                  <div class="impact-big-label">Calls Failed to Connect</div>
+                  <div class="impact-big-sub">Initial 3-hour pilot result</div>
+                </div>
+              </div>
+
+              <p class="cs-sub-title">Root Cause Analysis</p>
+              <div class="cs-body">
+                <p>I developed assumptions for the 56% failure rate:</p>
+              </div>
+
+              <div class="issue-category" style="border-left-color:#e03131">
+                <h3 class="h5">User Side Issues</h3>
+                <ul>
+                  <li>Sellers couldn't see buyer numbers for follow-up contact</li>
+                  <li>Users blocked the intermediary number thinking it was spam</li>
+                  <li>All callers showed the same number, causing massive confusion</li>
+                </ul>
+              </div>
+              <div class="issue-category" style="border-left-color:#f76707">
+                <h3 class="h5">Technical Side Issues</h3>
+                <ul>
+                  <li>Call volume peaks were much higher than expected</li>
+                  <li>System bottlenecks during high traffic</li>
+                </ul>
+              </div>
+              <div class="issue-category" style="border-left-color:#f59f00">
+                <h3 class="h5">Business Side Issues</h3>
+                <ul>
+                  <li>Calls lasted longer than predicted, inflating costs</li>
+                  <li>The anonymity attracted potential scammers</li>
+                </ul>
+              </div>
+
+
+<p class="cs-sub-title">Refined Solutions</p>
+              <div class="refined-list">
+                <div class="refined-item">
+                  <div class="refined-icon">🔄</div>
+                  <div>
+                    <h3 class="h5">Bidirectional Mapping</h3>
+                    <p>Sellers could now call buyers back, creating two-way communication.</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon">⏱</div>
+                  <div>
+                    <h3 class="h5">Extended Mapping Time</h3>
+                    <p>Increased from 20 seconds to 15 minutes for flexibility in communication.</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon">🔊</div>
+                  <div>
+                    <h3 class="h5">Voice Message Introduction</h3>
+                    <p>Added explanation at call start: "This is a secure call from Divar…", which guides users and deters scammers.</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon">🏗</div>
+                  <div>
+                    <h3 class="h5">Number Pool Solution</h3>
+                    <p>Created 100 intermediary numbers. Each buyer-seller pair got a unique number. Maintained mapping for repeat contacts. Prevented permanent blocking issues.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+<!-- IMPACT -->
+            <div id="impact" class="cs-section fade-up">
+              <h2 class="cs-section-title">The Impact</h2>
+              <p class="cs-section-summary">After rollout, harassment reports dropped dramatically and sellers felt safe enough to keep listings live.</p>
+              <div class="impact-cards-row">
+                <div class="impact-big-card">
+                  <div class="impact-big-num">▼60%</div>
+                  <div class="impact-big-label">Harassment reports</div>
+                  <div class="impact-big-sub">Within 8 weeks of launch</div>
+                </div>
+                <div class="impact-big-card">
+                  <div class="impact-big-num">1.2M</div>
+                  <div class="impact-big-label">Weekly users protected</div>
+                  <div class="impact-big-sub">Ongoing safety infrastructure</div>
+                </div>
+              </div>
+
+              <p class="cs-sub-title">Quantitative Results</p>
+              <ul class="cs-bullets">
+                <li class="cs-bullet">~60% reduction in harassment reports within 8 weeks of launch.</li>
+                <li class="cs-bullet">~1.2 million distinct users per week continuously protected by the secure call system.</li>
+                <li class="cs-bullet">Significant increase in secure call adoption in the clothing category.</li>
+              </ul>
+
+              <p class="cs-sub-title">Qualitative Results</p>
+              <ul class="cs-bullets">
+                <li class="cs-bullet">Users felt safer posting clothing ads, and sellers who previously churned returned.</li>
+                <li class="cs-bullet">Increased trust in platform protection among the community.</li>
+                <li class="cs-bullet">Maintained communication efficiency without compromising privacy.</li>
+              </ul>
+            </div>
+
+            <!-- WHAT I'D DO DIFFERENTLY -->
+            <div id="differently" class="cs-section fade-up">
+              <h2 class="cs-section-title">What I'd Do Differently</h2>
+              <div class="refined-list">
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="clock-history" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Run the pilot longer before drawing conclusions</h3>
+                    <p>The 3-hour pilot gave directional signal but limited confidence. A longer pilot with a holdout group would have provided cleaner data on which failure modes were systemic versus time-of-day artefacts.</p>
+                  </div>
+                </div>
+                <div class="refined-item">
+                  <div class="refined-icon"><Icon name="bar-chart-line" style="color:var(--color-primary)" /></div>
+                  <div>
+                    <h3 class="h5">Instrument earlier</h3>
+                    <p>I had to build the data queries reactively, after the pilot failed. Designing the measurement framework before launch would have let me catch failure modes faster in subsequent iterations.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LEARNINGS -->
+            <div id="learnings" class="cs-section fade-up">
+              <h2 class="cs-section-title">Key Learnings</h2>
+              <div class="learnings-list">
+                <div class="learning-item">
+                  <span class="learning-num">1</span>
+                  <div>
+                    <h3 class="h5">The obvious problem isn't always the real problem</h3>
+                    <p>Initial instinct was to hide numbers. The real issue was the connection between phone numbers and social media profiles.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">2</span>
+                  <div>
+                    <h3 class="h5">Users are already solving problems, so listen to them</h3>
+                    <p>The solution came from observing how experienced users adapted: avoiding phone numbers, relying on in-app chat.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">3</span>
+                  <div>
+                    <h3 class="h5">Failure is a feature, not a bug</h3>
+                    <p>The 56% failure rate in our pilot gave us exactly the insights we needed to build a robust solution.</p>
+                  </div>
+                </div>
+                <div class="learning-item">
+                  <span class="learning-num">4</span>
+                  <div>
+                    <h3 class="h5">Iterate ruthlessly</h3>
+                    <p>From immediate fixes (voice messages) to structural improvements (number pools), each iteration solved specific user pain points.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- REFLECTION -->
+            <div id="reflection" class="cs-section fade-up">
+              <h2 class="cs-section-title">Reflection</h2>
+              <div class="cs-body">
+                <p>This project reinforced my belief that solving hard problems starts with understanding behaviour. By blending research, data, and rapid iteration, we built a safety layer that still protects millions of people each week. The harassment problem may never disappear entirely, but Divar is significantly safer for the users who need it most.</p>
+                <p>Special thanks to the product manager who kept this project grounded, and to the entire dev team.</p>
+                <a href="https://www.linkedin.com/in/morousi/" target="_blank" rel="noopener noreferrer" class="linkedin-card">
+                  <div class="linkedin-card-avatar">OM</div>
+                  <div class="linkedin-card-info">
+                    <div class="linkedin-card-name">Omid Morousi</div>
+                    <div class="linkedin-card-role">Product Manager · Divar</div>
+                  </div>
+                  <Icon name="linkedin" class="linkedin-card-icon" />
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED -->
+    <section class="cs-related">
+      <div class="container">
+        <p class="cs-related-tag">Keep Exploring</p>
+        <h2>More ways I design for impact</h2>
+        <p class="cs-related-sub">Dive into other collaborations or get to know the person behind the work. Pick another case study, peek inside my story, or reach out directly.</p>
+        <div class="cs-related-grid">
+          <a href="setare-aval-engagement.html" class="cs-related-card">
+            <div class="cs-related-card-tag">Retention &amp; Growth</div>
+            <h3 class="h4">Turning One-Time Visitors into Lifelong Customers at Setare Aval</h3>
+            <p>Re-architected lifecycle journeys that doubled retained revenue and converted referral cohorts into 60k+ daily active users.</p>
+            <span class="cs-related-card-link">Read the case study →</span>
+          </a>
+          <a href="setare-yek-bill-payment.html" class="cs-related-card">
+            <div class="cs-related-card-tag">Product Design &amp; Growth</div>
+            <h3 class="h4">From 6% to 47%: Turning a Failing Feature Into Core Value</h3>
+            <p>Grew bill payment market share from 6% to 47% in 4.5 months by solving trust, transparency, and recurring workflow challenges.</p>
+            <span class="cs-related-card-link">Read the case study →</span>
+          </a>
+        </div>
+        <div class="cs-related-cta">
+          <a href="../my-story.html" class="btn-dark-primary">Visit My Story</a>
+          <a href="../contact.html" class="btn-dark-ghost">Start a conversation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lets-talk">
+      <div class="container">
+        <div class="lets-talk-inner fade-up">
+          <p class="eyebrow" style="text-align:center;margin-bottom:12px">Let's Connect</p>
+          <h2>Liked What You Saw?</h2>
+          <p>I'm open to discussing new projects, design challenges, or potential collaborations.</p>
+          <div class="lets-talk-actions">
+            <a href="../contact.html" class="btn btn-primary" data-contact-modal data-contact-page="../contact.html">Get in Touch</a>
+            <a href="../#section-case-studies" class="btn btn-outlined">All Case Studies</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  <script>
+    import '../../scripts/case-study.js';
+    import '../../scripts/code-blocks.js';
+  </script>
+  <NextStepBar slug="divar" />
+</Base>

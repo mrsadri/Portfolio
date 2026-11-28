@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomePage from '../../components/HomePage.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { home } from '../../data/home';
+import '../../styles/home.css';
+const t = home.de;
+---
+<Base title={t.title} ogTitle={t.ogTitle} description={t.description} path="de/" lang="de" ogType="profile" bodyClass="page-home">
+  <div class="container"><Placeholder note="Deutscher Entwurf von Claude. Bitte von einer Muttersprachlerin / einem Muttersprachler prüfen lassen (Texte in src/data/home.ts)." inline /></div>
+  <HomePage lang="de" />
+  <script>
+    import '../../scripts/home.js';
+  </script>
+</Base>
