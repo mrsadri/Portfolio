@@ -9,7 +9,7 @@ Built with [Astro](https://astro.build), deployed to GitHub Pages by `.github/wo
 ```bash
 npm install
 npm run dev          # http://localhost:4321/Portfolio/ – shows yellow TODO placeholders
-npm run build        # builds dist/ and lists missing placeholders in the log
+npm run build        # builds dist/, prints the CV PDF from /cv.html, lists missing placeholders
 npm run check:todos  # every TODO(masih) in the source
 ```
 
@@ -18,6 +18,7 @@ npm run check:todos  # every TODO(masih) in the source
 | What | Where |
 |---|---|
 | Case-study numbers, recaps, 60-second summaries | `src/data/caseStudies.ts` (one source for every number) |
+| Resume facts (web resume **and** the PDF CV) | `src/data/resume.ts`; the PDF is printed by `scripts/build-cv-pdf.mjs` after every build (needs Chrome; set `CHROME_PATH` if it isn't found) |
 | Home page text (EN + DE) | `src/data/home.ts` |
 | Testimonials | `src/data/testimonials.ts` |
 | Contact, LinkedIn, legal details | `src/site.ts` |

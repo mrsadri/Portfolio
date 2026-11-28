@@ -7,14 +7,18 @@ import { home } from '../data/home';
 import { caseStudies, bySlug } from '../data/caseStudies';
 import { testimonials } from '../data/testimonials';
 import { url, EMAIL } from '../site';
-import type { Lang } from '../i18n';
+import { translations, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = home[lang];
 const metricSlugs = ['divar', 'morph', 'setare-yek', null] as const;
-const featured = ['divar', 'setare-yek', 'morph'].map(bySlug);
-const more = ['portfolio', 'setare-aval', 'bimebazar'].map(bySlug);
+const featured = ['divar', 'setare-yek', 'morph', 'portfolio'].map(bySlug);
+const more = ['setare-aval', 'bimebazar'].map(bySlug);
+// German home links to the German version of a case study when one exists
+const hasDe = (href: string) => lang === 'de' && translations[href] !== undefined;
+const caseHref = (href: string) => url(hasDe(href) ? translations[href] : href);
+const caseLang = (href: string) => (lang === 'de' && hasDe(href) ? 'de' : 'en');
 const card = (slug: string) => {
   const cs = bySlug(slug);
   return lang === 'de' && cs.de ? { ...cs, ...cs.de } : cs;
@@ -109,9 +113,9 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
             <div class="cs-platform">{cs.company} <span class="cs-platform-detail">· {c.companyDetail}</span></div>
             <p class="cs-stat">{c.cardStat}</p>
             <div class="cs-footer">
-              {cs.readTime && <span class="reading-time"><Icon name="clock" /> {lang === 'de' ? cs.readTime.replace('min read', 'Min. (EN)') : cs.readTime}</span>}
+              {cs.readTime && <span class="reading-time"><Icon name="clock" /> {lang === 'de' ? cs.readTime.replace('min read', hasDe(cs.href) ? 'Min.' : 'Min. (EN)') : cs.readTime}</span>}
               <button type="button" class="btn btn-outlined btn-sm" data-recap={cs.slug}>{t.recap}</button>
-              <a href={url(cs.href)} class="btn btn-primary btn-sm cs-card-link" hreflang="en">{t.viewCase}</a>
+              <a href={caseHref(cs.href)} class="btn btn-primary btn-sm cs-card-link" hreflang={caseLang(cs.href)}>{t.viewCase}</a>
             </div>
           </article>
         );

@@ -7,6 +7,8 @@ import CaseHeroVisual from '../../components/CaseHeroVisual.astro';
 import NextCase from '../../components/NextCase.astro';
 import NextStepBar from '../../components/NextStepBar.astro';
 import Placeholder from '../../components/Placeholder.astro';
+import PortfolioShipped from '../../components/PortfolioShipped.astro';
+import PortfolioTimeline from '../../components/PortfolioTimeline.astro';
 import '../../styles/case-study.css';
 import '../../styles/pages/portfolio-as-a-product.css';
 
@@ -54,6 +56,7 @@ const big = '(min-width: 1024px) 860px, 100vw';
             <li><a href="#findings" class="cs-outline-link">What I found</a></li>
             <li><a href="#reframe" class="cs-outline-link">Reframing the problem</a></li>
             <li><a href="#changes" class="cs-outline-link">What I changed</a></li>
+            <li><a href="#process" class="cs-outline-link">How it shipped</a></li>
             <li><a href="#results" class="cs-outline-link">Results</a></li>
             <li><a href="#reflection" class="cs-outline-link">Reflection</a></li>
           </ul>
@@ -229,12 +232,31 @@ const big = '(min-width: 1024px) 860px, 100vw';
                 <figcaption><strong>After:</strong> visual cards, one clear action, "More work" below.</figcaption>
               </figure>
             </div>
+            <div class="cs-before-after cs-before-after-mobile">
+              <figure class="cs-figure">
+                <Img src="images/portfolio/site-12-divar-mobile.jpg" alt="Before: Divar case study on mobile, hero only" width={390} height={844} sizes="(min-width: 768px) 270px, 50vw" />
+                <figcaption><strong>Before (mobile):</strong> the first scroll ends in background.</figcaption>
+              </figure>
+              <figure class="cs-figure">
+                <Img src="images/portfolio/after-04-divar-mobile.png" alt="After: Divar case study on mobile with the 60-second summary" width={390} height={844} sizes="(min-width: 768px) 270px, 50vw" />
+                <figcaption><strong>After (mobile):</strong> one scroll down, the 60-second summary.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div id="process" class="cs-section fade-up">
+            <h2 class="cs-section-title">How it shipped</h2>
+            <p class="cs-section-summary">Small, reviewable steps. Every phase is a public pull request you can open.</p>
+            <PortfolioTimeline lang="en" />
           </div>
 
           <div id="results" class="cs-section fade-up">
             <h2 class="cs-section-title">Results</h2>
-            <p class="cs-section-summary">Measuring now: the next 21-day window is compared with this baseline.</p>
+            <p class="cs-section-summary">Speed, accessibility and consistency are measured now. Reader behaviour is being measured until about 19 December 2026.</p>
             <div class="cs-body">
+              <h3 class="cs-h3">Shipped and measured</h3>
+              <PortfolioShipped lang="en" />
+              <h3 class="cs-h3">Reader behaviour: baseline and targets</h3>
               <div class="cs-table-wrap">
                 <table class="cs-data-table">
                   <thead><tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Target</th></tr></thead>
@@ -248,7 +270,7 @@ const big = '(min-width: 1024px) 860px, 100vw';
                   </tbody>
                 </table>
               </div>
-              <Placeholder note="After the second 21-day Clarity run (about 3 weeks after the redesign goes live), add an 'Actual' column to this table and 2–3 sentences on what changed and what didn't." inline />
+              <Placeholder note="After the second 21-day Clarity run (about 19 Dec 2026), add an 'Actual' column to the behaviour table (EN and DE pages) and 2–3 sentences on what changed and what didn't." inline />
             </div>
           </div>
 

@@ -1,0 +1,26 @@
+---
+// "How it shipped": phases with links to the public pull requests as evidence.
+import Icon from './Icon.astro';
+import { timeline, prUrl } from '../data/portfolioCaseStudy';
+import type { Lang } from '../i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const prLabel = lang === 'de' ? 'Pull Request' : 'Pull request';
+---
+<ol class="ship-timeline">
+  {timeline[lang].map((step) => (
+    <li class="ship-step">
+      <span class="ship-when">{step.when}</span>
+      <div class="ship-body">
+        <h3 class="cs-h3">{step.title}</h3>
+        <p>{step.text}</p>
+        {step.pr && (
+          <a href={prUrl(step.pr)} target="_blank" rel="noopener noreferrer" class="ship-pr" data-track="cs_proof_pr">
+            <Icon name="github" /> {prLabel} #{step.pr}
+          </a>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>

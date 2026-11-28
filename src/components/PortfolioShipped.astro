@@ -1,0 +1,39 @@
+---
+// "Shipped results" for the portfolio case study: tiles + Lighthouse before/after table.
+import { lighthouse, shippedTiles } from '../data/portfolioCaseStudy';
+import type { Lang } from '../i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const num = (n: number) => (lang === 'de' ? String(n).replace('.', ',') : String(n));
+const t = lang === 'de'
+  ? { caption: 'Lighthouse, mobil, Live-Website, 28. Nov. 2026', page: 'Seite', perf: 'Performance', lcp: 'LCP', kb: 'Gewicht', before: 'vorher', after: 'nachher' }
+  : { caption: 'Lighthouse, mobile, live site, 28 Nov 2026', page: 'Page', perf: 'Performance', lcp: 'LCP', kb: 'Weight', before: 'before', after: 'after' };
+---
+<ul class="cs-summary-results shipped-tiles">
+  {shippedTiles[lang].map((r) => (
+    <li>
+      <span class="cs-summary-value">{r.value}</span>
+      <span class="cs-summary-label">{r.label}</span>
+      <span class="cs-summary-how">{r.how}</span>
+    </li>
+  ))}
+</ul>
+<div class="cs-table-wrap">
+  <table class="cs-data-table">
+    <caption>{t.caption}</caption>
+    <thead>
+      <tr><th scope="col">{t.page}</th><th scope="col">{t.perf}</th><th scope="col">{t.lcp}</th><th scope="col">{t.kb}</th></tr>
+    </thead>
+    <tbody>
+      {lighthouse.map((row) => (
+        <tr>
+          <th scope="row">{row.page[lang]}</th>
+          <td><span class="was">{row.perf[0]}</span> → {row.perf[1]}</td>
+          <td><span class="was">{num(row.lcp[0])} s</span> → {num(row.lcp[1])} s</td>
+          <td><span class="was">{row.kb[0]} KB</span> → {row.kb[1]} KB</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -3,22 +3,29 @@
 import { bySlug } from '../data/caseStudies';
 import Icon from './Icon.astro';
 
-interface Props { slug: string }
+import type { Lang } from '../i18n';
+
+interface Props { slug: string; lang?: Lang }
+const { lang = 'en' } = Astro.props;
 const cs = bySlug(Astro.props.slug);
-const s = cs.summary!;
+const s = (lang === 'de' && cs.summaryDe) || cs.summary!;
+const t = {
+  en: { eyebrow: 'The 60-second version', title: 'What happened, in short', problem: 'Problem', role: 'My role', insight: 'Key insight', decision: 'Decision', results: 'Results', jump: 'Jump to', research: 'See the research', solution: 'See the solution', impact: 'See the impact' },
+  de: { eyebrow: 'Die Kurzfassung', title: 'Was passiert ist, in 60 Sekunden', problem: 'Problem', role: 'Meine Rolle', insight: 'Erkenntnis', decision: 'Entscheidung', results: 'Ergebnisse', jump: 'Springen zu', research: 'Zur Analyse', solution: 'Zur Lösung', impact: 'Zur Wirkung' },
+}[lang];
 ---
 <section class="cs-summary" aria-labelledby="cs-summary-title">
   <div class="container">
     <div class="cs-summary-card">
-      <p class="eyebrow">The 60-second version</p>
-      <h2 id="cs-summary-title" class="cs-summary-title">What happened, in short</h2>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 id="cs-summary-title" class="cs-summary-title">{t.title}</h2>
       <dl class="cs-summary-list">
-        <div><dt>Problem</dt><dd>{s.problem}</dd></div>
-        <div><dt>My role</dt><dd>{s.role}</dd></div>
-        <div><dt>Key insight</dt><dd>{s.insight}</dd></div>
-        <div><dt>Decision</dt><dd>{s.decision}</dd></div>
+        <div><dt>{t.problem}</dt><dd>{s.problem}</dd></div>
+        <div><dt>{t.role}</dt><dd>{s.role}</dd></div>
+        <div><dt>{t.insight}</dt><dd>{s.insight}</dd></div>
+        <div><dt>{t.decision}</dt><dd>{s.decision}</dd></div>
       </dl>
-      <ul class="cs-summary-results" aria-label="Results">
+      <ul class="cs-summary-results" aria-label={t.results}>
         {s.results.map((r) => (
           <li>
             <span class="cs-summary-value">{r.value}</span>
@@ -27,11 +34,11 @@ const s = cs.summary!;
           </li>
         ))}
       </ul>
-      <nav class="cs-jump" aria-label="Jump to">
-        <span class="cs-jump-label">Jump to</span>
-        <a href={s.jump.research} data-track="cs_jump_research">See the research <Icon name="arrow-down" /></a>
-        <a href={s.jump.solution} data-track="cs_jump_solution">See the solution <Icon name="arrow-down" /></a>
-        <a href={s.jump.impact} data-track="cs_jump_impact">See the impact <Icon name="arrow-down" /></a>
+      <nav class="cs-jump" aria-label={t.jump}>
+        <span class="cs-jump-label">{t.jump}</span>
+        <a href={s.jump.research} data-track="cs_jump_research">{t.research} <Icon name="arrow-down" /></a>
+        <a href={s.jump.solution} data-track="cs_jump_solution">{t.solution} <Icon name="arrow-down" /></a>
+        <a href={s.jump.impact} data-track="cs_jump_impact">{t.impact} <Icon name="arrow-down" /></a>
       </nav>
     </div>
   </div>
