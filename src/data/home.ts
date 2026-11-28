@@ -46,11 +46,11 @@ export const home = {
     germanyTitle: 'Hiring in Germany?',
     germanyItems: [
       { label: 'Location', value: 'Relocating to Germany; also open to Austria and the wider EU' },
-      { label: 'Languages', value: 'English (C1, IELTS 7.5 speaking) · Persian (native)' },
-      { label: 'Experience', value: '6+ years in fintech, marketplaces and insurance, B2C and B2B' },
+      { label: 'Work permit', value: 'EU Blue Card route: needs a job offer, no sponsorship fees for the employer' },
+      { label: 'Languages', value: 'German B1 (ÖSD, February 2027) · English C1 (IELTS 7.5 speaking) · Persian (native)' },
+      { label: 'Experience', value: '7+ years in fintech, marketplaces and insurance, B2C and B2B' },
     ],
-    germanyTodo:
-      'Add to germanyItems in src/data/home.ts: German level (e.g. "German A2, learning"), work-permit status (e.g. "EU Blue Card eligible"), earliest start date and notice period.',
+    // TODO(masih): optional: add earliest start date and notice period to germanyItems.
     germanyCta: 'Get in touch',
     testimonialsTitle: 'What People Say',
     testimonialsSub: 'Managers, colleagues and mentees on working with me',
@@ -108,11 +108,11 @@ export const home = {
     germanyTitle: 'Sie stellen in Deutschland ein?',
     germanyItems: [
       { label: 'Standort', value: 'Umzug nach Deutschland geplant; offen auch für Österreich und die EU' },
-      { label: 'Sprachen', value: 'Englisch (C1, IELTS 7,5 Sprechen) · Persisch (Muttersprache)' },
-      { label: 'Erfahrung', value: 'Über 6 Jahre in Fintech, Marktplätzen und Versicherungen, B2C und B2B' },
+      { label: 'Arbeitserlaubnis', value: 'Über die Blaue Karte EU: mit Jobangebot, keine Sponsoring-Kosten für Arbeitgeber' },
+      { label: 'Sprachen', value: 'Deutsch B1 (ÖSD, Februar 2027) · Englisch C1 (IELTS 7,5 Sprechen) · Persisch (Muttersprache)' },
+      { label: 'Erfahrung', value: 'Über 7 Jahre in Fintech, Marktplätzen und Versicherungen, B2C und B2B' },
     ],
-    germanyTodo:
-      'Deutschniveau, Arbeitserlaubnis (z. B. „Blaue Karte EU“), frühester Starttermin und Kündigungsfrist in germanyItems (src/data/home.ts) ergänzen.',
+    // TODO(masih): optional: Starttermin und Kündigungsfrist in germanyItems ergänzen.
     germanyCta: 'Kontakt aufnehmen',
     testimonialsTitle: 'Das sagen andere',
     testimonialsSub: 'Vorgesetzte, Kolleginnen und Kollegen und Mentees über die Zusammenarbeit',
