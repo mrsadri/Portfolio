@@ -95,7 +95,7 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
           <article class:list={['case-study-card', 'fade-up', `delay-${i}`, { featured: i === 0, 'has-thumb': !!cs.heroImage }]}>
             {cs.heroImage ? (
               <div class="cs-thumb">
-                <Img src={cs.heroImage.src} alt="" width={cs.heroImage.width} height={cs.heroImage.height} sizes="(min-width: 1024px) 380px, 100vw" />
+                <Img src={(cs.cardImage ?? cs.heroImage).src} alt="" width={(cs.cardImage ?? cs.heroImage).width} height={(cs.cardImage ?? cs.heroImage).height} sizes="(min-width: 1024px) 380px, 100vw" />
               </div>
             ) : (
               <>
@@ -178,7 +178,7 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
               <div><dt>{g.label}</dt><dd>{g.value}</dd></div>
             ))}
           </dl>
-          <a href={`mailto:${EMAIL}`} class="btn btn-primary" data-track="germany_email">{t.germanyCta}</a>
+          <a href={url(lang === 'de' ? 'de/contact.html' : 'contact.html')} class="btn btn-primary" data-contact-modal data-track="germany_contact">{t.germanyCta}</a>
         </div>
       </aside>
     </div>

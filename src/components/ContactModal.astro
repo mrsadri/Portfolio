@@ -1,7 +1,9 @@
 ---
-// "Get in touch" dialog. Email first: EU recruiters rarely use Telegram.
+// "Get in touch" dialog. Booking a call first, then email (with a copyable address,
+// since mailto: does nothing without a desktop mail app). EU recruiters rarely use Telegram.
 import Icon from './Icon.astro';
-import { url, EMAIL, LINKEDIN, TELEGRAM } from '../site';
+import CopyEmail from './CopyEmail.astro';
+import { url, EMAIL, LINKEDIN, TELEGRAM, INTRO_CALL_URL } from '../site';
 import { ui, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -11,10 +13,12 @@ const t = ui[lang];
 <dialog id="contact-modal" class="cm-dialog" aria-labelledby="cm-title">
   <div class="cm-card">
     <button type="button" class="cm-close" data-close aria-label={t.close}><Icon name="x-lg" /></button>
-    <div class="cm-icon"><Icon name="envelope" /></div>
+    <div class="cm-icon"><Icon name="calendar-check" /></div>
     <h2 class="cm-title" id="cm-title">{t.modalTitle}</h2>
     <p class="cm-desc">{t.modalDesc}</p>
-    <a href={`mailto:${EMAIL}`} class="cm-cta"><Icon name="envelope" /> {t.modalEmail}</a>
+    <a href={INTRO_CALL_URL} class="cm-cta" target="_blank" rel="noopener noreferrer" data-track="booking_intro_call_modal"><Icon name="calendar-check" /> {t.modalCall}</a>
+    <a href={`mailto:${EMAIL}`} class="cm-cta cm-cta-secondary"><Icon name="envelope" /> {t.modalEmail}</a>
+    <CopyEmail lang={lang} class="cm-copy" />
     <p class="cm-alt-row">
       {t.modalAlt}:
       <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a> ·

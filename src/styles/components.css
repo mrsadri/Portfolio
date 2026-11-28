@@ -753,3 +753,80 @@ a.stat-card:focus-visible {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* ============ COPY EMAIL ============ */
+/* Visible address + copy button: mailto: links do nothing without a desktop mail app. */
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  max-width: 100%;
+}
+
+.copy-email-address {
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.copy-email-btn:hover {
+  background: var(--color-brand-muted);
+}
+
+.copy-email-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.copy-email-done,
+.copy-email-btn.is-copied .copy-email-icon {
+  display: none;
+}
+
+.copy-email-btn.is-copied .copy-email-done {
+  display: inline-block;
+}
+
+/* Contact modal: secondary (email) button and copy row */
+.cm-cta-secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+
+.cm-cta-secondary:hover {
+  color: var(--color-primary);
+}
+
+.cm-copy {
+  display: flex;
+  justify-content: center;
+  margin-top: -8px;
+}
+
+.contact-method-copy {
+  margin-left: -10px;
+}
+
+.mentorship-copy {
+  margin-top: -4px;
+}
