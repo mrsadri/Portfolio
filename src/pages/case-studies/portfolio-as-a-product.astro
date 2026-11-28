@@ -1,6 +1,7 @@
 ---
 // Case study: this portfolio, treated as a product. Source text: docs/portfolio-case-study/portfolio-case-study.md
 import Base from '../../layouts/Base.astro';
+import RelatedCases from '../../components/RelatedCases.astro';
 import Img from '../../components/Img.astro';
 import CaseSummary from '../../components/CaseSummary.astro';
 import CaseHeroVisual from '../../components/CaseHeroVisual.astro';
@@ -290,7 +291,9 @@ const big = '(min-width: 1024px) 860px, 100vw';
     </div>
   </section>
 
-  <section class="lets-talk">
+  <RelatedCases slug="portfolio" />
+
+    <section class="lets-talk">
     <div class="container">
       <div class="lets-talk-inner fade-up">
         <p class="eyebrow u-center-mb12">Let's connect</p>

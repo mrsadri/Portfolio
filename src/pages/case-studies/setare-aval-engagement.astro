@@ -1,22 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RelatedCases from '../../components/RelatedCases.astro';
+import CaseSummary from '../../components/CaseSummary.astro';
+import CaseHeroVisual from '../../components/CaseHeroVisual.astro';
+import NextStepBar from '../../components/NextStepBar.astro';
 import Icon from '../../components/Icon.astro';
-import Img from '../../components/Img.astro';
 import '../../styles/case-study.css';
 ---
 <Base title="Setare Aval Engagement | Masih Sadri" description="Case study: lifecycle messaging and a gamified referral journey that doubled retained revenue at Setare Aval." path="case-studies/setare-aval-engagement.html" ogType="article" bodyClass="page-case-study">
 
 
     <!-- OVERVIEW -->
-    <section class="cs-overview">
-      <div class="container">
+    <section class="cs-overview u-pb0">
+      <div class="container cs-hero-grid">
+        <div class="cs-hero-text">
         <p class="eyebrow fade-up u-mb8">Case Study · Boosting User Engagement</p>
         <h1 class="cs-overview-title fade-up delay-1">Turning One-Time Visitors into Lifelong Customers at Setare Aval</h1>
+        <p class="cs-overview-subtitle fade-up delay-2">Doubled retained revenue in 6 months with lifecycle messaging and a gamified referral journey.</p>
 
         <div class="cs-meta-grid fade-up delay-3">
+          <div class="cs-meta-item"><div class="cs-meta-label">Company</div><div class="cs-meta-value">Setare Aval</div></div>
           <div class="cs-meta-item"><div class="cs-meta-label">Role</div><div class="cs-meta-value">Product Designer</div></div>
           <div class="cs-meta-item"><div class="cs-meta-label">Timeline</div><div class="cs-meta-value">Feb 2021 – Jan 2022</div></div>
-          <div class="cs-meta-item"><div class="cs-meta-label">Impact</div><div class="cs-meta-value">Doubled retained revenue in 6 months</div></div>
         </div>
 
         <div class="cs-stats-row fade-up delay-4">
@@ -31,10 +36,13 @@ import '../../styles/case-study.css';
             <div class="cs-stat-pill-desc">Referral cohort converted to DAUs</div>
           </div>
         </div>
-
-        <Img src="images/setare-aval-interview-session.avif" width={955} height={1024} alt="Setare Aval customer engagement interview session" class="cs-hero-image fade-up delay-5" loading="eager" />
+        </div>
+        <CaseHeroVisual slug="setare-aval" />
       </div>
     </section>
+
+    <!-- 60-SECOND SUMMARY -->
+    <CaseSummary slug="setare-aval" />
 
     <!-- BODY -->
     <section class="cs-body-band">
@@ -134,32 +142,7 @@ import '../../styles/case-study.css';
       </div>
     </section>
 
-    <!-- RELATED -->
-    <section class="cs-related">
-      <div class="container">
-        <p class="cs-related-tag">Keep Exploring</p>
-        <h2>More ways I design for growth</h2>
-        <p class="cs-related-sub">Dive into other collaborations or get to know the person behind the work. Pick another case study, peek inside my story, or reach out directly.</p>
-        <div class="cs-related-grid">
-          <a href="divar-secure-call.html" class="cs-related-card">
-            <div class="cs-related-card-tag">Trust &amp; Safety</div>
-            <h3 class="h4">The Story of Reducing Harassment by 60% on Divar</h3>
-            <p>We reduced harassment reports by 60% by building a proxy number system that still protects 1.2M weekly users in Iran's largest marketplace.</p>
-            <span class="cs-related-card-link">Read the case study →</span>
-          </a>
-          <a href="setare-yek-bill-payment.html" class="cs-related-card">
-            <div class="cs-related-card-tag">Product Design &amp; Growth</div>
-            <h3 class="h4">From 6% to 47%: Turning a Failing Feature Into Core Value</h3>
-            <p>Grew bill payment market share from 6% to 47% in 4.5 months by solving trust, transparency, and recurring workflow challenges.</p>
-            <span class="cs-related-card-link">Read the case study →</span>
-          </a>
-        </div>
-        <div class="cs-related-cta">
-          <a href="../my-story.html" class="btn-dark-primary">Visit My Story</a>
-          <a href="../contact.html" class="btn-dark-ghost">Start a conversation</a>
-        </div>
-      </div>
-    </section>
+    <RelatedCases slug="setare-aval" />
 
     <section class="lets-talk">
       <div class="container">
@@ -177,4 +160,5 @@ import '../../styles/case-study.css';
   <script>
     import '../../scripts/case-study.js';
   </script>
+  <NextStepBar slug="setare-aval" />
 </Base>

@@ -1,0 +1,47 @@
+---
+// "Keep exploring" block at the end of every case study. Cards come from caseStudies.ts,
+// so titles and numbers always match the home page and the 60-second summaries.
+import { caseStudies, bySlug } from '../data/caseStudies';
+import { url } from '../site';
+
+import type { Lang } from '../i18n';
+
+interface Props { slug: string; lang?: Lang }
+const { slug, lang = 'en' } = Astro.props;
+
+// Follow the "next" chain from the current case study, skipping itself and NDA work.
+const picks: string[] = [];
+let cursor = bySlug(slug).next;
+for (let i = 0; i < caseStudies.length && picks.length < 3; i++) {
+  if (cursor !== slug && !picks.includes(cursor) && bySlug(cursor).status === 'published') picks.push(cursor);
+  cursor = bySlug(cursor).next;
+}
+for (const cs of caseStudies) {
+  if (picks.length >= 3) break;
+  if (cs.slug !== slug && cs.status === 'published' && !picks.includes(cs.slug)) picks.push(cs.slug);
+}
+const cards = picks.map((s) => {
+  const cs = bySlug(s);
+  const tx = lang === 'de' && cs.de ? cs.de : cs;
+  return { href: url(cs.href), tag: tx.tag, title: tx.title, text: tx.cardStat };
+});
+const t = lang === 'de'
+  ? { tag: 'Weiterlesen', title: 'Weitere Fallstudien', link: 'Fallstudie lesen (Englisch) →' }
+  : { tag: 'Keep exploring', title: 'More case studies', link: 'Read the case study →' };
+---
+<section class="cs-related" aria-labelledby="cs-related-title">
+  <div class="container">
+    <p class="eyebrow">{t.tag}</p>
+    <h2 id="cs-related-title">{t.title}</h2>
+    <div class="cs-related-grid">
+      {cards.map((c) => (
+        <a href={c.href} class="cs-related-card" data-track="cs_related_card">
+          <span class="cs-related-card-tag">{c.tag}</span>
+          <h3 class="h4">{c.title}</h3>
+          <p>{c.text}</p>
+          <span class="cs-related-card-link">{t.link}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -426,7 +426,9 @@
 }
 
 a.stat-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   color: inherit;
   font-weight: inherit;
   transition: var(--transition);
@@ -441,7 +443,8 @@ a.stat-card:focus-visible {
 
 .stat-link-hint {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 10px;
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--color-link);
@@ -686,12 +689,14 @@ a.stat-card:focus-visible {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 0 20px;
 }
 
+/* 44px tall hit area without changing the visual size */
 .footer-links a {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 6px;
   font-size: 0.875rem;
   color: var(--color-text-secondary);

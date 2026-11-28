@@ -191,6 +191,9 @@
   text-decoration: none;
   transition: var(--transition);
   width: fit-content;
+  min-height: 44px;
+  /* Actions line up at the bottom of every card */
+  margin-top: auto;
 }
 
 .contact-method-action:hover {
