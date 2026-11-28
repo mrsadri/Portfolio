@@ -44,7 +44,7 @@ a:hover {
 }
 
 a:focus-visible {
-  outline: 2px solid rgba(204, 107, 61, 0.45);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-radius: 4px;
 }

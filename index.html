@@ -3,26 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
   <title>Masih Sadri | Product Designer</title>
   <meta name="description" content="Senior Product Designer specialising in trust, safety, and conversion. End-to-end research, design, and SQL validation. Open-sourced design system used by 8.7K+ designers." />
-  <meta name="keywords" content="Masih Sadri, Product Designer, UX Designer, UI Designer, Portfolio, Case Study, Fintech, B2B, B2C, Design Systems, User Research, Product Strategy" />
-  <meta name="theme-color" content="#2254ff" />
+  
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <meta property="og:title" content="Masih Sadri | Product Designer Portfolio" />
   <meta property="og:description" content="Senior Product Designer specialising in trust, safety, and conversion. End-to-end research, design, and SQL validation. Open-sourced design system used by 8.7K+ designers." />
-  <meta property="og:image" content="images/masih-sadri-profile.jpeg" />
-  <meta property="og:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta property="og:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Masih Sadri Portfolio" />
-  <meta property="og:url" content="index.html" />
+  <meta property="og:url" content="https://mrsadri.github.io/Portfolio/" />
+  <link rel="canonical" href="https://mrsadri.github.io/Portfolio/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Masih Sadri | Product Designer Portfolio" />
   <meta name="twitter:description" content="Senior Product Designer specialising in trust, safety, and conversion. End-to-end research, design, and SQL validation. Open-sourced design system used by 8.7K+ designers." />
-  <meta name="twitter:image" content="images/masih-sadri-profile.jpeg" />
-  <meta name="twitter:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta name="twitter:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta name="twitter:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -41,6 +45,7 @@
     })(window, document, "clarity", "script", "umgef0oawe");
   </script>
   <script src="js/theme.js"></script>
+  <script src="js/track.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -49,12 +54,12 @@
   <header class="site-header">
     <div class="container">
       <nav class="nav-inner" aria-label="Main navigation">
-        <a href="index.html" class="nav-logo">Masih Sadri</a>
+        <a href="./" class="nav-logo">Masih Sadri</a>
 
         <div class="nav-links">
-          <a href="index.html" class="nav-link">Home</a>
+          <a href="./" class="nav-link">Home</a>
           <a href="my-story.html" class="nav-link">My Story</a>
-          <a href="index.html#section-case-studies" class="nav-link">Case Studies</a>
+          <a href="./#section-case-studies" class="nav-link">Case Studies</a>
           <a href="contact.html" class="nav-link">Contact</a>
           <a href="resume.html" class="nav-link">Resume</a>
         </div>
@@ -69,15 +74,9 @@
             <i class="bi bi-telegram"></i>
           </a>
 
-          <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark/light mode">
-            <i class="bi bi-sun icon-sun"></i>
-            <span class="theme-switch">
-              <input type="checkbox" class="theme-checkbox" aria-label="Dark mode" />
-              <span class="theme-switch-track"></span>
-              <span class="theme-switch-thumb"></span>
-            </span>
-            <i class="bi bi-moon icon-moon"></i>
-          </label>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
         </div>
 
         <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label="Open navigation menu" aria-expanded="false">
@@ -97,9 +96,9 @@
       </button>
     </div>
     <ul class="mobile-nav-list">
-      <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+      <li><a href="./" class="mobile-nav-link">Home</a></li>
       <li><a href="my-story.html" class="mobile-nav-link">My Story</a></li>
-      <li><a href="index.html#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
+      <li><a href="./#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
       <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
       <li><a href="resume.html" class="mobile-nav-link">Resume</a></li>
     </ul>
@@ -115,15 +114,9 @@
       </a>
     </div>
     <div class="mobile-theme-row">
-      <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-        <i class="bi bi-sun icon-sun"></i>
-        <span class="theme-switch">
-          <input type="checkbox" class="theme-checkbox" aria-label="Dark mode" />
-          <span class="theme-switch-track"></span>
-          <span class="theme-switch-thumb"></span>
-        </span>
-        <i class="bi bi-moon icon-moon"></i>
-      </label>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
     </div>
   </div>
 
@@ -142,15 +135,15 @@
               Specialising in trust, safety, and conversion. End-to-end research, design, and SQL validation. Open-sourced design system used by 8.7K+ designers.
             </p>
             <div class="hero-tags fade-up delay-4">
-              <span class="hero-tag">Trust &amp; Safety</span>
-              <span class="hero-tag">Conversion</span>
-              <span class="hero-tag">Fintech</span>
-              <span class="hero-tag">Marketplace</span>
-              <span class="hero-tag">Design Systems</span>
+              <a class="hero-tag" href="case-studies/divar-secure-call.html" data-track="hero_tag_trust_safety">Trust &amp; Safety</a>
+              <a class="hero-tag" href="case-studies/setare-yek-bill-payment.html" data-track="hero_tag_conversion">Conversion</a>
+              <a class="hero-tag" href="case-studies/setare-yek-bill-payment.html" data-track="hero_tag_fintech">Fintech</a>
+              <a class="hero-tag" href="case-studies/divar-secure-call.html" data-track="hero_tag_marketplace">Marketplace</a>
+              <a class="hero-tag" href="case-studies/morph-design-system.html" data-track="hero_tag_design_systems">Design Systems</a>
             </div>
             <div class="hero-ctas fade-up delay-5">
-              <a href="#section-case-studies" class="btn btn-primary">View Case Study →</a>
-              <a href="#section-contact" class="btn btn-outlined">Get in touch</a>
+              <a href="#section-case-studies" class="btn btn-primary" data-track="hero_see_work">See my work ↓</a>
+              <a href="resume.html" class="btn btn-outlined" data-track="hero_resume">Resume</a>
             </div>
           </div>
           <div class="hero-portrait-wrap fade-in delay-2">
@@ -173,21 +166,26 @@
     <section class="metrics-section">
       <div class="container">
         <div class="metrics-grid">
-          <div class="stat-card fade-up">
+          <a class="stat-card fade-up" href="case-studies/divar-secure-call.html" data-track="metric_divar">
             <div class="stat-value">60%</div>
-            <div class="stat-label">Reduction in harassment incidents</div>
+            <div class="stat-label">Fewer harassment reports</div>
             <div class="stat-desc">Sole designer at Divar's Trust &amp; Safety; safeguarded 1.2M weekly users.</div>
-          </div>
-          <div class="stat-card fade-up delay-1">
+            <span class="stat-link-hint">Read case study →</span>
+          </a>
+          <a class="stat-card fade-up delay-1" href="case-studies/morph-design-system.html" data-track="metric_morph">
             <div class="stat-value">8.7K+</div>
             <div class="stat-label">Designers using Morph globally</div>
-            <div class="stat-desc">Built an open design system that powers Figma handoffs and accelerates high-quality releases.</div>
-          </div>
-          <div class="stat-card fade-up delay-2">
+            <div class="stat-desc">Co-led an open-source RTL design system on Figma Community.</div>
+            <span class="stat-link-hint">Read case study →</span>
+          </a>
+          <a class="stat-card fade-up delay-2" href="case-studies/setare-yek-bill-payment.html" data-track="metric_bill_payment">
             <div class="stat-value">6%→47%</div>
             <div class="stat-label">Bill payment share growth</div>
             <div class="stat-desc">Redesigned SetareYek's bill payment feature through research and iterative design.</div>
-          </div>
+            <span class="stat-link-hint">Read case study →</span>
+          </a>
+          <!-- TODO(masih): 1.8x (Persol) is the only headline number with no proof behind it.
+               Add a link to a short Persol case study or another proof, or replace this card. -->
           <div class="stat-card fade-up delay-3">
             <div class="stat-value">1.8x</div>
             <div class="stat-label">Lift in qualified leads</div>
@@ -208,15 +206,15 @@
           <div>
             <div class="differentiators-grid" style="grid-template-columns: 1fr">
               <div class="differentiator-card fade-up">
-                <h4>Trust &amp; Safety design</h4>
+                <h3 class="differentiator-title">Trust &amp; Safety design</h3>
                 <p>Sole designer behind Divar's secure call system, which delivered a 60% reduction in harassment incidents for 1.2M weekly users. Comfortable navigating Legal, Engineering, and Trust &amp; Safety constraints end-to-end.</p>
               </div>
               <div class="differentiator-card fade-up delay-1">
-                <h4>Conversion &amp; funnel design</h4>
+                <h3 class="differentiator-title">Conversion &amp; funnel design</h3>
                 <p>Grew SetareYek's bill payment share from 6% to 47% through research-led iteration. Redesigned Persol's sign-up funnel for a 1.8x lift in qualified leads. I write my own SQL to validate impact.</p>
               </div>
               <div class="differentiator-card fade-up delay-2">
-                <h4>Design systems leadership</h4>
+                <h3 class="differentiator-title">Design systems leadership</h3>
                 <p>Built and open-sourced Morph, now used by 8.7K+ designers globally. Hired and mentored the team that scales it, and have 3+ years of college teaching with 200+ mentees.</p>
               </div>
             </div>
@@ -225,7 +223,9 @@
           <div class="why-hire-sidebar">
             <div class="looking-for-card fade-up">
               <h3>What I'm Looking For</h3>
-              <p>I'm looking for a Senior Product Designer role in fintech, marketplace, or SaaS, focused on trust, safety, or conversion. Open to relocation in NL, UK, IE, or ES; visa sponsorship welcome.</p>
+              <p>I'm looking for a Senior Product Designer role in fintech, marketplace, or SaaS, focused on trust, safety, or conversion. Relocating to <strong>Germany</strong>; also open to Austria and the wider EU (NL, IE, ES) and the UK.</p>
+              <!-- TODO(masih): add your German level (e.g. "German A2, learning") and work-permit status
+                   (e.g. "EU Blue Card eligible" or "Work permit for Germany"). DACH recruiters look for both. -->
               <a href="resume.html" class="btn btn-outlined">View My Resume</a>
             </div>
             <div class="fade-up delay-1">
@@ -278,7 +278,7 @@
             <div class="cs-footer">
               <span class="reading-time"><i class="bi bi-clock"></i> 8 min read</span>
               <button class="btn btn-outlined" data-recap="divar" style="margin-left:auto">Quick Recap</button>
-              <a href="case-studies/divar-secure-call.html" class="btn btn-primary">View Case Study</a>
+              <a href="case-studies/divar-secure-call.html" class="btn btn-primary cs-card-link">View Case Study</a>
             </div>
           </div>
 
@@ -299,36 +299,13 @@
             <div class="cs-footer">
               <span class="reading-time"><i class="bi bi-clock"></i> 10 min read</span>
               <button class="btn btn-outlined" data-recap="setare-yek" style="margin-left:auto">Quick Recap</button>
-              <a href="case-studies/setare-yek-bill-payment.html" class="btn btn-primary">View Case Study</a>
+              <a href="case-studies/setare-yek-bill-payment.html" class="btn btn-primary cs-card-link">View Case Study</a>
             </div>
           </div>
 
-          <!-- Case Study 3: Physical Receipt (Locked) -->
-          <div class="case-study-card fade-up delay-2">
-            <div class="cs-number">03</div>
-            <div class="cs-tag">SQL Cohort Analysis</div>
-            <h3 class="cs-title">Reversing a Cost-Cutting Decision: How SQL Cohort Analysis Saved 6% Retention</h3>
-            <div class="cs-platform">at BimeBazar</div>
-            <div class="cs-platform-detail">Analyst work, presented to leadership</div>
-            <div class="cs-stat">Conducted retention cohort analysis; identified that a $0.50/customer cost-cutting move was undermining $4/customer re-engagement spend. Presented findings; leadership reversed the decision.</div>
-            <div class="cs-tags">
-              <span class="chip chip-tag">in progress</span>
-              <span class="chip chip-tag">SQL analysis</span>
-              <span class="chip chip-tag">data-driven</span>
-              <span class="chip chip-tag">NDA</span>
-            </div>
-            <div class="cs-footer">
-              <span class="cs-in-progress-badge">In Progress</span>
-              <span class="cs-locked-badge" style="margin-left:auto">
-                <i class="bi bi-lock-fill"></i> Under NDA
-              </span>
-              <button class="btn btn-outlined" data-recap="physical-receipt">Quick Recap</button>
-            </div>
-          </div>
-
-          <!-- Case Study 4: Morph Design System -->
+          <!-- Case Study 3: Morph Design System -->
           <div class="case-study-card fade-up delay-3">
-            <div class="cs-number">04</div>
+            <div class="cs-number">03</div>
             <div class="cs-tag">Design Systems Leadership</div>
             <h3 class="cs-title">Morph: Building the Most-Adopted RTL Design System on Figma Community</h3>
             <div class="cs-platform">at Setare Aval</div>
@@ -344,7 +321,30 @@
             <div class="cs-footer">
               <span class="reading-time"><i class="bi bi-clock"></i> 7 min read</span>
               <button class="btn btn-outlined" data-recap="morph" style="margin-left:auto">Quick Recap</button>
-              <a href="case-studies/morph-design-system.html" class="btn btn-primary">View Case Study</a>
+              <a href="case-studies/morph-design-system.html" class="btn btn-primary cs-card-link">View Case Study</a>
+            </div>
+          </div>
+
+          <!-- Case Study 4: BimeBazar cohort analysis (NDA, no page yet) -->
+          <div class="case-study-card fade-up delay-2">
+            <div class="cs-number">04</div>
+            <div class="cs-tag">SQL Cohort Analysis</div>
+            <h3 class="cs-title">Reversing a Cost-Cutting Decision: How SQL Cohort Analysis Saved 6 Points of Renewal</h3>
+            <div class="cs-platform">at BimeBazar</div>
+            <div class="cs-platform-detail">Analyst work, presented to leadership</div>
+            <div class="cs-stat">Conducted retention cohort analysis; identified that a $0.50/customer cost-cutting move was undermining $4/customer re-engagement spend. Presented findings; leadership reversed the decision.</div>
+            <div class="cs-tags">
+              <span class="chip chip-tag">in progress</span>
+              <span class="chip chip-tag">SQL analysis</span>
+              <span class="chip chip-tag">data-driven</span>
+              <span class="chip chip-tag">NDA</span>
+            </div>
+            <div class="cs-footer">
+              <span class="cs-in-progress-badge">In Progress</span>
+              <span class="cs-locked-badge" style="margin-left:auto">
+                <i class="bi bi-lock-fill"></i> Under NDA
+              </span>
+              <button class="btn btn-outlined" data-recap="physical-receipt">Quick Recap</button>
             </div>
           </div>
 
@@ -465,14 +465,7 @@
           <button class="carousel-btn" id="carousel-prev" aria-label="Previous testimonial">
             <i class="bi bi-chevron-left"></i>
           </button>
-          <div class="carousel-dots" role="tablist" aria-label="Testimonial navigation">
-            <button class="carousel-dot active" role="tab" aria-label="Go to testimonial 1"></button>
-            <button class="carousel-dot" role="tab" aria-label="Go to testimonial 2"></button>
-            <button class="carousel-dot" role="tab" aria-label="Go to testimonial 3"></button>
-            <button class="carousel-dot" role="tab" aria-label="Go to testimonial 4"></button>
-            <button class="carousel-dot" role="tab" aria-label="Go to testimonial 5"></button>
-            <button class="carousel-dot" role="tab" aria-label="Go to testimonial 6"></button>
-          </div>
+          <div class="carousel-dots" role="group" aria-label="Testimonial navigation"></div>
           <button class="carousel-btn" id="carousel-next" aria-label="Next testimonial">
             <i class="bi bi-chevron-right"></i>
           </button>
@@ -508,7 +501,7 @@
   </footer>
 
   <!-- RECAP MODAL -->
-  <div id="recap-modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="recap-headline">
+  <div id="recap-modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="recap-headline" aria-hidden="true" inert>
     <div id="recap-modal" class="modal">
       <div class="modal-header">
         <p id="recap-headline" class="modal-headline"></p>

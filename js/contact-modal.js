@@ -1,5 +1,6 @@
 (function () {
   var overlay = null;
+  var lastTrigger = null;
 
   function buildModal() {
     var el = document.createElement('div');
@@ -30,13 +31,14 @@
       setTimeout(closeModal, 200);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape' && overlay && overlay.classList.contains('cm-open')) closeModal();
     });
 
     return el;
   }
 
-  function openModal(contactPageUrl) {
+  function openModal(contactPageUrl, trigger) {
+    lastTrigger = trigger || null;
     if (!overlay) overlay = buildModal();
     var alt = document.getElementById('cm-alt');
     if (alt) alt.href = contactPageUrl || 'contact.html';
@@ -51,12 +53,14 @@
   function closeModal() {
     if (overlay) overlay.classList.remove('cm-open');
     document.body.classList.remove('cm-no-scroll');
+    if (lastTrigger) lastTrigger.focus();
+    lastTrigger = null;
   }
 
   document.addEventListener('click', function (e) {
     var trigger = e.target.closest('[data-contact-modal]');
     if (!trigger) return;
     e.preventDefault();
-    openModal(trigger.dataset.contactPage || 'contact.html');
+    openModal(trigger.dataset.contactPage || 'contact.html', trigger);
   });
 }());

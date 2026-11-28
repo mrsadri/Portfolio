@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
   <title>My Story | Masih Sadri</title>
-  <meta name="description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta name="keywords" content="Masih Sadri, Product Designer Story, UX Journey, Design Philosophy, Product Design Career, UX Portfolio, Designer Biography" />
+  <meta name="description" content="The person behind the work: how Masih Sadri, Senior Product Designer, learns from mountaineering, wood carving and teaching 200+ designers, and the books that shape his practice." />
   <meta property="og:title" content="My Story | Masih Sadri" />
-  <meta property="og:description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta property="og:image" content="images/masih-sadri-profile.jpeg" />
-  <meta property="og:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta property="og:description" content="The person behind the work: how Masih Sadri, Senior Product Designer, learns from mountaineering, wood carving and teaching 200+ designers, and the books that shape his practice." />
+  <meta property="og:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Masih Sadri Portfolio" />
-  <meta property="og:url" content="my-story.html" />
+  <meta property="og:url" content="https://mrsadri.github.io/Portfolio/my-story.html" />
+  <link rel="canonical" href="https://mrsadri.github.io/Portfolio/my-story.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="My Story | Masih Sadri" />
-  <meta name="twitter:description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta name="twitter:image" content="images/masih-sadri-profile.jpeg" />
-  <meta name="twitter:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta name="twitter:description" content="The person behind the work: how Masih Sadri, Senior Product Designer, learns from mountaineering, wood carving and teaching 200+ designers, and the books that shape his practice." />
+  <meta name="twitter:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta name="twitter:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,6 +42,7 @@
     })(window, document, "clarity", "script", "umgef0oawe");
   </script>
   <script src="js/theme.js"></script>
+  <script src="js/track.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -46,22 +51,20 @@
   <header class="site-header">
     <div class="container">
       <nav class="nav-inner" aria-label="Main navigation">
-        <a href="index.html" class="nav-logo">Masih Sadri</a>
+        <a href="./" class="nav-logo">Masih Sadri</a>
         <div class="nav-links">
-          <a href="index.html" class="nav-link">Home</a>
+          <a href="./" class="nav-link">Home</a>
           <a href="my-story.html" class="nav-link">My Story</a>
-          <a href="index.html#section-case-studies" class="nav-link">Case Studies</a>
+          <a href="./#section-case-studies" class="nav-link">Case Studies</a>
           <a href="contact.html" class="nav-link">Contact</a>
           <a href="resume.html" class="nav-link">Resume</a>
         </div>
         <div class="nav-actions">
           <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-          <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-            <i class="bi bi-sun icon-sun"></i>
-            <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-            <i class="bi bi-moon icon-moon"></i>
-          </label>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
         </div>
         <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label="Open navigation menu"><i class="bi bi-list"></i></button>
       </nav>
@@ -74,9 +77,9 @@
       <button class="mobile-drawer-close" id="nav-mobile-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <ul class="mobile-nav-list">
-      <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+      <li><a href="./" class="mobile-nav-link">Home</a></li>
       <li><a href="my-story.html" class="mobile-nav-link">My Story</a></li>
-      <li><a href="index.html#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
+      <li><a href="./#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
       <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
       <li><a href="resume.html" class="mobile-nav-link">Resume</a></li>
     </ul>
@@ -86,11 +89,9 @@
       <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
     </div>
     <div class="mobile-theme-row">
-      <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-        <i class="bi bi-sun icon-sun"></i>
-        <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-        <i class="bi bi-moon icon-moon"></i>
-      </label>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
     </div>
   </div>
 
@@ -169,7 +170,7 @@
               <div class="book-label">Read in 2018 · Revisited 2024</div>
               <div class="book-title">The Design of Everyday Things</div>
               <div class="book-author">Don Norman</div>
-              <p class="book-summary">Norman's framework for affordances and feedback helped me build resilience against bias when testing safety-critical flows, especially when we redesigned voice masking for Divar.</p>
+              <p class="book-summary">Norman's framework for affordances and feedback helped me build resilience against bias when testing safety-critical flows, especially when we redesigned secure calling for Divar.</p>
               <ul class="book-takeaways">
                 <li class="book-takeaway">Reinforced my habit of prototyping error states first.</li>
                 <li class="book-takeaway">Influenced my heuristics checklist for accessibility reviews.</li>
@@ -267,7 +268,7 @@
             </div>
             <div class="memory-content">
               <div class="memory-title">Completing the Data Analysis Bootcamp</div>
-              <p class="memory-desc">The end of a 170-hour Data Analysis Bootcamp at Rahnema College in Spring 2024. The course covered data preprocessing, business metrics, statistical inference, and A/B testing, giving me tools to bridge design intuition with quantitative insights. This experience transformed my approach to product design, teaching me to validate decisions with data and create evidence-based solutions.</p>
+              <p class="memory-desc">The end of a 170-hour Data Analysis Bootcamp at Rahnema College<!-- TODO(masih): Spring 2024 or July 2025? The certificate section and resume say July 2025. -->. The course covered data preprocessing, business metrics, statistical inference, and A/B testing, giving me tools to bridge design intuition with quantitative insights. This experience transformed my approach to product design, teaching me to validate decisions with data and create evidence-based solutions.</p>
               <blockquote class="memory-quote">"Great design is the perfect marriage of intuition and data."</blockquote>
             </div>
           </div>

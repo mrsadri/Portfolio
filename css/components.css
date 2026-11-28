@@ -349,21 +349,40 @@
   align-items: center;
 }
 
-.carousel-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-border);
-  cursor: pointer;
-  border: none;
-  transition: var(--transition);
-  padding: 0;
+.carousel-dots {
+  gap: 0;
 }
 
-.carousel-dot.active {
-  background: var(--color-primary);
-  width: 20px;
+/* 24x24 px hit area, small visible dot */
+.carousel-dot {
+  width: 24px;
+  height: 24px;
   border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  transition: var(--transition);
+}
+
+.carousel-dot.active::before {
+  width: 20px;
+  background: var(--color-primary);
+}
+
+.carousel-dot:focus-visible {
+  outline: 2px solid var(--color-primary);
 }
 
 /* ============ LETS TALK SECTION ============ */
@@ -401,6 +420,32 @@
   border-radius: var(--radius-lg);
   padding: 28px;
   text-align: center;
+}
+
+@media (max-width: 600px) {
+  .stat-card { padding: 20px 14px; }
+}
+
+a.stat-card {
+  display: block;
+  color: inherit;
+  font-weight: inherit;
+  transition: var(--transition);
+}
+
+a.stat-card:hover,
+a.stat-card:focus-visible {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.stat-link-hint {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-link);
 }
 
 .stat-value {

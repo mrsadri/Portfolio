@@ -92,13 +92,18 @@
 /* ============ CASE STUDY LAYOUT ============ */
 .cs-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 48px;
   padding: 48px 0;
 }
 
+.cs-layout > * {
+  min-width: 0;
+}
+
 @media (min-width: 1024px) {
   .cs-layout {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 64px;
     align-items: start;
   }
@@ -350,10 +355,11 @@
   margin-bottom: 8px;
 }
 
+/* link colour: >= 4.5:1 on tinted cards in light mode */
 .cs-quote-author {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-link);
 }
 
 .cs-quote-role {
@@ -444,7 +450,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.72);
   margin-bottom: 16px;
 }
 
@@ -500,7 +506,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.72);
   margin-bottom: 12px;
 }
 

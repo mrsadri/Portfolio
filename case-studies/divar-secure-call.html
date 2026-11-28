@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
   <title>Divar Secure Call | Masih Sadri</title>
-  <meta name="description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta name="keywords" content="Divar Secure Call, Trust and Safety UX, Masih Sadri, Product Design Case Study, UX Research, User Protection, Marketplace Design" />
+  <meta name="description" content="Case study: as solo designer, Masih Sadri cut harassment reports on Divar by 60% with a proxy-calling system that protects 1.2M users every week." />
   <meta property="og:title" content="Divar Secure Call | Masih Sadri" />
-  <meta property="og:description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta property="og:image" content="../images/masih-sadri-profile.jpeg" />
-  <meta property="og:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta property="og:description" content="Case study: as solo designer, Masih Sadri cut harassment reports on Divar by 60% with a proxy-calling system that protects 1.2M users every week." />
+  <meta property="og:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Masih Sadri Portfolio" />
-  <meta property="og:url" content="divar-secure-call.html" />
+  <meta property="og:url" content="https://mrsadri.github.io/Portfolio/case-studies/divar-secure-call.html" />
+  <link rel="canonical" href="https://mrsadri.github.io/Portfolio/case-studies/divar-secure-call.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Divar Secure Call | Masih Sadri" />
-  <meta name="twitter:description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta name="twitter:image" content="../images/masih-sadri-profile.jpeg" />
-  <meta name="twitter:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta name="twitter:description" content="Case study: as solo designer, Masih Sadri cut harassment reports on Divar by 60% with a proxy-calling system that protects 1.2M users every week." />
+  <meta name="twitter:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta name="twitter:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,6 +41,7 @@
     })(window, document, "clarity", "script", "umgef0oawe");
   </script>
   <script src="../js/theme.js"></script>
+  <script src="../js/track.js" defer></script>
   <style>
     /* ── Process flow ── */
     .process-flow {
@@ -126,7 +131,7 @@
     .bar-fill.green { background: #37b24d; }
     .bar-fill.gray  { background: var(--color-text-secondary); opacity: 0.4; }
     .bar-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
-    .bar-legend span { font-size: 0.6875rem; color: var(--color-text-secondary); }
+    .bar-legend span { font-size: 0.6875rem; color: var(--color-text-primary); }
 
     /* ── Code block ── */
     .code-block {
@@ -162,7 +167,7 @@
       align-items: center;
       gap: 4px;
       font-size: 0.6875rem;
-      color: rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.72);
       transition: color 160ms ease;
     }
     .code-block-toggle-hint i {
@@ -239,11 +244,9 @@
       padding: 18px;
       transition: opacity 160ms ease;
     }
+    /* Rejected options: muted with a dashed border, but text stays readable (WCAG AA) */
     .sol-card.rejected {
-      opacity: 0.5;
-    }
-    .sol-card.rejected:hover {
-      opacity: 0.7;
+      border-style: dashed;
     }
     .sol-card.chosen {
       border: 2px solid var(--color-primary);
@@ -275,7 +278,7 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      color: #c92a2a;
+      color: #a61e1e;
       background: rgba(201, 42, 42, 0.1);
       border: 1px solid rgba(201, 42, 42, 0.2);
       font-size: 0.6875rem;
@@ -283,6 +286,8 @@
       padding: 3px 8px;
       border-radius: 99px;
     }
+    [data-theme="dark"] .sol-rejected-badge { color: #ff8787; }
+    [data-theme="dark"] .sol-chosen-badge { color: var(--color-bg); }
     .sol-chosen-badge {
       display: inline-flex;
       align-items: center;
@@ -503,22 +508,20 @@
   <header class="site-header">
     <div class="container">
       <nav class="nav-inner" aria-label="Main navigation">
-        <a href="../index.html" class="nav-logo">Masih Sadri</a>
+        <a href="../" class="nav-logo">Masih Sadri</a>
         <div class="nav-links">
-          <a href="../index.html" class="nav-link">Home</a>
+          <a href="../" class="nav-link">Home</a>
           <a href="../my-story.html" class="nav-link">My Story</a>
-          <a href="../index.html#section-case-studies" class="nav-link">Case Studies</a>
+          <a href="../#section-case-studies" class="nav-link">Case Studies</a>
           <a href="../contact.html" class="nav-link">Contact</a>
           <a href="../resume.html" class="nav-link">Resume</a>
         </div>
         <div class="nav-actions">
           <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-          <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-            <i class="bi bi-sun icon-sun"></i>
-            <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-            <i class="bi bi-moon icon-moon"></i>
-          </label>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
         </div>
         <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label="Open navigation menu"><i class="bi bi-list"></i></button>
       </nav>
@@ -531,9 +534,9 @@
       <button class="mobile-drawer-close" id="nav-mobile-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <ul class="mobile-nav-list">
-      <li><a href="../index.html" class="mobile-nav-link">Home</a></li>
+      <li><a href="../" class="mobile-nav-link">Home</a></li>
       <li><a href="../my-story.html" class="mobile-nav-link">My Story</a></li>
-      <li><a href="../index.html#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
+      <li><a href="../#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
       <li><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
       <li><a href="../resume.html" class="mobile-nav-link">Resume</a></li>
     </ul>
@@ -543,11 +546,9 @@
       <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
     </div>
     <div class="mobile-theme-row">
-      <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-        <i class="bi bi-sun icon-sun"></i>
-        <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-        <i class="bi bi-moon icon-moon"></i>
-      </label>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
     </div>
   </div>
 
@@ -556,7 +557,7 @@
     <!-- OVERVIEW -->
     <section class="cs-overview" style="padding-bottom:0">
       <div class="container">
-        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study 01 · Trust &amp; Safety</p>
+        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study · Trust &amp; Safety</p>
         <h1 class="cs-overview-title fade-up delay-1">Solving Harassment at Scale</h1>
         <p class="cs-overview-subtitle fade-up delay-2">How I Protected 1.2M Users on Iran's Largest Marketplace</p>
         <p class="cs-overview-subtitle fade-up delay-2" style="font-size:1rem">We reduced harassment incidents by 60% inside Divar's clothing category by building a proxy calling experience that now protects 1.2M weekly users.</p>
@@ -633,11 +634,11 @@
               <div class="cs-body">
                 <p>Divar is Iran's largest and most popular online classified ads platform (launched in 2012). It serves as a go-to marketplace for everyday transactions, covering categories like real estate, vehicles, jobs, services, and personal items.</p>
               </div>
-              <img src="../images/divar-introduction.png" alt="Divar platform introduction" class="cs-section-image" loading="lazy" />
+              <img src="../images/divar-introduction.png" width="1626" height="885" alt="Divar platform introduction" class="cs-section-image" loading="lazy" />
               <div class="cs-metrics-row">
                 <div class="cs-metric-card">
                   <div class="cs-metric-value">53M+</div>
-                  <div class="cs-metric-label">Weekly buyers &amp; sellers</div>
+                  <div class="cs-metric-label">Buyers &amp; sellers</div><!-- TODO(masih): weekly or annual? Must match the resume. -->
                 </div>
                 <div class="cs-metric-card">
                   <div class="cs-metric-value">180M+</div>
@@ -744,8 +745,8 @@
                 <li>How were users currently trying to solve or prevent it?</li>
               </ol>
               <div class="cs-section-images side-by-side-asymmetric">
-                <img src="../images/divar-interview-left.png" alt="Interview session: researcher with seller" class="cs-section-image" loading="lazy" />
-                <img src="../images/divar-interview-right.png" alt="Interview session: notes and findings" class="cs-section-image" loading="lazy" />
+                <img src="../images/divar-interview-left.png" width="1041" height="846" alt="Interview session: researcher with seller" class="cs-section-image" loading="lazy" />
+                <img src="../images/divar-interview-right.png" width="568" height="846" alt="Interview session: notes and findings" class="cs-section-image" loading="lazy" />
               </div>
             </div>
 
@@ -816,8 +817,8 @@
                     </div>
                   </div>
                   <div class="bar-legend">
-                    <span style="color:var(--color-primary)">■ WA account + profile image</span>
-                    <span style="color:#37b24d">■ WA account, no image</span>
+                    <span><span style="color:var(--color-primary)" aria-hidden="true">■</span> WA account + profile image</span>
+                    <span><span style="color:#37b24d" aria-hidden="true">■</span> WA account, no image</span>
                     <span>■ No WA account</span>
                   </div>
                 </div>
@@ -924,7 +925,7 @@
                     </div>
                   </div>
                   <div class="bar-legend">
-                    <span style="color:#37b24d">■ Shown number</span>
+                    <span><span style="color:#37b24d" aria-hidden="true">■</span> Shown number</span>
                     <span>■ Hidden number</span>
                   </div>
                 </div>
@@ -1124,7 +1125,7 @@
                 <p>We ran a 3-hour pilot in the clothing category. Nothing visible changed: instead of showing the post publisher's number, we showed a Divar proxy number and diverted calls from the ad viewer to the post publisher.</p>
               </div>
               <figure style="max-width:480px;margin:16px auto 0">
-                <img src="../images/divar-new-interface.png" alt="Proxy number flow in the calling interface" style="width:100%;border-radius:var(--radius-md);display:block" loading="lazy" />
+                <img src="../images/divar-new-interface.png" width="726" height="774" alt="Proxy number flow in the calling interface" style="width:100%;border-radius:var(--radius-md);display:block" loading="lazy" />
                 <figcaption style="font-size:0.8rem;color:var(--color-text-secondary);text-align:center;margin-top:8px;font-style:italic">First prototype: buyer sees a Divar proxy number instead of the seller's real number</figcaption>
               </figure>
             </div>
@@ -1349,7 +1350,7 @@
           <p>I'm open to discussing new projects, design challenges, or potential collaborations.</p>
           <div class="lets-talk-actions">
             <a href="../contact.html" class="btn btn-primary" data-contact-modal data-contact-page="../contact.html">Get in Touch</a>
-            <a href="../index.html#section-case-studies" class="btn btn-outlined">All Case Studies</a>
+            <a href="../#section-case-studies" class="btn btn-outlined">All Case Studies</a>
           </div>
         </div>
       </div>

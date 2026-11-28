@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
   <title>SetareYek Bill Payment | Masih Sadri</title>
-  <meta name="description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta name="keywords" content="SetareYek Bill Payment, Fintech UX Case Study, Masih Sadri, Product Design, Conversion Optimization, Payment Experience, Growth Design" />
+  <meta name="description" content="Case study: a research-led redesign grew SetareYek's bill payment share from 6% to 47% in 4.5 months, through one rollback and three iterations." />
   <meta property="og:title" content="SetareYek Bill Payment | Masih Sadri" />
-  <meta property="og:description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta property="og:image" content="../images/masih-sadri-profile.jpeg" />
-  <meta property="og:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta property="og:description" content="Case study: a research-led redesign grew SetareYek's bill payment share from 6% to 47% in 4.5 months, through one rollback and three iterations." />
+  <meta property="og:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Masih Sadri Portfolio" />
-  <meta property="og:url" content="setare-yek-bill-payment.html" />
+  <meta property="og:url" content="https://mrsadri.github.io/Portfolio/case-studies/setare-yek-bill-payment.html" />
+  <link rel="canonical" href="https://mrsadri.github.io/Portfolio/case-studies/setare-yek-bill-payment.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SetareYek Bill Payment | Masih Sadri" />
-  <meta name="twitter:description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta name="twitter:image" content="../images/masih-sadri-profile.jpeg" />
-  <meta name="twitter:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta name="twitter:description" content="Case study: a research-led redesign grew SetareYek's bill payment share from 6% to 47% in 4.5 months, through one rollback and three iterations." />
+  <meta name="twitter:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta name="twitter:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,6 +41,7 @@
     })(window, document, "clarity", "script", "umgef0oawe");
   </script>
   <script src="../js/theme.js"></script>
+  <script src="../js/track.js" defer></script>
   <style>
     /* ── Numbered learning / constraint items ── */
     .learnings-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
@@ -136,7 +141,8 @@
       margin-bottom: 8px;
     }
     .impact-big-card.danger .impact-big-num { color: #e03131; }
-    .impact-big-card.growth .impact-big-num { color: #37b24d; }
+    .impact-big-card.growth .impact-big-num { color: #1f7a33; }
+    [data-theme="dark"] .impact-big-card.growth .impact-big-num { color: #51cf66; }
     .impact-big-label { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
     .impact-big-sub   { font-size: 0.75rem; color: var(--color-text-secondary); }
 
@@ -251,22 +257,20 @@
   <header class="site-header">
     <div class="container">
       <nav class="nav-inner" aria-label="Main navigation">
-        <a href="../index.html" class="nav-logo">Masih Sadri</a>
+        <a href="../" class="nav-logo">Masih Sadri</a>
         <div class="nav-links">
-          <a href="../index.html" class="nav-link">Home</a>
+          <a href="../" class="nav-link">Home</a>
           <a href="../my-story.html" class="nav-link">My Story</a>
-          <a href="../index.html#section-case-studies" class="nav-link">Case Studies</a>
+          <a href="../#section-case-studies" class="nav-link">Case Studies</a>
           <a href="../contact.html" class="nav-link">Contact</a>
           <a href="../resume.html" class="nav-link">Resume</a>
         </div>
         <div class="nav-actions">
           <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-          <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-            <i class="bi bi-sun icon-sun"></i>
-            <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-            <i class="bi bi-moon icon-moon"></i>
-          </label>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
         </div>
         <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label="Open navigation menu"><i class="bi bi-list"></i></button>
       </nav>
@@ -279,9 +283,9 @@
       <button class="mobile-drawer-close" id="nav-mobile-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <ul class="mobile-nav-list">
-      <li><a href="../index.html" class="mobile-nav-link">Home</a></li>
+      <li><a href="../" class="mobile-nav-link">Home</a></li>
       <li><a href="../my-story.html" class="mobile-nav-link">My Story</a></li>
-      <li><a href="../index.html#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
+      <li><a href="../#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
       <li><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
       <li><a href="../resume.html" class="mobile-nav-link">Resume</a></li>
     </ul>
@@ -291,11 +295,9 @@
       <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
     </div>
     <div class="mobile-theme-row">
-      <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-        <i class="bi bi-sun icon-sun"></i>
-        <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-        <i class="bi bi-moon icon-moon"></i>
-      </label>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
     </div>
   </div>
 
@@ -304,7 +306,7 @@
     <!-- OVERVIEW -->
     <section class="cs-overview" style="padding-bottom:0">
       <div class="container">
-        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study 03 · Product Design &amp; Growth</p>
+        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study · Product Design &amp; Growth</p>
         <h1 class="cs-overview-title fade-up delay-1">From 6% to 47%: Turning a Failing Feature Into Core Value</h1>
         <p class="cs-overview-subtitle fade-up delay-2">How I redesigned the SetareYek bill payment flow to grow market share 6%→47% in 4.5 months</p>
         <p class="cs-overview-subtitle fade-up delay-2" style="font-size:1rem">I came in expecting one blocker. I found six. The fix wasn't a faster flow; it was a different mental model. The redesign required one production rollback, three iterations, and two self-proposed growth features the PM hadn't asked for.</p>
@@ -320,7 +322,7 @@
           </div>
           <div class="cs-meta-item">
             <div class="cs-meta-label">Timeline</div>
-            <div class="cs-meta-value">4.5 months (2022–2023)</div>
+            <div class="cs-meta-value">4.5 months</div><!-- TODO(masih): add the year. "2022–2023" conflicted with the resume, which says you left Setare Aval in Mar 2022. -->
           </div>
           <div class="cs-meta-item">
             <div class="cs-meta-label">Stakeholder</div>
@@ -1001,7 +1003,7 @@
           <p>I'm open to discussing new projects, design challenges, or potential collaborations.</p>
           <div class="lets-talk-actions">
             <a href="../contact.html" class="btn btn-primary" data-contact-modal data-contact-page="../contact.html">Get in Touch</a>
-            <a href="../index.html#section-case-studies" class="btn btn-outlined">All Case Studies</a>
+            <a href="../#section-case-studies" class="btn btn-outlined">All Case Studies</a>
           </div>
         </div>
       </div>

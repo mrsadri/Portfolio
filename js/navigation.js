@@ -1,24 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
   // ——— Active nav link ———
-  const path = window.location.pathname.replace(/\/$/, '') || '/';
-  const hash = window.location.hash;
+  // Compare resolved URLs so it works under the /Portfolio/ sub-path too.
+  const normalise = p => p.replace(/index\.html$/, '').replace(/\/$/, '');
+  const here = normalise(window.location.pathname);
 
   document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
     const href = link.getAttribute('href') || '';
-    const [linkPath, linkHash] = href.split('#');
-    const normLinkPath = linkPath.replace(/\/$/, '') || '/';
-
-    let isActive = false;
-    if (linkHash) {
-      // Hash links (e.g. /#section-case-studies) – never active
-      isActive = false;
-    } else if (normLinkPath === '/index.html' || normLinkPath === '/') {
-      isActive = path === '/' || path === '/index.html' || path === '';
-    } else {
-      isActive = path === normLinkPath || path.endsWith(normLinkPath);
+    if (href.includes('#')) return; // section links are never "active"
+    const target = normalise(new URL(href, window.location.href).pathname);
+    if (target === here) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
     }
-
-    if (isActive) link.classList.add('active');
   });
 
   // ——— Mobile drawer ———
@@ -27,7 +20,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const openBtn = document.getElementById('nav-mobile-open');
   const closeBtn = document.getElementById('nav-mobile-close');
 
+  let drawerOpen = false;
+
   function openDrawer() {
+    drawerOpen = true;
+    openBtn?.setAttribute('aria-expanded', 'true');
     overlay?.classList.add('open');
     drawer?.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -35,6 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeDrawer() {
+    if (!drawerOpen) return;
+    drawerOpen = false;
+    openBtn?.setAttribute('aria-expanded', 'false');
     overlay?.classList.remove('open');
     drawer?.classList.remove('open');
     document.body.style.overflow = '';
@@ -57,21 +57,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeDrawer();
   });
 
-  // ——— Smooth scroll for hash links ———
+  // ——— Smooth scroll for same-page hash links ———
   document.querySelectorAll('a[href*="#"]').forEach(link => {
     link.addEventListener('click', e => {
-      const href = link.getAttribute('href') || '';
-      const [linkPath, anchorId] = href.split('#');
-      const normLinkPath = linkPath.replace(/\/$/, '') || '/';
-      const isSamePage = !linkPath || normLinkPath === path || linkPath === '/index.html';
-
-      if (isSamePage && anchorId) {
-        const target = document.getElementById(anchorId);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          closeDrawer();
-        }
+      const url = new URL(link.getAttribute('href') || '', window.location.href);
+      if (!url.hash || normalise(url.pathname) !== here) return;
+      const target = document.getElementById(url.hash.slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', url.hash);
+        closeDrawer();
       }
     });
   });

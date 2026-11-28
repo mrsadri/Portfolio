@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
   <title>Morph Design System | Masih Sadri</title>
   <meta name="description" content="Co-led Morph, the most-adopted RTL design system on Figma Community. 8.7K+ designers globally, still growing four years after launch under CC BY 4.0." />
-  <meta name="keywords" content="Morph Design System, RTL Design System, Figma Community, Setare Aval, Masih Sadri, Design System Lead, HSL Theming, Accessibility, Open Source" />
   <meta property="og:title" content="Morph Design System | Masih Sadri" />
   <meta property="og:description" content="Co-led Morph, the most-adopted RTL design system on Figma Community. 8.7K+ designers globally, still growing four years after launch under CC BY 4.0." />
-  <meta property="og:image" content="../images/masih-sadri-profile.jpeg" />
-  <meta property="og:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta property="og:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Masih Sadri Portfolio" />
-  <meta property="og:url" content="morph-design-system.html" />
+  <meta property="og:url" content="https://mrsadri.github.io/Portfolio/case-studies/morph-design-system.html" />
+  <link rel="canonical" href="https://mrsadri.github.io/Portfolio/case-studies/morph-design-system.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Morph Design System | Masih Sadri" />
   <meta name="twitter:description" content="Co-led Morph, the most-adopted RTL design system on Figma Community. 8.7K+ designers globally, still growing four years after launch under CC BY 4.0." />
-  <meta name="twitter:image" content="../images/masih-sadri-profile.jpeg" />
-  <meta name="twitter:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta name="twitter:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta name="twitter:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,6 +41,7 @@
     })(window, document, "clarity", "script", "umgef0oawe");
   </script>
   <script src="../js/theme.js"></script>
+  <script src="../js/track.js" defer></script>
   <style>
     .morph-stat-pills { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; }
     .morph-stat-pill {
@@ -97,22 +102,20 @@
   <header class="site-header">
     <div class="container">
       <nav class="nav-inner" aria-label="Main navigation">
-        <a href="../index.html" class="nav-logo">Masih Sadri</a>
+        <a href="../" class="nav-logo">Masih Sadri</a>
         <div class="nav-links">
-          <a href="../index.html" class="nav-link">Home</a>
+          <a href="../" class="nav-link">Home</a>
           <a href="../my-story.html" class="nav-link">My Story</a>
-          <a href="../index.html#section-case-studies" class="nav-link">Case Studies</a>
+          <a href="../#section-case-studies" class="nav-link">Case Studies</a>
           <a href="../contact.html" class="nav-link">Contact</a>
           <a href="../resume.html" class="nav-link">Resume</a>
         </div>
         <div class="nav-actions">
           <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-          <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-            <i class="bi bi-sun icon-sun"></i>
-            <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-            <i class="bi bi-moon icon-moon"></i>
-          </label>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
         </div>
         <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label="Open navigation menu"><i class="bi bi-list"></i></button>
       </nav>
@@ -125,9 +128,9 @@
       <button class="mobile-drawer-close" id="nav-mobile-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <ul class="mobile-nav-list">
-      <li><a href="../index.html" class="mobile-nav-link">Home</a></li>
+      <li><a href="../" class="mobile-nav-link">Home</a></li>
       <li><a href="../my-story.html" class="mobile-nav-link">My Story</a></li>
-      <li><a href="../index.html#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
+      <li><a href="../#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
       <li><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
       <li><a href="../resume.html" class="mobile-nav-link">Resume</a></li>
     </ul>
@@ -137,11 +140,9 @@
       <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
     </div>
     <div class="mobile-theme-row">
-      <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-        <i class="bi bi-sun icon-sun"></i>
-        <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-        <i class="bi bi-moon icon-moon"></i>
-      </label>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
     </div>
   </div>
 
@@ -150,12 +151,12 @@
     <!-- OVERVIEW -->
     <section class="cs-overview">
       <div class="container">
-        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study 04 · Design Systems Leadership</p>
+        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study · Design Systems Leadership</p>
         <h1 class="cs-overview-title fade-up delay-1">Morph: Building the Most-Adopted RTL Design System on Figma Community</h1>
         <p class="cs-overview-subtitle fade-up delay-2">How I co-led an open-source design system that 8,700+ designers globally have copied, still growing four years after launch.</p>
 
         <div class="cs-meta-grid fade-up delay-3">
-          <div class="cs-meta-item"><div class="cs-meta-label">Role</div><div class="cs-meta-value">Design System Lead (co-led with Hossein Mahmoodvand)</div></div>
+          <div class="cs-meta-item"><div class="cs-meta-label">Role</div><div class="cs-meta-value">Design System Lead (co-led with Hossein Mahmoudvand)</div></div>
           <div class="cs-meta-item"><div class="cs-meta-label">Company</div><div class="cs-meta-value">Setare Aval, payment subsidiary of IR-MCI</div></div>
           <div class="cs-meta-item"><div class="cs-meta-label">Timeline</div><div class="cs-meta-value">v1 internal Jan 2020 · public release ~1 year later · still maintained</div></div>
           <div class="cs-meta-item"><div class="cs-meta-label">License</div><div class="cs-meta-value">CC BY 4.0, open-source, free for commercial use</div></div>
@@ -252,7 +253,7 @@
 
             <div id="team" class="cs-section fade-up">
               <div class="cs-section-title">My Role &amp; the Team</div>
-              <p class="cs-section-summary">I was the most experienced Figma practitioner on the team and managed the project's architecture. Hossein Mahmoodvand (UX team manager) co-led with me. Mohammad Hossein Ahmadi was our existing visual designer.</p>
+              <p class="cs-section-summary">I was the most experienced Figma practitioner on the team and managed the project's architecture. Hossein Mahmoudvand (UX team manager) co-led with me. Mohammad Hossein Ahmadi was our existing visual designer.</p>
               <p class="cs-section-summary">The expansion required hiring. Hossein and I interviewed <strong>40+ candidates</strong> through a structured process: CV review (both of us) → take-home assignment (I designed and judged the task) → final interview (I led; Hossein joined for some) → joint offer decision.</p>
               <p class="cs-section-summary">We hired 3 new junior designers. Two became core to Morph's expansion: <strong>Mohammad Mahdi Mohebbi</strong> (intern, his first job in design) and <strong>Amirhossein Nazari</strong>.</p>
 
@@ -337,7 +338,7 @@
 
               <blockquote class="cs-quote">
                 <p class="cs-quote-text">"When it comes to consistent, top-quality design, it is enough to handover confusions and raw data to Masih. While working together in the product team at Setare Aval, Masih's specialties were instrumental in problem definition, finding proper solutions, and designing flows."</p>
-                <div class="cs-quote-author">Hossein Mahmoodvand</div>
+                <div class="cs-quote-author">Hossein Mahmoudvand</div>
                 <div class="cs-quote-role">Co-lead on Morph · Product Design Lead, SnappPay</div>
               </blockquote>
             </div>
@@ -382,7 +383,7 @@
           <p>I'm open to discussing new projects, design challenges, or potential collaborations.</p>
           <div class="lets-talk-actions">
             <a href="../contact.html" class="btn btn-primary" data-contact-modal data-contact-page="../contact.html">Get in Touch</a>
-            <a href="../index.html#section-case-studies" class="btn btn-outlined">All Case Studies</a>
+            <a href="../#section-case-studies" class="btn btn-outlined">All Case Studies</a>
           </div>
         </div>
       </div>

@@ -2,35 +2,27 @@ document.addEventListener('DOMContentLoaded', () => {
   // ——— Case Study Recap Modals ———
   const recapData = {
     divar: {
-      headline: "How cross-functional guardrails helped Divar reduce harassment incidents by 60%",
+      headline: "How a proxy-calling system cut harassment reports on Divar by 60%",
       bullets: [
-        "Co-led a task force bridging Trust & Safety, Legal, and Engineering.",
-        "Shipped dynamic voice-masking with abuse detection for 1.2M weekly callers.",
-        "Stood up playbooks for moderation ops to monitor repeat offenders.",
-      ],
-    },
-    'setare-aval': {
-      headline: "How we re-architected Setare Aval's onboarding to double retained revenue",
-      bullets: [
-        "Mapped a new lifecycle model tied to data-backed experimentation.",
-        "Refined activation flows to spotlight value props within first session.",
-        "Co-created a learning agenda to measure loyalty program traction.",
+        "Solo designer; connected seller interviews with SQL analysis to find how harassers got phone numbers.",
+        "Rejected VoIP (47% of users on older Android) and shipped intermediary proxy numbers instead.",
+        "Recovered from a 56% pilot call failure with two-way mapping, a number pool and a voice intro.",
       ],
     },
     'setare-yek': {
-      headline: "How I redesigned SetareYek's bill payment to increase adoption from 4% to 47%",
+      headline: "How I redesigned SetareYek's bill payment to grow its payment share from 6% to 47%",
       bullets: [
-        "Led multi-method research uncovering trust, transparency, and workflow challenges at Setare Aval.",
-        "Designed six interconnected solutions addressing core user needs and emotional drivers.",
-        "Learned from failure: Version 1 taught us that great UX requires great technical performance.",
+        "Sole designer; research found six frustrations, not one, so I reframed bill payment as an inventory of saved bills.",
+        "Iteration 1 was rolled back after 24 hours (latency); iterations 2 and 3 fixed the architecture and the trust gaps.",
+        "Payment share grew from 6% to 47% in 4.5 months; a self-proposed auto-referral feature added ~20K active users.",
       ],
     },
     'physical-receipt': {
-      headline: "How we discovered that physical receipts drive 6% higher user retention",
+      headline: "How a cohort analysis showed that cutting physical letters cost 6 points of renewal",
       bullets: [
         "Company wanted to reduce costs by motivating users to skip physical receipts.",
-        "Data analysis revealed users who received physical receipts returned 6% more than digital-only users.",
-        "The 6% retention improvement meant lower acquisition costs, changing our strategy to encourage physical receipts.",
+        "My SQL cohort analysis found a 6-percentage-point renewal gap (34% vs 28%) for customers who stopped receiving them.",
+        "I presented the findings to leadership, who reversed the decision.",
       ],
     },
     morph: {
@@ -49,9 +41,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalBullets = document.getElementById('recap-bullets');
   const modalClose = document.getElementById('recap-modal-close');
 
-  function openModal(id) {
+  let lastTrigger = null;
+
+  function openModal(id, trigger) {
     const data = recapData[id];
     if (!data) return;
+    lastTrigger = trigger || null;
 
     modalHeadline.textContent = data.headline;
     modalBullets.innerHTML = data.bullets
@@ -59,17 +54,34 @@ document.addEventListener('DOMContentLoaded', () => {
       .join('');
 
     modalOverlay.classList.add('open');
+    modalOverlay.removeAttribute('aria-hidden');
+    modalOverlay.inert = false;
     document.body.style.overflow = 'hidden';
     setTimeout(() => modalClose.focus(), 50);
+    if (typeof window.clarity === 'function') window.clarity('event', 'recap_open_' + id);
   }
 
   function closeModal() {
     modalOverlay.classList.remove('open');
+    modalOverlay.setAttribute('aria-hidden', 'true');
+    modalOverlay.inert = true;
     document.body.style.overflow = '';
+    if (lastTrigger) lastTrigger.focus();
+    lastTrigger = null;
   }
 
+  // Keep keyboard focus inside the open modal
+  modalOverlay?.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !modalOverlay.classList.contains('open')) return;
+    const focusables = modalOverlay.querySelectorAll('button, a[href]');
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
   document.querySelectorAll('[data-recap]').forEach(btn => {
-    btn.addEventListener('click', () => openModal(btn.dataset.recap));
+    btn.addEventListener('click', () => openModal(btn.dataset.recap, btn));
   });
 
   modalClose?.addEventListener('click', closeModal);
@@ -87,7 +99,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cards = track.querySelectorAll('.testimonial-card');
   const totalCards = cards.length;
-  const dots = document.querySelectorAll('.carousel-dot');
+  const dotsWrap = document.querySelector('.carousel-dots');
+  if (dotsWrap) {
+    dotsWrap.innerHTML = Array.from(cards, (_, i) =>
+      `<button type="button" class="carousel-dot" aria-label="Go to testimonial ${i + 1}"></button>`
+    ).join('');
+  }
+  let dots = document.querySelectorAll('.carousel-dot');
   const prevBtn = document.getElementById('carousel-prev');
   const nextBtn = document.getElementById('carousel-next');
 
@@ -105,13 +123,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateCarousel() {
     const cardWidth = cards[0]?.offsetWidth || 0;
-    const gap = 24;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 24;
     const offset = currentIndex * (cardWidth + gap);
     track.style.transform = `translateX(-${offset}px)`;
 
-    // Update dots
+    // Update dots: only as many as there are scroll positions
+    const maxIndex = getMaxIndex();
     dots.forEach((dot, i) => {
+      dot.hidden = i > maxIndex;
       dot.classList.toggle('active', i === currentIndex);
+      if (i === currentIndex) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
     });
 
     // Update buttons
@@ -131,27 +153,31 @@ document.addEventListener('DOMContentLoaded', () => {
     dot.addEventListener('click', () => { currentIndex = i; updateCarousel(); });
   });
 
-  // Auto-play
-  let autoplay = setInterval(() => {
-    if (currentIndex >= getMaxIndex()) {
-      currentIndex = 0;
-    } else {
-      currentIndex++;
-    }
-    updateCarousel();
-  }, 5000);
+  // Auto-play: off for reduced motion; pauses on hover and keyboard focus
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoplay = null;
 
-  track.parentElement?.addEventListener('mouseenter', () => clearInterval(autoplay));
-  track.parentElement?.addEventListener('mouseleave', () => {
-    autoplay = setInterval(() => {
-      if (currentIndex >= getMaxIndex()) {
-        currentIndex = 0;
-      } else {
-        currentIndex++;
-      }
-      updateCarousel();
-    }, 5000);
-  });
+  function step() {
+    currentIndex = currentIndex >= getMaxIndex() ? 0 : currentIndex + 1;
+    updateCarousel();
+  }
+
+  function startAutoplay() {
+    if (reduceMotion || autoplay) return;
+    autoplay = setInterval(step, 5000);
+  }
+
+  function stopAutoplay() {
+    clearInterval(autoplay);
+    autoplay = null;
+  }
+
+  const carouselArea = track.closest('.testimonials-section') || track.parentElement;
+  carouselArea?.addEventListener('mouseenter', stopAutoplay);
+  carouselArea?.addEventListener('mouseleave', startAutoplay);
+  carouselArea?.addEventListener('focusin', stopAutoplay);
+  carouselArea?.addEventListener('focusout', startAutoplay);
+  startAutoplay();
 
   // Touch swipe support
   let touchStartX = 0;
