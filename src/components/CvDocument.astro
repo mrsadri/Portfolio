@@ -1,0 +1,113 @@
+---
+// Print layout of the resume (en: /cv.html → Masih-Sadri-Resume.pdf, de: /de/cv.html → Masih-Sadri-Lebenslauf.pdf).
+// scripts/build-cv-pdf.mjs prints both after every build. Data: src/data/resume.ts.
+import '@fontsource-variable/inter';
+import { resumeFor, resumeLabels, md } from '../data/resume';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const r = resumeFor(lang);
+const L = resumeLabels[lang];
+
+const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>{r.name} – {r.title} – {lang === 'de' ? 'Lebenslauf' : 'CV'}</title>
+  <link rel="icon" type="image/svg+xml" href="/Portfolio/images/favicon.svg" />
+  <style is:global>
+    @page { size: A4; margin: 13mm 14mm 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html[lang="de"] body { hyphens: auto; -webkit-hyphens: auto; }
+    body { font-family: 'Inter Variable', Arial, sans-serif; font-size: 9.4pt; line-height: 1.42; color: #1f2328; background: #fff; }
+    main { max-width: 182mm; margin: 0 auto; }
+    a { color: #1f2328; text-decoration: underline; text-decoration-color: #b8b8b8; text-underline-offset: 2px; }
+    strong { font-weight: 700; }
+    h1 { font-size: 22pt; font-weight: 750; letter-spacing: -0.01em; line-height: 1.1; }
+    .role { color: #b0552f; font-size: 12.5pt; font-weight: 500; margin: 2px 0 6px; }
+    .contact { color: #57606a; font-size: 8.8pt; }
+    .contact span + span::before { content: ' | '; color: #b8b8b8; }
+    .avail { font-size: 8.8pt; margin-top: 3px; color: #57606a; }
+    .avail em { color: #b0552f; font-style: italic; }
+    h2 { font-size: 10pt; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1.4px solid #b0552f; padding-bottom: 3px; margin: 13px 0 7px; break-after: avoid; }
+    .summary { text-align: justify; }
+    .job { margin-bottom: 9px; break-inside: avoid; }
+    .job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .job-title { font-weight: 700; font-size: 10pt; }
+    .period { font-style: italic; color: #57606a; white-space: nowrap; font-size: 9pt; }
+    .context { color: #b0552f; font-style: italic; font-size: 8.8pt; }
+    .about { color: #57606a; font-style: italic; font-size: 8.6pt; margin-top: 1px; }
+    ul { padding-left: 15px; margin-top: 3px; }
+    li { margin-bottom: 2px; }
+    .line { margin-bottom: 4px; }
+    .muted { color: #57606a; }
+    .skills p { margin-bottom: 2px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>{r.name}</h1>
+      <p class="role">{r.title}</p>
+      <p class="contact">
+        <span><a href={`mailto:${r.email}`}>{r.email}</a></span><span><a href={r.linkedin.href}>{r.linkedin.label}</a></span><span><a href={r.portfolio.href}>{r.portfolio.label}</a></span>
+      </p>
+      <p class="contact">
+        <span>{r.phone.label} ({r.phone.note})</span><span>{L.telegram}: <a href={r.telegram.href}>{r.telegram.label}</a></span><span>{r.location}</span>
+      </p>
+      <p class="avail">{r.availability} | <em>{r.permit}</em></p>
+    </header>
+
+    <h2>{L.summary}</h2>
+    <p class="summary" set:html={md(r.summary) + ' ' + L.languages} />
+
+    <h2>{L.experienceShort}</h2>
+    {r.experience.map((job) => (
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">{job.role} · {job.company}</span>
+          <span class="period">{job.period}</span>
+        </div>
+        <div class="context">{job.context} · {job.type}</div>
+        {job.about && <div class="about">{job.about}</div>}
+        <ul>
+          {job.highlights.map((h) => (
+            <li>
+              <Fragment set:html={md(h.text)} />
+              {h.link && <> (<a href={h.link.href}>{h.link.label}</a>)</>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <h2>{L.teaching}</h2>
+    {r.teaching.map((t) => (
+      <p class="line"><strong>{t.role}</strong> <span class="muted">· {t.org} · {t.type} · {t.period}</span><br />{t.text}</p>
+    ))}
+
+    <h2>{L.skills}</h2>
+    <div class="skills">
+      {r.skills.map((g) => <p><strong>{g.title}:</strong> {g.items.join(' · ')}</p>)}
+    </div>
+
+    <h2>{L.recognition}</h2>
+    <ul>
+      {r.recognition.map((x) => <li><strong>{x.theme}:</strong> {x.text}</li>)}
+    </ul>
+
+    <h2>{L.certsEdu}</h2>
+    <ul>
+      {r.certifications.map((c) => <li>{c.name}; {c.issuer}, {c.date}{c.details ? ` (${c.details.replace(/\.$/, '')})` : ''}</li>)}
+    </ul>
+    {r.education.map((e) => <p class="line" style="margin-top:4px"><strong>{e.title}</strong> <span class="muted">· {e.institution} · {e.period}</span></p>)}
+    <p class="muted">+ {r.background}</p>
+  </main>
+</body>
+</html>

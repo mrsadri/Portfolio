@@ -1,4 +1,5 @@
-// Prints dist/cv.html to dist/Masih-Sadri-Resume.pdf with headless Chrome.
+// Prints dist/cv.html → Masih-Sadri-Resume.pdf and dist/de/cv.html → Masih-Sadri-Lebenslauf.pdf
+// with headless Chrome.
 // Runs after `astro build` (locally and in GitHub Actions). Fails the build if
 // the PDF can't be made, so a stale or broken CV is never deployed.
 import { createServer } from 'node:http';
@@ -9,7 +10,10 @@ import puppeteer from 'puppeteer-core';
 
 const DIST = join(process.cwd(), 'dist');
 const BASE = '/Portfolio';
-const OUT = join(DIST, 'Masih-Sadri-Resume.pdf');
+const JOBS = [
+  ['cv.html', 'Masih-Sadri-Resume.pdf'],
+  ['de/cv.html', 'Masih-Sadri-Lebenslauf.pdf'],
+];
 const MAX_PAGES = 2;
 
 const chromeCandidates = [
@@ -48,15 +52,18 @@ const { port } = server.address();
 const browser = await puppeteer.launch({ executablePath, headless: true, args: ['--no-sandbox'] });
 try {
   const page = await browser.newPage();
-  await page.goto(`http://127.0.0.1:${port}${BASE}/cv.html`, { waitUntil: 'networkidle0' });
-  await page.evaluate(() => document.fonts.ready);
-  const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true, tagged: true });
-  await writeFile(OUT, pdf);
-  const pages = (Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-  console.log(`[cv] Wrote ${OUT} (${Math.round(pdf.length / 1024)} KB, ${pages} pages)`);
-  if (pages > MAX_PAGES) {
-    console.error(`[cv] The CV has ${pages} pages; keep it to ${MAX_PAGES}. Shorten src/data/resume.ts or tighten src/pages/cv.astro.`);
-    process.exitCode = 1;
+  for (const [src, name] of JOBS) {
+    const out = join(DIST, name);
+    await page.goto(`http://127.0.0.1:${port}${BASE}/${src}`, { waitUntil: 'networkidle0' });
+    await page.evaluate(() => document.fonts.ready);
+    const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true, tagged: true });
+    await writeFile(out, pdf);
+    const pages = (Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    console.log(`[cv] Wrote ${out} (${Math.round(pdf.length / 1024)} KB, ${pages} pages)`);
+    if (pages > MAX_PAGES) {
+      console.error(`[cv] ${name} has ${pages} pages; keep it to ${MAX_PAGES}. Shorten src/data/resume.ts or tighten CvDocument.astro.`);
+      process.exitCode = 1;
+    }
   }
 } finally {
   await browser.close();

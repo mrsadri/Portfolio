@@ -344,3 +344,9 @@ h3.skill-category-title {
   margin-top: 16px;
   font-size: 0.9375rem;
 }
+
+.resume-alt-pdf {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.875rem;
+}

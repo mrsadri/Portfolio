@@ -26,7 +26,7 @@ export const resume = {
   telegram: { label: '@masihsadri', href: 'https://t.me/masihsadri' },
   location: 'Yerevan, Armenia',
   availability: 'Relocating to Germany · also open to Austria, the EU and the UK',
-  permit: 'Work permit via the EU Blue Card (needs a job offer; no sponsorship fees for the employer)',
+  permit: 'Work permit via the EU Blue Card (degree recognised as equivalent in anabin; needs a job offer, no sponsorship fees for the employer)',
   summary:
     'Senior Product Designer with **7+ years** building trust, safety, and conversion experiences for digital products at regional consumer scale (**50M+ users**). I work end-to-end across research, design, and usability testing, and validate decisions with my own **SQL and behavioural analysis**. Domain depth across fintech, marketplaces, classifieds, and insurance. Co-led an open-source design system (Morph) adopted by **8.7K+ designers globally**.',
 
@@ -125,3 +125,104 @@ export function md(text: string): string {
     .replace(/</g, '&lt;')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 }
+
+// ── German version (same structure). Feeds /de/resume.html and Masih-Sadri-Lebenslauf.pdf.
+export const resumeDe: typeof resume = {
+  ...resume,
+  title: 'Senior Product Designer',
+  location: 'Jerewan, Armenien',
+  phone: { ...resume.phone, note: 'WhatsApp' },
+  availability: 'Umzug nach Deutschland geplant · auch offen für Österreich, die übrige EU und Großbritannien',
+  permit: 'Arbeitserlaubnis über die Blaue Karte EU (Abschluss laut anabin gleichwertig; Voraussetzung ist ein Jobangebot, keine Gebühren für Arbeitgeber)',
+  summary:
+    'Senior Product Designer mit **über 7 Jahren** Erfahrung in Trust & Safety und Conversion für digitale Produkte mit großer Reichweite (**über 50 Mio. Nutzer**). Ich arbeite durchgängig von der Nutzerforschung über das Design bis zum Usability-Test und überprüfe Entscheidungen mit eigenen **SQL- und Verhaltensanalysen**. Branchen: Fintech, Marktplätze, Kleinanzeigen und Versicherungen. Mitverantwortlich für das Open-Source-Designsystem Morph, das **mehr als 8.700 Designer** nutzen.',
+  experience: [
+    {
+      company: 'BimeBazar',
+      context: 'B2B/B2B2C-Versicherungsmarktplatz · landesweit',
+      about: 'Hauptverantwortlicher Designer für die B2B-Produktlinien; berichtet an PM und Business-Line-Manager.',
+      role: 'Senior Product Designer (B2B/B2B2C)',
+      type: 'Remote, Vollzeit',
+      period: 'Aug. 2025 – heute',
+      highlights: [
+        { theme: 'Kundenbindung', text: 'SQL-Kohortenanalyse der Vertragsverlängerungen: Das Einstellen gedruckter Versicherungsbriefe kostete **6 Prozentpunkte (34 % vs. 28 %)**. Nach meiner Präsentation nahm die Geschäftsführung die Sparmaßnahme zurück, trotz 0,50–1 $ Versandkosten pro Kunde, da sie 4 $ Reaktivierungskosten pro Kunde verursachte.' },
+        { theme: 'Kampagnendesign', text: 'Eine spielerische Glücksrad-Kampagne durchgängig gestaltet (vom Briefing bis zum finalen Design); **28 % mehr Verkäufe** in zwei Durchläufen während der Hauptsaison für Kfz-Versicherungen (Q4 2025 und Feb. 2026).' },
+        { theme: 'KI-gestützte Effizienz', text: 'Ein umfassendes digitales Brand Book mit KI-gestützten Workflows (Claude, Cursor) aufgebaut und als öffentliche Referenz auf GitHub veröffentlicht.' },
+        { theme: 'Durchgängige Verantwortung', text: 'Einziger Designer für die B2B- und B2B2C-Produktlinien: Discovery, Stakeholder-Workshops, Contextual Inquiry und Abstimmung mit funktionsübergreifenden Teams.' },
+      ],
+    },
+    {
+      company: 'Persol',
+      context: 'B2B/B2C-Marktplatz in früher Wachstumsphase',
+      about: 'Junger Marktplatz für hochwertige Rohstoffe. Einziger Produktdesigner.',
+      role: 'Senior Product Designer',
+      type: 'Hybrid, Vollzeit',
+      period: 'Okt. 2024 – Aug. 2025',
+      highlights: [
+        { theme: 'Funnel-Optimierung', text: 'Registrierung auf Basis von Funnel-Analyse und Nutzerforschung neu gestaltet; **1,8-mal so viele Leads** innerhalb von 3 Monaten.' },
+        { theme: 'Designsystem', text: 'Designsystem in Figma von Grund auf aufgebaut (Komponentenbibliothek, Design Tokens, dokumentierte Übergaben); einheitliche Oberfläche im ganzen Produkt und weniger Nacharbeit in der Entwicklung.' },
+      ],
+    },
+    {
+      company: 'Divar',
+      context: 'Führende Kleinanzeigen-Plattform der Region · über 53 Mio. Nutzer pro Jahr',
+      role: 'Senior UX Designer',
+      type: 'Hybrid, Vollzeit',
+      period: 'Apr. 2022 – Sep. 2024',
+      highlights: [
+        { theme: 'Trust & Safety', text: 'Einziger Designer des Secure-Call-Systems, einer Proxy-Anruf-Infrastruktur, die Verkäufer vor Belästigung schützt. Belästigungsanrufe innerhalb von 8 Wochen um **60 % gesenkt (600 → 240 pro Tag)**; **1,2 Mio. Nutzer pro Woche** verlassen sich heute darauf. Hypothese mit SQL und einer Verhaltensstichprobe von 1.000 Verkäufern validiert.', link: { label: 'Fallstudie', href: resume.experience[2].highlights[0].link!.href } },
+        { theme: 'Suche', text: 'Die Suchfunktion „Städte in der Nähe“ in 2 Wochen vom Konzept bis zum Launch gestaltet; Absprungrate der Suche um **25 %** gesenkt, landesweiter Rollout in Phasen über 2 Monate.' },
+        { theme: 'Agile Zusammenarbeit', text: 'In agilen Teams eingebunden: Design-Reviews moderiert, Interaktionslogik definiert und für responsive Kanäle ausgeliefert.' },
+      ],
+    },
+    {
+      company: 'IR-MCI · Setare Aval',
+      context: 'Führender Mobilfunkanbieter der Region · Zahlungstochter · landesweit',
+      about: 'Fintech-App SetareYek: über 2,8 Mio. Installationen (alle App-Stores). Designsystem in einem 4-köpfigen Team mitverantwortet.',
+      role: 'Product Designer',
+      type: 'Vor Ort, Vollzeit',
+      period: 'Juni 2019 – März 2022',
+      highlights: [
+        { theme: 'Marktanteil', text: 'Alleiniger Designer beim Redesign der Rechnungszahlung: Anteil am internen Zahlungsvolumen in 4,5 Monaten **von 6 % auf 47 %** gesteigert, mit 3 Iterationen und 2 Wochen eigenen Usability-Tests. Nach der Analyse von 6 Nutzerproblemen wurde die Zahlung als Verwaltung gespeicherter Rechnungen neu gedacht.', link: { label: 'Fallstudie', href: resume.experience[3].highlights[0].link!.href } },
+        { theme: 'Wachstumsfunktionen', text: 'Zwei Wachstumsfunktionen über das Briefing hinaus selbst vorgeschlagen: Übersicht über Familientarife und automatische Empfehlung bei Geschenkzahlungen. Letztere brachte in 2 Monaten **rund 20.000 neue aktive Nutzer** (etwa jede dritte Empfehlung konvertierte).' },
+        { theme: 'Designsystem', text: 'Designsystem Morph mitverantwortet: RTL-first, Farbthemen auf HSL-Basis (vor Figma-Variablen), jede Komponente auf Barrierefreiheit getestet. Open Source unter CC BY 4.0; **mehr als 8.700 Designer** nutzen es in der Figma Community. 3 Junior-Designer aus über 40 Bewerbungen eingestellt und eingearbeitet.', link: { label: 'Fallstudie', href: resume.experience[3].highlights[2].link!.href } },
+      ],
+    },
+  ],
+  teaching: [
+    { org: 'MarziUXD', role: 'Mentor für Produktdesign', type: 'Remote (Barcelona)', period: 'Dez. 2024 – heute', text: 'Über 90 Designer begleitet: UI-Grundlagen, Figma-Workflows und das Vertreten von Designentscheidungen gegenüber Stakeholdern.' },
+    { org: 'Rahnema College', role: 'Design-Mentor / Kursleiter', type: 'saisonal', period: '2022 – heute', text: 'Zweimal als bester Kursleiter ausgezeichnet, weil ich Theorie und Praxis verbinde; über 200 Designer mit spielerischen Lehrmethoden begleitet.' },
+  ],
+  skills: [
+    { title: 'Gestaltung', items: ['Figma', 'Framer', 'Interaktionsdesign', 'Responsive UI', 'Designsysteme', 'Markensysteme', 'Typografie', 'Prototyping'] },
+    { title: 'Discovery & Forschung', items: ['Nutzerforschung', 'Usability-Tests', 'Contextual Inquiry', 'Funnel-Analyse', 'A/B-Tests', 'Stakeholder-Workshops', 'Journey Mapping', 'Service Design'] },
+    { title: 'Daten & Analyse', items: ['SQL', 'Microsoft Clarity', 'Google Analytics', 'Hotjar', 'Python (Grundlagen)', 'Kohortenanalyse'] },
+    { title: 'Barrierefreiheit', items: ['Arbeit nach WCAG', 'Tests mit a11y-Plugins', 'Screenreader & Tab-Reihenfolge', 'Kontrast & HSL-Farbthemen'] },
+    { title: 'Branchen', items: ['Trust & Safety', 'Privacy by Design', 'Conversion-Optimierung', 'Fintech', 'Marktplätze', 'Versicherungen'] },
+    { title: 'Sprachen', items: ['Deutsch – B1 (ÖSD, Feb. 2027)', 'Englisch – C1 (IELTS 7,5 Sprechen)', 'Persisch – Muttersprache'] },
+  ],
+  recognition: [
+    { theme: 'Weniger Belästigung', text: '60 % weniger Belästigungsmeldungen; das Secure-Call-System nutzen jede Woche 1,2 Mio. Menschen.' },
+    { theme: 'Designsystem Morph', text: 'Mehr als 8.700 Übernahmen in der Figma Community, 677 Likes; inoffiziell auch von Unternehmen der Region genutzt, darunter Blu Bank.' },
+    { theme: 'Wachstum Rechnungszahlung', text: '6 % → 47 % des internen Zahlungsvolumens; bestätigt durch Referenz von PM Ali YaseriPour.' },
+    { theme: 'Rahnema College', text: 'Zweimal als bester Kursleiter ausgezeichnet.' },
+  ],
+  certifications: [
+    { date: 'Juli 2025', name: 'Data Analysis BootCamp', issuer: 'Rahnema College', details: '170 Std. · Datenaufbereitung, Business-Kennzahlen, BI-Tools, Python-Einführung, A/B-Tests.' },
+    { date: 'Juli 2021', name: 'Conducting Usability Testing', issuer: 'Interaction Design Foundation' },
+    { date: 'Juli 2019', name: 'UI/UX Design BootCamp', issuer: 'Rahnema College', details: '150 Std. Intensiv-Bootcamp.' },
+    { date: 'Mai 2019', name: 'Product Design and Advanced UX Design', issuer: 'Sharif University + University of Tehran', details: '98 Std., gemeinsames Programm beider Universitäten.' },
+  ],
+  education: [
+    { period: '2015 – 2018', title: 'Bachelor im Fach Ingenieurwesen für Projektmanagement', institution: 'Payame Noor University (anabin: H+, Abschluss „entspricht“ Bachelor)' },
+  ],
+  background: 'Hintergrund in Projektmanagement und iOS-Entwicklung.',
+};
+
+/** Section labels for the web resume and the PDF. */
+export const resumeLabels = {
+  en: { experience: 'Professional Experience', experienceShort: 'Experience', teaching: 'Mentorship & Teaching', skills: 'Skills', recognition: 'Selected Recognition', certs: 'Certifications', certsEdu: 'Certifications & Education', education: 'Education', summary: 'Summary', languages: 'Languages: English C1 (IELTS 7.5 speaking), German B1 (ÖSD, Feb 2027), Persian (native).', read: 'Read the', download: 'Download Resume (PDF)', downloadShort: 'Download PDF', pdf: 'Masih-Sadri-Resume.pdf', talkEyebrow: 'Open to Opportunities', talkTitle: "Let's Work Together", talkText: "Interested in bringing me onto your team? Let's discuss how I can help drive impact for your product.", talkCta: 'Get in Touch', contactHref: 'contact.html', telegram: 'Telegram' },
+  de: { experience: 'Berufserfahrung', experienceShort: 'Berufserfahrung', teaching: 'Mentoring & Lehre', skills: 'Kenntnisse', recognition: 'Auszeichnungen & Anerkennung', certs: 'Zertifikate', certsEdu: 'Zertifikate & Ausbildung', education: 'Ausbildung', summary: 'Profil', languages: 'Sprachen: Deutsch B1 (ÖSD, Feb. 2027), Englisch C1 (IELTS 7,5 Sprechen), Persisch (Muttersprache).', read: 'Zur', download: 'Lebenslauf herunterladen (PDF)', downloadShort: 'PDF herunterladen', pdf: 'Masih-Sadri-Lebenslauf.pdf', talkEyebrow: 'Offen für neue Aufgaben', talkTitle: 'Sprechen wir miteinander', talkText: 'Sie suchen Verstärkung für Ihr Team? Sprechen wir darüber, wie ich Ihr Produkt voranbringen kann.', talkCta: 'Kontakt aufnehmen', contactHref: 'de/contact.html', telegram: 'Telegram' },
+} as const;
+
+export const resumeFor = (lang: 'en' | 'de') => (lang === 'de' ? resumeDe : resume);

@@ -1,5 +1,5 @@
-// Home page text in English and German. German is a draft by Claude.
-// TODO(masih): have a native German speaker review every `de` string before relying on it.
+// Home page text in English and German. German: drafted and proofread by Claude (28 Nov 2026);
+// a native speaker's read is still welcome.
 
 export const home = {
   en: {
@@ -46,7 +46,7 @@ export const home = {
     germanyTitle: 'Hiring in Germany?',
     germanyItems: [
       { label: 'Location', value: 'Relocating to Germany; also open to Austria and the wider EU' },
-      { label: 'Work permit', value: 'EU Blue Card route: needs a job offer, no sponsorship fees for the employer' },
+      { label: 'Work permit', value: 'EU Blue Card route: degree recognised as equivalent in anabin (university H+, Bachelor “entspricht”); needs a job offer, no sponsorship fees for the employer' },
       { label: 'Languages', value: 'German B1 (ÖSD, February 2027) · English C1 (IELTS 7.5 speaking) · Persian (native)' },
       { label: 'Experience', value: '7+ years in fintech, marketplaces and insurance, B2C and B2B' },
     ],
@@ -86,7 +86,7 @@ export const home = {
     portraitAlt: 'Masih Sadri, Senior Product Designer',
     readCase: 'Zur Fallstudie (EN) →',
     metrics: [
-      { value: '60 %', label: 'weniger Belästigungsmeldungen', desc: 'Einziger Designer im Trust-&-Safety-Projekt bei Divar; schützt 1,2 Mio. Nutzer pro Woche.' },
+      { value: '60 %', label: 'weniger Belästigungsmeldungen', desc: 'Einziger Designer im Trust-&-Safety-Projekt bei Divar; das System schützt jede Woche 1,2 Mio. Nutzer.' },
       { value: '8.700+', label: 'Designer nutzen Morph', desc: 'Mitverantwortlich für ein Open-Source-RTL-Designsystem in der Figma Community.' },
       { value: '6 % → 47 %', label: 'Anteil der Rechnungszahlungen', desc: 'Rechnungszahlung in der SetareYek-App neu gestaltet, mit Nutzerforschung und Iterationen.' },
       { value: '1,8x', label: 'mehr qualifizierte Leads', desc: 'Registrierungs-Funnel bei Persol neu gestaltet; mehr Leads innerhalb von 3 Monaten.' },
@@ -94,7 +94,7 @@ export const home = {
     workEyebrow: 'Ausgewählte Arbeiten',
     workTitle: 'Fallstudien',
     workSub: 'Jede beginnt mit einer Zusammenfassung zum schnellen Lesen.',
-    workNote: 'Die Fallstudien sind derzeit auf Englisch. Deutsche Fassungen folgen.',
+    workNote: 'Die meisten Fallstudien sind derzeit auf Englisch; deutsche Fassungen folgen.',
     recap: 'Kurzfassung',
     viewCase: 'Fallstudie lesen',
     moreWork: 'Weitere Arbeiten',
@@ -108,8 +108,8 @@ export const home = {
     ],
     germanyTitle: 'Sie stellen in Deutschland ein?',
     germanyItems: [
-      { label: 'Standort', value: 'Umzug nach Deutschland geplant; offen auch für Österreich und die EU' },
-      { label: 'Arbeitserlaubnis', value: 'Über die Blaue Karte EU: mit Jobangebot, keine Sponsoring-Kosten für Arbeitgeber' },
+      { label: 'Standort', value: 'Umzug nach Deutschland geplant; auch offen für Österreich und die übrige EU' },
+      { label: 'Arbeitserlaubnis', value: 'Blaue Karte EU: Abschluss laut anabin gleichwertig (Hochschule H+, Bachelor „entspricht“); Voraussetzung ist ein Jobangebot, keine Gebühren für Arbeitgeber' },
       { label: 'Sprachen', value: 'Deutsch B1 (ÖSD, Februar 2027) · Englisch C1 (IELTS 7,5 Sprechen) · Persisch (Muttersprache)' },
       { label: 'Erfahrung', value: 'Über 7 Jahre in Fintech, Marktplätzen und Versicherungen, B2C und B2B' },
     ],
@@ -121,7 +121,7 @@ export const home = {
     prev: 'Vorherige Stimmen',
     next: 'Nächste Stimmen',
     talkEyebrow: 'Kontakt',
-    talkTitle: 'Lassen Sie uns sprechen',
+    talkTitle: 'Sprechen wir miteinander',
     talkText:
       'Ich suche eine Stelle als Senior Product Designer in Fintech, auf Marktplätzen oder im SaaS-Bereich, mit Fokus auf Trust & Safety oder Conversion. Wenn das zu Ihrem Team passt, freue ich mich auf Ihre Nachricht.',
     talkEmail: 'E-Mail schreiben',
