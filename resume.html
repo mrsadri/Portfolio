@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
   <title>Resume | Masih Sadri</title>
-  <meta name="description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta name="keywords" content="Masih Sadri Resume, Product Designer Resume, UX Designer CV, UI UX Experience, Product Design Achievements, Design Systems, User Research" />
+  <meta name="description" content="Resume of Masih Sadri, Senior Product Designer: 6+ years in trust & safety, fintech and marketplaces at Divar, Setare Aval, Persol and BimeBazar. Download the PDF." />
   <meta property="og:title" content="Resume | Masih Sadri" />
-  <meta property="og:description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta property="og:image" content="images/masih-sadri-profile.jpeg" />
-  <meta property="og:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta property="og:description" content="Resume of Masih Sadri, Senior Product Designer: 6+ years in trust & safety, fintech and marketplaces at Divar, Setare Aval, Persol and BimeBazar. Download the PDF." />
+  <meta property="og:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Masih Sadri Portfolio" />
-  <meta property="og:url" content="resume.html" />
+  <meta property="og:url" content="https://mrsadri.github.io/Portfolio/resume.html" />
+  <link rel="canonical" href="https://mrsadri.github.io/Portfolio/resume.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Resume | Masih Sadri" />
-  <meta name="twitter:description" content="Masih Sadri is an impact-oriented Product Designer and former iOS developer building data-driven B2B and B2C experiences for 40+ million users." />
-  <meta name="twitter:image" content="images/masih-sadri-profile.jpeg" />
-  <meta name="twitter:image:alt" content="Masih Sadri hero portrait from the portfolio homepage" />
+  <meta name="twitter:description" content="Resume of Masih Sadri, Senior Product Designer: 6+ years in trust & safety, fintech and marketplaces at Divar, Setare Aval, Persol and BimeBazar. Download the PDF." />
+  <meta name="twitter:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
+  <meta name="twitter:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,6 +41,7 @@
     })(window, document, "clarity", "script", "umgef0oawe");
   </script>
   <script src="js/theme.js"></script>
+  <script src="js/track.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -45,22 +50,20 @@
   <header class="site-header">
     <div class="container">
       <nav class="nav-inner" aria-label="Main navigation">
-        <a href="index.html" class="nav-logo">Masih Sadri</a>
+        <a href="./" class="nav-logo">Masih Sadri</a>
         <div class="nav-links">
-          <a href="index.html" class="nav-link">Home</a>
+          <a href="./" class="nav-link">Home</a>
           <a href="my-story.html" class="nav-link">My Story</a>
-          <a href="index.html#section-case-studies" class="nav-link">Case Studies</a>
+          <a href="./#section-case-studies" class="nav-link">Case Studies</a>
           <a href="contact.html" class="nav-link">Contact</a>
           <a href="resume.html" class="nav-link">Resume</a>
         </div>
         <div class="nav-actions">
           <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-          <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-            <i class="bi bi-sun icon-sun"></i>
-            <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-            <i class="bi bi-moon icon-moon"></i>
-          </label>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
         </div>
         <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label="Open navigation menu"><i class="bi bi-list"></i></button>
       </nav>
@@ -73,9 +76,9 @@
       <button class="mobile-drawer-close" id="nav-mobile-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <ul class="mobile-nav-list">
-      <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+      <li><a href="./" class="mobile-nav-link">Home</a></li>
       <li><a href="my-story.html" class="mobile-nav-link">My Story</a></li>
-      <li><a href="index.html#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
+      <li><a href="./#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
       <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
       <li><a href="resume.html" class="mobile-nav-link">Resume</a></li>
     </ul>
@@ -85,11 +88,9 @@
       <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
     </div>
     <div class="mobile-theme-row">
-      <label class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-        <i class="bi bi-sun icon-sun"></i>
-        <span class="theme-switch"><input type="checkbox" class="theme-checkbox" /><span class="theme-switch-track"></span><span class="theme-switch-thumb"></span></span>
-        <i class="bi bi-moon icon-moon"></i>
-      </label>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
+            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
+          </button>
     </div>
   </div>
 
@@ -105,7 +106,7 @@
             <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="resume-contact-link">
               <i class="bi bi-linkedin"></i> LinkedIn
             </a>
-            <a href="index.html" class="resume-contact-link">
+            <a href="./" class="resume-contact-link">
               <i class="bi bi-globe"></i> Portfolio
             </a>
             <a href="https://www.figma.com/@msadri" target="_blank" rel="noopener noreferrer" class="resume-contact-link">
@@ -121,7 +122,9 @@
               <i class="bi bi-telephone"></i> +374 93 572 105
             </a>
           </div>
-          <p class="resume-availability">Open to relocation: Amsterdam, London, Dublin, Barcelona &middot; Visa sponsorship required</p>
+          <p class="resume-availability">Relocating to Germany &middot; also open to Austria, the EU and the UK &middot; Visa sponsorship required</p>
+          <!-- TODO(masih): replace "Visa sponsorship required" with your exact work-permit status for Germany
+               (e.g. "EU Blue Card eligible"), and name target cities if you have them (e.g. Berlin, Munich, Vienna). -->
           <p class="resume-summary">Senior Product Designer with <strong>6+ years</strong> building trust, safety, and conversion experiences for digital products at regional consumer scale (<strong>50M+ users</strong>). I work end-to-end across research, design, and usability testing, validating decisions with my own <strong>SQL and behavioural analysis</strong>. Domain depth across fintech, marketplaces, classifieds, and insurance. Co-led an open-source design system (Morph) adopted by <strong>8.7K+ designers globally</strong>. English fluent (IELTS 7.5 speaking, C1).</p>
           <a href="Masih-Sadri-Resume.pdf" class="btn btn-primary resume-download-btn" download>
             <i class="bi bi-download"></i> Download Resume (PDF)
@@ -188,7 +191,7 @@
 
           <div class="experience-item fade-up delay-2">
             <div class="exp-header">
-              <div class="exp-company">Divar | Leading regional classifieds platform | 53M+ annual users</div>
+              <div class="exp-company">Divar | Leading regional classifieds platform | 53M+ users<!-- TODO(masih): weekly or annual? The Divar case study said "weekly", the resume said "annual". Use the same wording in both places. --></div>
               <div class="exp-role">Senior UX Designer</div>
               <div class="exp-meta">
                 <span class="exp-type">· Hybrid, Full-time</span>
@@ -346,6 +349,7 @@
             <div class="skill-list">
               <span class="skill-tag">English — IELTS 7.5 speaking, C1</span>
               <span class="skill-tag">Persian — Native</span>
+              <!-- TODO(masih): add German, e.g. <span class="skill-tag">German — A2, learning</span>. DACH employers always ask. -->
             </div>
           </div>
         </div>

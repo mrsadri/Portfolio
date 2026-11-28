@@ -6,41 +6,41 @@
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored === 'light' || stored === 'dark') return stored;
     } catch {}
-    return 'dark';
+    // First visit: follow the visitor's OS setting
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
-  function applyMode(mode) {
-    document.documentElement.setAttribute('data-theme', mode);
-    try { localStorage.setItem(STORAGE_KEY, mode); } catch {}
-
-    // Update all toggle checkboxes
-    document.querySelectorAll('.theme-checkbox').forEach(cb => {
-      cb.checked = mode === 'dark';
-    });
-
-    // Update aria-labels
+  function syncToggles(mode) {
     document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
-      btn.setAttribute('aria-label', `Switch to ${mode === 'light' ? 'dark' : 'light'} mode`);
+      btn.setAttribute('aria-pressed', String(mode === 'dark'));
     });
+  }
+
+  function applyMode(mode, persist) {
+    document.documentElement.setAttribute('data-theme', mode);
+    if (persist) {
+      try { localStorage.setItem(STORAGE_KEY, mode); } catch {}
+    }
+    syncToggles(mode);
   }
 
   function toggleMode() {
     const current = document.documentElement.getAttribute('data-theme') || 'light';
-    applyMode(current === 'light' ? 'dark' : 'light');
+    const next = current === 'light' ? 'dark' : 'light';
+    applyMode(next, true);
+    if (typeof window.clarity === 'function') {
+      window.clarity('event', 'theme_toggle');
+      window.clarity('set', 'theme', next);
+    }
   }
 
-  // Apply immediately to avoid flash
-  applyMode(getInitialMode());
+  // Apply immediately to avoid a flash of the wrong theme
+  applyMode(getInitialMode(), false);
 
-  // Wire up after DOM is ready
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-theme-toggle]').forEach(el => {
-      el.addEventListener('click', toggleMode);
-    });
-
-    document.querySelectorAll('.theme-checkbox').forEach(cb => {
-      cb.checked = (document.documentElement.getAttribute('data-theme') === 'dark');
-      cb.addEventListener('change', toggleMode);
+    syncToggles(document.documentElement.getAttribute('data-theme'));
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+      btn.addEventListener('click', toggleMode);
     });
   });
 })();

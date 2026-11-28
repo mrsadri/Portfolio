@@ -1,6 +1,6 @@
 /* Light mode (default) */
 :root {
-  --color-primary: #cc6b3d;
+  --color-primary: #b0552f; /* was #cc6b3d; darkened so text in primary passes 4.5:1 */
   --color-secondary: #8a3e1e;
   --color-bg: #faf9f5;
   --color-bg-paper: #ffffff;
@@ -16,10 +16,10 @@
   --color-divider: rgba(26, 17, 8, 0.1);
   --color-chip-bg: #f5ddd3;
   --color-chip-text: #7a3318;
-  --color-link: #cc6b3d;
+  --color-link: #a8532a; /* 5.06:1 on --color-bg */
   --color-nav-bg: rgba(250, 249, 245, 0.92);
   --color-nav-border: rgba(26, 17, 8, 0.08);
-  --btn-gradient: linear-gradient(135deg, #d4714a, #a84e28);
+  --btn-gradient: linear-gradient(135deg, #b05530, #8f4220); /* white text >= 5:1 */
   --btn-text: #ffffff;
 
   --radius-xs: 8px;
@@ -63,6 +63,6 @@
   --color-link: #e8956d;
   --color-nav-bg: rgba(20, 16, 8, 0.92);
   --color-nav-border: rgba(200, 140, 90, 0.2);
-  --btn-gradient: linear-gradient(135deg, #c87050, #904030);
+  --btn-gradient: linear-gradient(135deg, #9a4a2c, #7a3420); /* text >= 5.4:1 */
   --btn-text: #f5efe6;
 }

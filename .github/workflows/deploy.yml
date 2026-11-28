@@ -27,10 +27,17 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      # Publish only the website files. docs/, markdown notes and repo config stay private.
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -R index.html my-story.html resume.html contact.html 404.html .nojekyll \
+                sitemap.xml Masih-Sadri-Resume.pdf case-studies css js images _site/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
