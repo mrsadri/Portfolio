@@ -170,7 +170,6 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
               <div><dt>{g.label}</dt><dd>{g.value}</dd></div>
             ))}
           </dl>
-          <Placeholder note={t.germanyTodo} inline />
           <a href={`mailto:${EMAIL}`} class="btn btn-primary" data-track="germany_email">{t.germanyCta}</a>
         </div>
       </aside>
