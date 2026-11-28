@@ -12,13 +12,13 @@ import '../../styles/pages/setare-yek-bill-payment.css';
 
 
     <!-- OVERVIEW -->
-    <section class="cs-overview" style="padding-bottom:0">
+    <section class="cs-overview u-pb0">
       <div class="container cs-hero-grid">
         <div class="cs-hero-text">
-        <p class="eyebrow fade-up" style="margin-bottom:8px">Case Study · Product Design &amp; Growth</p>
+        <p class="eyebrow fade-up u-mb8">Case Study · Product Design &amp; Growth</p>
         <h1 class="cs-overview-title fade-up delay-1">From 6% to 47%: Turning a Failing Feature Into Core Value</h1>
         <p class="cs-overview-subtitle fade-up delay-2">How I redesigned the SetareYek bill payment flow to grow market share 6%→47% in 4.5 months</p>
-        <p class="cs-overview-subtitle fade-up delay-2" style="font-size:1rem">I came in expecting one blocker. I found six. The fix wasn't a faster flow; it was a different mental model. The redesign required one production rollback, three iterations, and two self-proposed growth features the PM hadn't asked for.</p>
+        <p class="cs-overview-subtitle fade-up delay-2 u-fs-1">I came in expecting one blocker. I found six. The fix wasn't a faster flow; it was a different mental model. The redesign required one production rollback, three iterations, and two self-proposed growth features the PM hadn't asked for.</p>
 
         <div class="cs-meta-grid fade-up delay-3">
           <div class="cs-meta-item">
@@ -31,7 +31,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
           </div>
           <div class="cs-meta-item">
             <div class="cs-meta-label">Timeline</div>
-            <div class="cs-meta-value">4.5 months</div><!-- TODO(masih): add the year. "2022–2023" conflicted with the resume, which says you left Setare Aval in Mar 2022. -->
+            <div class="cs-meta-value">4.5 months · 2021</div>
           </div>
           <div class="cs-meta-item">
             <div class="cs-meta-label">Stakeholder</div>
@@ -66,9 +66,9 @@ import '../../styles/pages/setare-yek-bill-payment.css';
     <CaseSummary slug="setare-yek" />
 
     <!-- BODY -->
-    <section style="background:var(--color-bg-paper);border-top:1px solid var(--color-divider)">
+    <section class="cs-body-band">
       <div class="container">
-        <div class="cs-layout" style="padding-top:24px">
+        <div class="cs-layout u-pt24">
 
           <!-- OUTLINE -->
           <nav class="cs-outline" aria-label="Section outline">
@@ -293,7 +293,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
               </div>
 
               <p class="cs-sub-title">What went wrong</p>
-              <div class="issue-category" style="border-left-color:#e03131">
+              <div class="issue-category u-border-red">
                 <h3 class="h5">The latency assumption</h3>
                 <ul>
                   <li>Building a list of bill cards with live price data required fetching the current price for every bill on every list render</li>
@@ -301,7 +301,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
                   <li>Users who'd previously used the old flow opened the new screen, saw nothing, and left</li>
                 </ul>
               </div>
-              <div class="issue-category" style="border-left-color:#f76707">
+              <div class="issue-category u-border-orange">
                 <h3 class="h5">How I detected it</h3>
                 <ul>
                   <li>The DevOps team identified the bill payment volume drop ~24 hours after launch and flagged it to PM Ali</li>
@@ -325,21 +325,21 @@ import '../../styles/pages/setare-yek-bill-payment.css';
               <p class="cs-section-summary">Three architectural changes. Design completed in 3 days; full iteration shipped after standard dev cycle.</p>
               <div class="refined-list">
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="hand-index" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="hand-index" /></div>
                   <div>
                     <h3 class="h5">"Update Price" instead of "Pay Now" on cards</h3>
                     <p>The card no longer pretended to have live data. Each card showed the saved bill identifier; the price loaded only when the user explicitly tapped "Update Price." This pushed the cost from list-render time to user-initiated action: predictable, controllable, and feedback-clear.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="hourglass-split" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="hourglass-split" /></div>
                   <div>
                     <h3 class="h5">Loading states everywhere</h3>
                     <p>Both the list view and individual cards now had explicit loading states. No more empty screens that looked broken. Users always knew the app was working.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="archive" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="archive" /></div>
                   <div>
                     <h3 class="h5">Saved bill inventory as the core mental model</h3>
                     <p>Users entered the 29 digits <em>once</em>, named the bill (e.g. "Apartment electricity"), and from then on the bill lived in their inventory. Update price → pay → keep history. The inventory system concept fully implemented.</p>
@@ -357,28 +357,28 @@ import '../../styles/pages/setare-yek-bill-payment.css';
               <p class="cs-sub-title">Solving the remaining 4 frustrations</p>
               <div class="refined-list">
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="share" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="share" /></div>
                   <div>
                     <h3 class="h5">Receipt sharing for landlords</h3>
                     <p>Users could share digital receipts directly. I wrote in-receipt verification instructions so landlords, who are non-app users, could verify authenticity through Setare Aval's public verification page. Solved frustrations #2 and #5 simultaneously: digital receipts now had administrative weight.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="sort-down" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="sort-down" /></div>
                   <div>
                     <h3 class="h5">Time-ordered bill list</h3>
                     <p>Bills sorted by time-to-pay, with the most urgent on top. Solved frustration #4 (forgetting to pay on time).</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="clock-history" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="clock-history" /></div>
                   <div>
                     <h3 class="h5">Full payment history</h3>
                     <p>Every paid bill stayed in a searchable history view. Solved frustration #6 (no record of what was paid and when).</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="bookmark-check" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="bookmark-check" /></div>
                   <div>
                     <h3 class="h5">Persistent bill identifiers</h3>
                     <p>Once entered, the 13- and 16-digit codes never had to be re-entered, since they were tied permanently to that named bill in inventory. Solved frustration #1 at the structural level.</p>
@@ -506,7 +506,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
                     </text>
                   </svg>
                 </div>
-                <figcaption style="font-size:0.8rem;color:var(--color-text-secondary);text-align:center;margin-top:8px;font-style:italic">Iteration 3: full bill inventory flow with history, receipt sharing, and time-ordered list</figcaption>
+                <figcaption class="u-caption">Iteration 3: full bill inventory flow with history, receipt sharing, and time-ordered list</figcaption>
               </figure>
 
               <p class="cs-sub-title">Two growth features I proposed (not in PM brief)</p>
@@ -600,21 +600,21 @@ import '../../styles/pages/setare-yek-bill-payment.css';
               <h2 class="cs-section-title">What I'd Do Differently</h2>
               <div class="refined-list">
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="wifi" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="wifi" /></div>
                   <div>
                     <h3 class="h5">Model latency as a design dimension from the start</h3>
                     <p>I designed for the ideal data state, not the real one. I now treat "what does this look like at the slowest acceptable network speed?" as a required design exercise, not a technical handoff question. Iteration 1 would not have broken in production.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="diagram-2" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="diagram-2" /></div>
                   <div>
                     <h3 class="h5">Run a smaller pilot before full rollout</h3>
                     <p>Iteration 1 went to 100% of users at launch. If I'd run it on a 5% cohort first, the price-fetch cost would have shown up the same way but with much less business damage and a faster rollback.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><Icon name="bar-chart-line" style="color:var(--color-primary)" /></div>
+                  <div class="refined-icon"><Icon class="u-primary" name="bar-chart-line" /></div>
                   <div>
                     <h3 class="h5">Build the measurement dashboard before iteration 1 ships, not after</h3>
                     <p>We caught the 24-hour drop because DevOps was watching infrastructure metrics, not because I'd instrumented the design for measurement. A senior designer owns the measurement framework as part of the design, not as a post-launch ask.</p>
@@ -677,7 +677,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
                 <Icon name="linkedin" class="linkedin-card-icon" />
               </a>
 
-              <p class="cs-note" style="margin-top:24px">Confidentiality: Market share figures (6%→47%) measured internally against other SetareYek payment categories, not against external competitors. Adoption timeframe of 4.5 months represents design close to peak adoption. Company named with permission. SQL queries and database access were performed with explicit PM approval.</p>
+              <p class="cs-note u-mt24">Confidentiality: Market share figures (6%→47%) measured internally against other SetareYek payment categories, not against external competitors. Adoption timeframe of 4.5 months represents design close to peak adoption. Company named with permission. SQL queries and database access were performed with explicit PM approval.</p>
             </div>
 
           </div>
@@ -715,7 +715,7 @@ import '../../styles/pages/setare-yek-bill-payment.css';
     <section class="lets-talk">
       <div class="container">
         <div class="lets-talk-inner fade-up">
-          <p class="eyebrow" style="text-align:center;margin-bottom:12px">Let's Connect</p>
+          <p class="eyebrow u-center-mb12">Let's Connect</p>
           <h2>Liked What You Saw?</h2>
           <p>I'm open to discussing new projects, design challenges, or potential collaborations.</p>
           <div class="lets-talk-actions">

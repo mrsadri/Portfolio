@@ -1,0 +1,27 @@
+/* Small utility classes that replaced repeated inline style="" attributes.
+   !important keeps the old inline-style strength, so nothing changes visually. */
+.u-primary { color: var(--color-primary) !important; }
+.u-center-mb12 { text-align: center !important; margin-bottom: 12px !important; }
+.u-center-mb8 { text-align: center !important; margin-bottom: 8px !important; }
+.u-mb8 { margin-bottom: 8px !important; }
+.u-pt24 { padding-top: 24px !important; }
+.u-pb0 { padding-bottom: 0 !important; }
+.u-m0 { margin: 0 !important; }
+.u-mt24 { margin-top: 24px !important; }
+.u-fs-1 { font-size: 1rem !important; }
+.u-fs-tiny { font-size: 0.6rem !important; }
+.u-fit { width: fit-content !important; }
+.u-list-indent { margin-top: 8px !important; padding-left: 16px !important; }
+.u-subhead { font-size: 1.0625rem !important; margin-top: 28px !important; }
+.u-meta-xs { font-size: 0.75rem !important; color: var(--color-text-secondary) !important; }
+.u-meta-sm { font-size: 0.75rem !important; color: var(--color-text-secondary) !important; margin-bottom: 3px !important; }
+.u-caption { font-size: 0.8rem !important; color: var(--color-text-secondary) !important; text-align: center !important; margin-top: 8px !important; font-style: italic !important; }
+.u-green { color: #37b24d !important; }
+.u-border-orange { border-left-color: #f76707 !important; }
+.u-border-red { border-left-color: #e03131 !important; }
+
+/* Body band under a case-study hero */
+.cs-body-band {
+  background: var(--color-bg-paper);
+  border-top: 1px solid var(--color-divider);
+}

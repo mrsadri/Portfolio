@@ -1,9 +1,8 @@
 ---
 // Language switcher. Text label first (flags stand for countries, not languages).
-// TODO(masih): optional thiings.co icon next to the label. After checking the thiings.co licence,
-// save a PNG (e.g. a Brezel for DE, a teacup for EN) as src/assets/images/thiings/lang-de.png and
-// lang-en.png, then uncomment the <Img> below. Add a footer credit "3D icons: thiings.co" if the licence asks for it.
-// import Img from './Img.astro';
+// Icon: thiings.co pretzel (DE) on the link to German; text only on the link back to English.
+// Licence: free personal use with visible attribution (credit is in the footer).
+import Img from './Img.astro';
 import { url } from '../site';
 import { ui, alternateFor, type Lang } from '../i18n';
 
@@ -22,7 +21,7 @@ const title = alt.exists ? t.langSwitchTitle : t.langMissing;
   title={title}
   data-track={`lang_switch_${other}`}
 >
-  {/* <Img src={`images/thiings/lang-${other}.png`} alt="" width={20} height={20} class="lang-switch-icon" /> */}
+  {other === 'de' && <Img src="images/thiings/pretzel.avif" alt="" width={20} height={20} class="lang-switch-icon" />}
   <span class="lang-switch-short" aria-hidden="true">{t.langSwitchShort}</span>
   <span class="sr-only">{t.langSwitch}</span>
 </a>

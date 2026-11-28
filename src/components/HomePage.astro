@@ -168,6 +168,10 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
       </div>
       <aside class="why-hire-sidebar">
         <div class="looking-for-card germany-card fade-up">
+          <div class="germany-icons" aria-hidden="true">
+            <Img src="images/thiings/pretzel.avif" alt="" width={48} height={48} />
+            <Img src="images/thiings/ferris-wheel.avif" alt="" width={48} height={48} />
+          </div>
           <h3>{t.germanyTitle}</h3>
           <dl class="germany-list">
             {t.germanyItems.map((g) => (
@@ -215,7 +219,7 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
 <section id="section-contact" class="lets-talk">
   <div class="container">
     <div class="lets-talk-inner fade-up">
-      <p class="eyebrow" style="text-align:center;margin-bottom:12px">{t.talkEyebrow}</p>
+      <p class="eyebrow u-center-mb12">{t.talkEyebrow}</p>
       <h2>{t.talkTitle}</h2>
       <p>{t.talkText}</p>
       <div class="lets-talk-actions">
