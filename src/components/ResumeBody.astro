@@ -1,0 +1,182 @@
+---
+// Resume body for /resume.html (en) and /de/resume.html (de). Data: src/data/resume.ts.
+import Icon from './Icon.astro';
+import { resumeFor, resumeLabels, md } from '../data/resume';
+import { url } from '../site';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const r = resumeFor(lang);
+const L = resumeLabels[lang];
+---
+  <!-- RESUME HEADER -->
+  <div class="resume-header">
+    <div class="container">
+      <div class="resume-header-inner fade-up">
+        <h1>{r.name}</h1>
+        <p class="resume-role">{r.title}</p>
+        <div class="resume-contact-links">
+          <a href={r.linkedin.href} target="_blank" rel="noopener noreferrer" class="resume-contact-link"><Icon name="linkedin" /> LinkedIn</a>
+          <a href={url('')} class="resume-contact-link"><Icon name="globe" /> Portfolio</a>
+          <a href={r.figma.href} target="_blank" rel="noopener noreferrer" class="resume-contact-link"><Icon name="vector-pen" /> {r.figma.label}</a>
+          <a href={`mailto:${r.email}`} class="resume-contact-link"><Icon name="envelope" /> {r.email}</a>
+          <span class="resume-contact-link"><Icon name="geo-alt" /> {r.location}</span>
+          <a href={r.phone.href} class="resume-contact-link"><Icon name="whatsapp" /> {r.phone.label} ({r.phone.note})</a>
+          <a href={r.telegram.href} target="_blank" rel="noopener noreferrer" class="resume-contact-link"><Icon name="telegram" /> {r.telegram.label}</a>
+        </div>
+        <p class="resume-availability">{r.availability} &middot; {r.permit}</p>
+        <p class="resume-summary" set:html={md(r.summary)} />
+        <a href={url(L.pdf)} class="btn btn-primary resume-download-btn" download>
+          <Icon name="download" /> {L.download}
+        </a>
+        {lang === 'de' && <a href={url('Masih-Sadri-Resume.pdf')} class="resume-alt-pdf" download hreflang="en">English version (PDF)</a>}
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL EXPERIENCE -->
+  <section class="resume-section">
+    <div class="container">
+      <h2 class="resume-section-title">{L.experience}</h2>
+      <div class="experience-list">
+        {r.experience.map((job, i) => (
+          <div class={`experience-item fade-up delay-${i}`}>
+            <div class="exp-header">
+              <div class="exp-company">{job.company} | {job.context}</div>
+              <div class="exp-role">{job.role}</div>
+              <div class="exp-meta">
+                <span class="exp-type">· {job.type}</span>
+                <span class="exp-period">{job.period}</span>
+              </div>
+              {job.about && <p class="exp-about">{job.about}</p>}
+            </div>
+            <div class="exp-highlights">
+              {job.highlights.map((h) => (
+                <div class="exp-highlight">
+                  <span class="exp-highlight-theme">{h.theme}:</span>
+                  <span>
+                    <Fragment set:html={md(h.text)} />
+                    {h.link && <> <a href={h.link.href.replace('https://mrsadri.github.io/Portfolio/', url(''))}>{L.read} {h.link.label} →</a></>}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MENTORSHIP -->
+  <section class="resume-section">
+    <div class="container">
+      <h2 class="resume-section-title">{L.teaching}</h2>
+      <div class="experience-list">
+        {r.teaching.map((t, i) => (
+          <div class={`experience-item fade-up delay-${i}`}>
+            <div class="exp-header">
+              <div class="exp-company">{t.org}</div>
+              <div class="exp-role">{t.role}</div>
+              <div class="exp-meta">
+                <span class="exp-type">· {t.type}</span>
+                <span class="exp-period">{t.period}</span>
+              </div>
+            </div>
+            <div class="exp-highlights">
+              <div class="exp-highlight"><span>{t.text}</span></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="resume-section">
+    <div class="container">
+      <h2 class="resume-section-title">{L.skills}</h2>
+      <div class="skills-grid fade-up">
+        {r.skills.map((g) => (
+          <div class="skill-category-card">
+            <h3 class="skill-category-title">{g.title}</h3>
+            <div class="skill-list">
+              {g.items.map((item) => <span class="skill-tag">{item}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED RECOGNITION -->
+  <section class="resume-section">
+    <div class="container">
+      <h2 class="resume-section-title">{L.recognition}</h2>
+      <div class="experience-list">
+        <div class="experience-item fade-up">
+          <div class="exp-highlights">
+            {r.recognition.map((x) => (
+              <div class="exp-highlight">
+                <span class="exp-highlight-theme">{x.theme}:</span>
+                <span>{x.text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="resume-section">
+    <div class="container">
+      <h2 class="resume-section-title">{L.certs}</h2>
+      <div class="certs-list">
+        {r.certifications.map((c, i) => (
+          <div class={`cert-item fade-up delay-${i}`}>
+            <div class="cert-year">{c.date}</div>
+            <div class="cert-body">
+              <div class="cert-name">{c.name}</div>
+              <div class="cert-issuer">{c.issuer}</div>
+              {c.details && <div class="cert-details">{c.details}</div>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="resume-section">
+    <div class="container">
+      <h2 class="resume-section-title">{L.education}</h2>
+      <div class="education-list">
+        {r.education.map((e) => (
+          <div class="edu-item fade-up">
+            <div class="edu-period">{e.period}</div>
+            <div class="edu-title">{e.title}</div>
+            <div class="edu-institution">{e.institution}</div>
+          </div>
+        ))}
+        <p class="resume-background">{r.background}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETS TALK -->
+  <section class="lets-talk">
+    <div class="container">
+      <div class="lets-talk-inner fade-up">
+        <p class="eyebrow u-center-mb12">{L.talkEyebrow}</p>
+        <h2>{L.talkTitle}</h2>
+        <p>{L.talkText}</p>
+        <div class="lets-talk-actions">
+          <a href={url(L.contactHref)} class="btn btn-primary" data-contact-modal>{L.talkCta}</a>
+          <a href={url(L.pdf)} class="btn btn-outlined" download>
+            <Icon name="download" /> {L.downloadShort}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
