@@ -1,0 +1,16 @@
+---
+// Inline Bootstrap Icon (SVG), read at build time: no icon font to download.
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props { name: string; class?: string; label?: string; style?: string }
+const { name, class: className = '', label, style } = Astro.props;
+
+const file = path.join(process.cwd(), 'node_modules/bootstrap-icons/icons', `${name}.svg`);
+if (!fs.existsSync(file)) throw new Error(`Icon "${name}" not found in bootstrap-icons`);
+const raw = fs.readFileSync(file, 'utf8');
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-${name} ${className}"${style ? ` style="${style}"` : ''} ${a11y}>${inner}</svg>`;
+---
+<Fragment set:html={svg} />

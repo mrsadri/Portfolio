@@ -1,558 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
-  <title>Divar Secure Call | Masih Sadri</title>
-  <meta name="description" content="Case study: as solo designer, Masih Sadri cut harassment reports on Divar by 60% with a proxy-calling system that protects 1.2M users every week." />
-  <meta property="og:title" content="Divar Secure Call | Masih Sadri" />
-  <meta property="og:description" content="Case study: as solo designer, Masih Sadri cut harassment reports on Divar by 60% with a proxy-calling system that protects 1.2M users every week." />
-  <meta property="og:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Masih Sadri Portfolio" />
-  <meta property="og:url" content="https://mrsadri.github.io/Portfolio/case-studies/divar-secure-call.html" />
-  <link rel="canonical" href="https://mrsadri.github.io/Portfolio/case-studies/divar-secure-call.html" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Divar Secure Call | Masih Sadri" />
-  <meta name="twitter:description" content="Case study: as solo designer, Masih Sadri cut harassment reports on Divar by 60% with a proxy-calling system that protects 1.2M users every week." />
-  <meta name="twitter:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
-  <meta name="twitter:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
-  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="../css/variables.css" />
-  <link rel="stylesheet" href="../css/base.css" />
-  <link rel="stylesheet" href="../css/layout.css" />
-  <link rel="stylesheet" href="../css/components.css" />
-  <link rel="stylesheet" href="../css/animations.css" />
-  <link rel="stylesheet" href="../css/case-study.css" />
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "umgef0oawe");
-  </script>
-  <script src="../js/theme.js"></script>
-  <script src="../js/track.js" defer></script>
-  <style>
-    /* ── Process flow ── */
-    .process-flow {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 20px 0;
-    }
-    .process-step {
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 16px 20px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      text-align: center;
-      min-width: 130px;
-      color: var(--color-text-primary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-    .process-step-num {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--color-primary);
-      line-height: 1;
-    }
-    .process-arrow {
-      color: var(--color-primary);
-      font-size: 1.25rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import '../../styles/case-study.css';
+import '../../styles/pages/divar-secure-call.css';
+---
+<Base title="Divar Secure Call | Masih Sadri" description="Case study: as solo designer, Masih Sadri cut harassment reports on Divar by 60% with a proxy-calling system that protects 1.2M users every week." path="case-studies/divar-secure-call.html" ogType="article" bodyClass="page-case-study">
 
-    /* ── Finding card ── */
-    .finding-card {
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-    .finding-card .card-label {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-primary);
-      margin-bottom: 10px;
-    }
-
-    /* ── Chart box ── */
-    .chart-box {
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      margin: 16px 0;
-    }
-    .bar-chart { padding: 16px 20px; }
-    .bar-chart-title {
-      font-size: 0.75rem;
-      color: var(--color-text-secondary);
-      margin-bottom: 12px;
-    }
-    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .bar-label {
-      font-size: 0.75rem;
-      color: var(--color-text-secondary);
-      width: 130px;
-      flex-shrink: 0;
-      text-align: right;
-    }
-    .bar-track {
-      flex: 1;
-      background: var(--color-border);
-      border-radius: 4px;
-      height: 22px;
-      overflow: hidden;
-      display: flex;
-    }
-    .bar-fill { height: 100%; border-radius: 4px; }
-    .bar-fill.blue  { background: var(--color-primary); }
-    .bar-fill.green { background: #37b24d; }
-    .bar-fill.gray  { background: var(--color-text-secondary); opacity: 0.4; }
-    .bar-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
-    .bar-legend span { font-size: 0.6875rem; color: var(--color-text-primary); }
-
-    /* ── Code block ── */
-    .code-block {
-      background: #1a1d2e;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: var(--radius-sm);
-      margin: 24px 0;
-      overflow: hidden;
-    }
-    .code-block-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 16px;
-      background: rgba(255, 255, 255, 0.03);
-      cursor: pointer;
-      user-select: none;
-      transition: background 160ms ease;
-    }
-    .code-block-header:hover {
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .code-block.is-open .code-block-header {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .code-block-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .code-block-toggle-hint {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.6875rem;
-      color: rgba(255, 255, 255, 0.72);
-      transition: color 160ms ease;
-    }
-    .code-block-toggle-hint i {
-      transition: transform 220ms ease;
-    }
-    .code-block.is-open .code-block-toggle-hint i {
-      transform: rotate(180deg);
-    }
-    .code-block-header:hover .code-block-toggle-hint {
-      color: rgba(255, 255, 255, 0.6);
-    }
-    .code-block-lang {
-      font-family: 'Courier New', monospace;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #7aa2f7;
-    }
-    .code-block-copy {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 6px;
-      color: rgba(255, 255, 255, 0.45);
-      font-size: 0.6875rem;
-      font-family: inherit;
-      cursor: pointer;
-      padding: 4px 10px;
-      display: none;
-      align-items: center;
-      gap: 5px;
-      transition: all 160ms ease;
-      line-height: 1;
-    }
-    .code-block.is-open .code-block-copy {
-      display: flex;
-    }
-    .code-block-copy:hover {
-      background: rgba(255, 255, 255, 0.07);
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .code-block code {
-      font-family: 'Courier New', monospace;
-      font-size: 0.75rem;
-      color: #a9b1d6;
-      white-space: pre;
-      display: none;
-      padding: 20px;
-      overflow-x: auto;
-    }
-    .code-block.is-open code {
-      display: block;
-    }
-    .code-comment { color: #565f89; }
-    .code-kw  { color: #7aa2f7; }
-    .code-fn  { color: #7dcfff; }
-    .code-str { color: #9ece6a; }
-    .code-num { color: #ff9e64; }
-
-    /* ── Solution grid ── */
-    .solutions-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin: 20px 0;
-    }
-    @media (min-width: 640px) {
-      .solutions-grid { grid-template-columns: 1fr 1fr 1fr; }
-    }
-    .sol-card {
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 18px;
-      transition: opacity 160ms ease;
-    }
-    /* Rejected options: muted with a dashed border, but text stays readable (WCAG AA) */
-    .sol-card.rejected {
-      border-style: dashed;
-    }
-    .sol-card.chosen {
-      border: 2px solid var(--color-primary);
-      background: var(--color-brand-muted);
-      box-shadow: 0 0 0 4px rgba(34, 84, 255, 0.08);
-    }
-    .sol-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .sol-num {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-text-secondary);
-    }
-    .sol-card.chosen .sol-num { color: var(--color-primary); }
-    .sol-title {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--color-text-primary);
-      margin-bottom: 8px;
-    }
-    .sol-card p { font-size: 0.8125rem; color: var(--color-text-secondary); margin-bottom: 6px; line-height: 1.55; }
-    .sol-rejected-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      color: #a61e1e;
-      background: rgba(201, 42, 42, 0.1);
-      border: 1px solid rgba(201, 42, 42, 0.2);
-      font-size: 0.6875rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 99px;
-    }
-    [data-theme="dark"] .sol-rejected-badge { color: #ff8787; }
-    [data-theme="dark"] .sol-chosen-badge { color: var(--color-bg); }
-    .sol-chosen-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--color-primary);
-      color: white;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      padding: 5px 14px;
-      border-radius: 99px;
-    }
-
-    /* ── Iteration divider ── */
-    .iteration-label {
-      text-align: center;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--color-text-secondary);
-      padding: 24px 0 8px;
-      border-top: 1px solid var(--color-divider);
-      margin-bottom: 8px;
-      letter-spacing: 0.02em;
-    }
-
-    /* ── Impact metric cards (big) ── */
-    .impact-cards-row {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin: 20px 0;
-    }
-    .impact-big-card {
-      flex: 1;
-      min-width: 140px;
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      text-align: center;
-    }
-    .impact-big-card.danger {
-      background: #fff5f5;
-      border-color: #ffc9c9;
-    }
-    [data-theme="dark"] .impact-big-card.danger {
-      background: rgba(224, 49, 49, 0.08);
-      border-color: rgba(224, 49, 49, 0.3);
-    }
-    .impact-big-num {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--color-primary);
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
-    }
-    .impact-big-card.danger .impact-big-num { color: #e03131; }
-    .impact-big-label { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
-    .impact-big-sub   { font-size: 0.75rem; color: var(--color-text-secondary); }
-
-    /* ── Refined solution list ── */
-    .refined-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
-    .refined-item {
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 16px 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .refined-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--color-brand-muted);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.125rem;
-      flex-shrink: 0;
-    }
-    .refined-item h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
-    .refined-item p  { font-size: 0.8375rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
-
-    /* ── Issue categories ── */
-    .issue-category {
-      border-left: 3px solid var(--color-border);
-      padding: 10px 0 10px 16px;
-      margin-bottom: 14px;
-    }
-    .issue-category h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
-    .issue-category ul { margin: 0; padding-left: 18px; }
-    .issue-category li { font-size: 0.8375rem; color: var(--color-text-secondary); margin-bottom: 3px; }
-
-    /* ── Learning items ── */
-    .learnings-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
-    .learning-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 18px 20px;
-    }
-    .learning-num {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--color-border);
-      line-height: 1;
-      flex-shrink: 0;
-      width: 32px;
-    }
-    .learning-item h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
-    .learning-item p  { font-size: 0.875rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
-
-    /* ── Sub-heading ── */
-    .cs-sub-title {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--color-text-primary);
-      margin: 20px 0 8px;
-    }
-
-    /* ── UI mockup grid (Phase 1 / Phase 2) ── */
-    .ui-mockup-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: center;
-      margin: 16px 0;
-      align-items: start;
-    }
-    .ui-mockup-card {
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      text-align: center;
-      width: 220px;
-      flex-shrink: 0;
-    }
-    .ui-mockup-label {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-text-secondary);
-      margin-bottom: 12px;
-    }
-    .ui-mockup-card img {
-      width: 100%;
-      border-radius: var(--radius-sm);
-      display: block;
-    }
-
-    /* ── Line chart SVG theme ── */
-    .line-chart-wrap { padding: 8px 16px; }
-    .line-chart-wrap svg text { fill: var(--color-text-secondary); }
-    .line-chart-wrap svg line { stroke: var(--color-border); }
-
-    /* ── LinkedIn card ── */
-    .linkedin-card {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      text-decoration: none;
-      transition: border-color 160ms ease, background 160ms ease;
-      margin-top: 16px;
-      max-width: 300px;
-    }
-    .linkedin-card:hover {
-      border-color: #0a66c2;
-      background: rgba(10, 102, 194, 0.06);
-    }
-    .linkedin-card-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #0a66c2;
-      color: #fff;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      letter-spacing: 0.03em;
-    }
-    .linkedin-card-info { flex: 1; min-width: 0; }
-    .linkedin-card-name {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--color-text-primary);
-      white-space: nowrap;
-    }
-    .linkedin-card-role {
-      font-size: 0.75rem;
-      color: var(--color-text-secondary);
-      margin-top: 2px;
-      white-space: nowrap;
-    }
-    .linkedin-card-icon {
-      font-size: 1.125rem;
-      color: #0a66c2;
-      flex-shrink: 0;
-    }
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="container">
-      <nav class="nav-inner" aria-label="Main navigation">
-        <a href="../" class="nav-logo">Masih Sadri</a>
-        <div class="nav-links">
-          <a href="../" class="nav-link">Home</a>
-          <a href="../my-story.html" class="nav-link">My Story</a>
-          <a href="../#section-case-studies" class="nav-link">Case Studies</a>
-          <a href="../contact.html" class="nav-link">Contact</a>
-          <a href="../resume.html" class="nav-link">Resume</a>
-        </div>
-        <div class="nav-actions">
-          <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
-            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
-          </button>
-        </div>
-        <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label="Open navigation menu"><i class="bi bi-list"></i></button>
-      </nav>
-    </div>
-  </header>
-  <div id="mobile-drawer-overlay" class="mobile-drawer-overlay"></div>
-  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
-    <div class="mobile-drawer-header">
-      <h3>Navigate</h3>
-      <button class="mobile-drawer-close" id="nav-mobile-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-    </div>
-    <ul class="mobile-nav-list">
-      <li><a href="../" class="mobile-nav-link">Home</a></li>
-      <li><a href="../my-story.html" class="mobile-nav-link">My Story</a></li>
-      <li><a href="../#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
-      <li><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
-      <li><a href="../resume.html" class="mobile-nav-link">Resume</a></li>
-    </ul>
-    <div class="mobile-drawer-divider"></div>
-    <div class="mobile-drawer-socials">
-      <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-    </div>
-    <div class="mobile-theme-row">
-      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
-            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
-          </button>
-    </div>
-  </div>
-
-  <main id="main-content">
 
     <!-- OVERVIEW -->
     <section class="cs-overview" style="padding-bottom:0">
@@ -634,7 +88,7 @@
               <div class="cs-body">
                 <p>Divar is Iran's largest and most popular online classified ads platform (launched in 2012). It serves as a go-to marketplace for everyday transactions, covering categories like real estate, vehicles, jobs, services, and personal items.</p>
               </div>
-              <img src="../images/divar-introduction.png" width="1626" height="885" alt="Divar platform introduction" class="cs-section-image" loading="lazy" />
+              <Img src="images/divar-introduction.png" width={1626} height={885} alt="Divar platform introduction" class="cs-section-image" loading="lazy" />
               <div class="cs-metrics-row">
                 <div class="cs-metric-card">
                   <div class="cs-metric-value">53M+</div>
@@ -675,7 +129,7 @@
                 <p><strong>North star:</strong> Reduce harassment-tagged calls from the call centre.</p>
               </div>
               <div class="cs-key-findings">
-                <div class="cs-key-findings-header"><i class="bi bi-shield-check"></i> Non-negotiable guardrails</div>
+                <div class="cs-key-findings-header"><Icon name="shield-check" /> Non-negotiable guardrails</div>
                 <ul class="cs-key-findings-list">
                   <li class="cs-key-findings-item">Must not reduce legitimate buyer-seller call volume</li>
                   <li class="cs-key-findings-item">Must not harm seller trust or increase listing abandonment</li>
@@ -745,8 +199,8 @@
                 <li>How were users currently trying to solve or prevent it?</li>
               </ol>
               <div class="cs-section-images side-by-side-asymmetric">
-                <img src="../images/divar-interview-left.png" width="1041" height="846" alt="Interview session: researcher with seller" class="cs-section-image" loading="lazy" />
-                <img src="../images/divar-interview-right.png" width="568" height="846" alt="Interview session: notes and findings" class="cs-section-image" loading="lazy" />
+                <Img src="images/divar-interview-left.png" width={1041} height={846} alt="Interview session: researcher with seller" class="cs-section-image" loading="lazy" />
+                <Img src="images/divar-interview-right.png" width={568} height={846} alt="Interview session: notes and findings" class="cs-section-image" loading="lazy" />
               </div>
             </div>
 
@@ -825,11 +279,11 @@
               </div>
 
               <div class="code-block">
-                <div class="code-block-header" onclick="toggleCode(this)">
+                <div class="code-block-header">
                   <span class="code-block-lang">SQL</span>
                   <div class="code-block-header-actions">
-                    <span class="code-block-toggle-hint">Show query <i class="bi bi-chevron-down"></i></span>
-                    <button class="code-block-copy" onclick="event.stopPropagation(); copyCode(this)" aria-label="Copy code"><i class="bi bi-clipboard"></i> Copy</button>
+                    <span class="code-block-toggle-hint"><span class="hint-text">Show query</span> <Icon name="chevron-down" /></span>
+                    <button class="code-block-copy" aria-label="Copy code"><Icon name="clipboard" /> <span class="copy-label">Copy</span></button>
                   </div>
                 </div>
                 <code><span class="code-comment">-- WhatsApp profile type: random sample vs harassment victims</span>
@@ -864,7 +318,7 @@
               </div>
 
               <div class="cs-key-findings">
-                <div class="cs-key-findings-header"><i class="bi bi-lightbulb-fill"></i> Key Findings</div>
+                <div class="cs-key-findings-header"><Icon name="lightbulb-fill" /> Key Findings</div>
                 <ul class="cs-key-findings-list">
                   <li class="cs-key-findings-item">Harassment victims were significantly more likely to have a recognisable profile image on social media.</li>
                 </ul>
@@ -932,11 +386,11 @@
               </div>
 
               <div class="code-block">
-                <div class="code-block-header" onclick="toggleCode(this)">
+                <div class="code-block-header">
                   <span class="code-block-lang">SQL</span>
                   <div class="code-block-header-actions">
-                    <span class="code-block-toggle-hint">Show query <i class="bi bi-chevron-down"></i></span>
-                    <button class="code-block-copy" onclick="event.stopPropagation(); copyCode(this)" aria-label="Copy code"><i class="bi bi-clipboard"></i> Copy</button>
+                    <span class="code-block-toggle-hint"><span class="hint-text">Show query</span> <Icon name="chevron-down" /></span>
+                    <button class="code-block-copy" aria-label="Copy code"><Icon name="clipboard" /> <span class="copy-label">Copy</span></button>
                   </div>
                 </div>
                 <code><span class="code-comment">-- Cross-category hidden number analysis</span>
@@ -1004,11 +458,11 @@
               </div>
 
               <div class="code-block">
-                <div class="code-block-header" onclick="toggleCode(this)">
+                <div class="code-block-header">
                   <span class="code-block-lang">SQL</span>
                   <div class="code-block-header-actions">
-                    <span class="code-block-toggle-hint">Show query <i class="bi bi-chevron-down"></i></span>
-                    <button class="code-block-copy" onclick="event.stopPropagation(); copyCode(this)" aria-label="Copy code"><i class="bi bi-clipboard"></i> Copy</button>
+                    <span class="code-block-toggle-hint"><span class="hint-text">Show query</span> <Icon name="chevron-down" /></span>
+                    <button class="code-block-copy" aria-label="Copy code"><Icon name="clipboard" /> <span class="copy-label">Copy</span></button>
                   </div>
                 </div>
                 <code><span class="code-comment">-- Experience-based posting behaviour analysis</span>
@@ -1061,7 +515,7 @@
               </div>
 
               <div class="cs-key-findings">
-                <div class="cs-key-findings-header"><i class="bi bi-lightbulb-fill"></i> Key Findings</div>
+                <div class="cs-key-findings-header"><Icon name="lightbulb-fill" /> Key Findings</div>
                 <ul class="cs-key-findings-list">
                   <li class="cs-key-findings-item">Most experienced fashion sellers hide their phone numbers, at a higher rate than in any other category.</li>
                   <li class="cs-key-findings-item">Sellers learn defensive behaviour immediately, with a sharp decrease between 1st and 2nd ad in the clothing category.</li>
@@ -1125,7 +579,7 @@
                 <p>We ran a 3-hour pilot in the clothing category. Nothing visible changed: instead of showing the post publisher's number, we showed a Divar proxy number and diverted calls from the ad viewer to the post publisher.</p>
               </div>
               <figure style="max-width:480px;margin:16px auto 0">
-                <img src="../images/divar-new-interface.png" width="726" height="774" alt="Proxy number flow in the calling interface" style="width:100%;border-radius:var(--radius-md);display:block" loading="lazy" />
+                <Img src="images/divar-new-interface.png" width={726} height={774} alt="Proxy number flow in the calling interface" style="width:100%;border-radius:var(--radius-md);display:block" loading="lazy" />
                 <figcaption style="font-size:0.8rem;color:var(--color-text-secondary);text-align:center;margin-top:8px;font-style:italic">First prototype: buyer sees a Divar proxy number instead of the seller's real number</figcaption>
               </figure>
             </div>
@@ -1242,14 +696,14 @@
               <div class="cs-section-title">What I'd Do Differently</div>
               <div class="refined-list">
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-clock-history" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="clock-history" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Run the pilot longer before drawing conclusions</h5>
                     <p>The 3-hour pilot gave directional signal but limited confidence. A longer pilot with a holdout group would have provided cleaner data on which failure modes were systemic versus time-of-day artefacts.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-bar-chart-line" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="bar-chart-line" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Instrument earlier</h5>
                     <p>I had to build the data queries reactively, after the pilot failed. Designing the measurement framework before launch would have let me catch failure modes faster in subsequent iterations.</p>
@@ -1305,7 +759,7 @@
                     <div class="linkedin-card-name">Omid Morousi</div>
                     <div class="linkedin-card-role">Product Manager · Divar</div>
                   </div>
-                  <i class="bi bi-linkedin linkedin-card-icon"></i>
+                  <Icon name="linkedin" class="linkedin-card-icon" />
                 </a>
               </div>
             </div>
@@ -1355,36 +809,8 @@
         </div>
       </div>
     </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Masih Sadri. Crafted with empathy and care.</p>
-      <p>Built from scratch by Masih ❤️</p>
-    </div>
-  </footer>
-
-  <script src="../js/navigation.js"></script>
-  <script src="../js/animations.js"></script>
-  <script src="../js/case-study.js"></script>
-  <script src="../js/contact-modal.js"></script>
   <script>
-    function toggleCode(header) {
-      const block = header.closest('.code-block');
-      const hint = header.querySelector('.code-block-toggle-hint');
-      const open = block.classList.toggle('is-open');
-      hint.innerHTML = open
-        ? 'Hide query <i class="bi bi-chevron-down"></i>'
-        : 'Show query <i class="bi bi-chevron-down"></i>';
-    }
-    function copyCode(btn) {
-      const code = btn.closest('.code-block').querySelector('code');
-      navigator.clipboard.writeText(code.innerText).then(() => {
-        btn.innerHTML = '<i class="bi bi-check2"></i> Copied!';
-        setTimeout(() => { btn.innerHTML = '<i class="bi bi-clipboard"></i> Copy'; }, 2000);
-      });
-    }
+    import '../../scripts/case-study.js';
+    import '../../scripts/code-blocks.js';
   </script>
-</body>
-</html>
+</Base>

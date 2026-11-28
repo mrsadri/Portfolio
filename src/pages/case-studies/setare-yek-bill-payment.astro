@@ -1,307 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
-  <title>SetareYek Bill Payment | Masih Sadri</title>
-  <meta name="description" content="Case study: a research-led redesign grew SetareYek's bill payment share from 6% to 47% in 4.5 months, through one rollback and three iterations." />
-  <meta property="og:title" content="SetareYek Bill Payment | Masih Sadri" />
-  <meta property="og:description" content="Case study: a research-led redesign grew SetareYek's bill payment share from 6% to 47% in 4.5 months, through one rollback and three iterations." />
-  <meta property="og:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Masih Sadri Portfolio" />
-  <meta property="og:url" content="https://mrsadri.github.io/Portfolio/case-studies/setare-yek-bill-payment.html" />
-  <link rel="canonical" href="https://mrsadri.github.io/Portfolio/case-studies/setare-yek-bill-payment.html" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SetareYek Bill Payment | Masih Sadri" />
-  <meta name="twitter:description" content="Case study: a research-led redesign grew SetareYek's bill payment share from 6% to 47% in 4.5 months, through one rollback and three iterations." />
-  <meta name="twitter:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
-  <meta name="twitter:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
-  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="../css/variables.css" />
-  <link rel="stylesheet" href="../css/base.css" />
-  <link rel="stylesheet" href="../css/layout.css" />
-  <link rel="stylesheet" href="../css/components.css" />
-  <link rel="stylesheet" href="../css/animations.css" />
-  <link rel="stylesheet" href="../css/case-study.css" />
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "umgef0oawe");
-  </script>
-  <script src="../js/theme.js"></script>
-  <script src="../js/track.js" defer></script>
-  <style>
-    /* ── Numbered learning / constraint items ── */
-    .learnings-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
-    .learning-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 18px 20px;
-    }
-    .learning-num {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--color-border);
-      line-height: 1;
-      flex-shrink: 0;
-      width: 32px;
-    }
-    .learning-item h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
-    .learning-item p  { font-size: 0.875rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import '../../styles/case-study.css';
+import '../../styles/pages/setare-yek-bill-payment.css';
+---
+<Base title="SetareYek Bill Payment | Masih Sadri" description="Case study: a research-led redesign grew SetareYek's bill payment share from 6% to 47% in 4.5 months, through one rollback and three iterations." path="case-studies/setare-yek-bill-payment.html" ogType="article" bodyClass="page-case-study">
 
-    /* ── Refined solution list ── */
-    .refined-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
-    .refined-item {
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 16px 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .refined-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--color-brand-muted);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.125rem;
-      flex-shrink: 0;
-    }
-    .refined-item h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
-    .refined-item p  { font-size: 0.8375rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
-
-    /* ── Issue categories (root cause analysis) ── */
-    .issue-category {
-      border-left: 3px solid var(--color-border);
-      padding: 10px 0 10px 16px;
-      margin-bottom: 14px;
-    }
-    .issue-category h5 { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
-    .issue-category ul { margin: 0; padding-left: 18px; }
-    .issue-category li { font-size: 0.8375rem; color: var(--color-text-secondary); margin-bottom: 3px; }
-
-    /* ── Impact metric cards (big) ── */
-    .impact-cards-row {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin: 20px 0;
-    }
-    .impact-big-card {
-      flex: 1;
-      min-width: 140px;
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      text-align: center;
-    }
-    .impact-big-card.danger {
-      background: #fff5f5;
-      border-color: #ffc9c9;
-    }
-    [data-theme="dark"] .impact-big-card.danger {
-      background: rgba(224, 49, 49, 0.08);
-      border-color: rgba(224, 49, 49, 0.3);
-    }
-    .impact-big-card.growth {
-      background: #f0fdf4;
-      border-color: #86efac;
-    }
-    [data-theme="dark"] .impact-big-card.growth {
-      background: rgba(55, 178, 77, 0.08);
-      border-color: rgba(55, 178, 77, 0.3);
-    }
-    .impact-big-num {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--color-primary);
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
-    }
-    .impact-big-card.danger .impact-big-num { color: #e03131; }
-    .impact-big-card.growth .impact-big-num { color: #1f7a33; }
-    [data-theme="dark"] .impact-big-card.growth .impact-big-num { color: #51cf66; }
-    .impact-big-label { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
-    .impact-big-sub   { font-size: 0.75rem; color: var(--color-text-secondary); }
-
-    /* ── Iteration label divider ── */
-    .iteration-label {
-      text-align: center;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--color-text-secondary);
-      padding: 24px 0 8px;
-      border-top: 1px solid var(--color-divider);
-      margin-bottom: 8px;
-      letter-spacing: 0.02em;
-    }
-
-    /* ── Sub-heading ── */
-    .cs-sub-title {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--color-text-primary);
-      margin: 20px 0 8px;
-    }
-
-    /* ── Frustration table ── */
-    .frustration-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0;
-      font-size: 0.8375rem;
-    }
-    .frustration-table th {
-      text-align: left;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-text-secondary);
-      padding: 8px 12px;
-      border-bottom: 2px solid var(--color-border);
-    }
-    .frustration-table td {
-      padding: 12px;
-      border-bottom: 1px solid var(--color-border);
-      vertical-align: top;
-      color: var(--color-text-secondary);
-      line-height: 1.55;
-    }
-    .frustration-table tr:last-child td { border-bottom: none; }
-    .frustration-table .fnum {
-      font-weight: 700;
-      color: var(--color-primary);
-      font-size: 0.75rem;
-      white-space: nowrap;
-    }
-    .frustration-table .fname {
-      font-weight: 600;
-      color: var(--color-text-primary);
-    }
-    .frustration-table tr:hover td { background: var(--color-subtle); }
-
-    /* ── Growth feature card ── */
-    .growth-feature-card {
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-left: 3px solid var(--color-primary);
-      border-radius: var(--radius-sm);
-      padding: 18px 20px;
-      margin-bottom: 12px;
-    }
-    .growth-feature-card h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
-    .growth-feature-card p  { font-size: 0.8375rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
-    .growth-feature-label {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-primary);
-      margin-bottom: 6px;
-    }
-
-    /* ── LinkedIn card ── */
-    .linkedin-card {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--color-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      text-decoration: none;
-      transition: border-color 160ms ease, background 160ms ease;
-      margin-top: 16px;
-      max-width: 300px;
-    }
-    .linkedin-card:hover { border-color: #0a66c2; background: rgba(10, 102, 194, 0.06); }
-    .linkedin-card-avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: #0a66c2; color: #fff;
-      font-size: 0.8125rem; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; letter-spacing: 0.03em;
-    }
-    .linkedin-card-info { flex: 1; min-width: 0; }
-    .linkedin-card-name { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); white-space: nowrap; }
-    .linkedin-card-role { font-size: 0.75rem; color: var(--color-text-secondary); margin-top: 2px; white-space: nowrap; }
-    .linkedin-card-icon { font-size: 1.125rem; color: #0a66c2; flex-shrink: 0; }
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="container">
-      <nav class="nav-inner" aria-label="Main navigation">
-        <a href="../" class="nav-logo">Masih Sadri</a>
-        <div class="nav-links">
-          <a href="../" class="nav-link">Home</a>
-          <a href="../my-story.html" class="nav-link">My Story</a>
-          <a href="../#section-case-studies" class="nav-link">Case Studies</a>
-          <a href="../contact.html" class="nav-link">Contact</a>
-          <a href="../resume.html" class="nav-link">Resume</a>
-        </div>
-        <div class="nav-actions">
-          <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
-            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
-          </button>
-        </div>
-        <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label="Open navigation menu"><i class="bi bi-list"></i></button>
-      </nav>
-    </div>
-  </header>
-  <div id="mobile-drawer-overlay" class="mobile-drawer-overlay"></div>
-  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
-    <div class="mobile-drawer-header">
-      <h3>Navigate</h3>
-      <button class="mobile-drawer-close" id="nav-mobile-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-    </div>
-    <ul class="mobile-nav-list">
-      <li><a href="../" class="mobile-nav-link">Home</a></li>
-      <li><a href="../my-story.html" class="mobile-nav-link">My Story</a></li>
-      <li><a href="../#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
-      <li><a href="../contact.html" class="mobile-nav-link">Contact</a></li>
-      <li><a href="../resume.html" class="mobile-nav-link">Resume</a></li>
-    </ul>
-    <div class="mobile-drawer-divider"></div>
-    <div class="mobile-drawer-socials">
-      <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-    </div>
-    <div class="mobile-theme-row">
-      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
-            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
-          </button>
-    </div>
-  </div>
-
-  <main id="main-content">
 
     <!-- OVERVIEW -->
     <section class="cs-overview" style="padding-bottom:0">
@@ -429,7 +133,7 @@
                 <p><strong>North star:</strong> % of total SetareYek internal payment volume going through in-app bill payment, vs. other payment categories.</p>
               </div>
               <div class="cs-key-findings">
-                <div class="cs-key-findings-header"><i class="bi bi-shield-check"></i> Non-negotiable guardrails</div>
+                <div class="cs-key-findings-header"><Icon name="shield-check" /> Non-negotiable guardrails</div>
                 <ul class="cs-key-findings-list">
                   <li class="cs-key-findings-item">Must not break the existing flow for power users</li>
                   <li class="cs-key-findings-item">Must work on the spectrum of devices used across Iran (low-end Android included)</li>
@@ -593,7 +297,7 @@
               </div>
 
               <div class="cs-key-findings">
-                <div class="cs-key-findings-header"><i class="bi bi-exclamation-triangle-fill"></i> What I should have caught earlier</div>
+                <div class="cs-key-findings-header"><Icon name="exclamation-triangle-fill" /> What I should have caught earlier</div>
                 <ul class="cs-key-findings-list">
                   <li class="cs-key-findings-item">I designed for an idealised state where data was already available. I didn't model the network and rendering cost of fetching live bill prices for every card on first paint.</li>
                   <li class="cs-key-findings-item">A senior designer should treat latency as a UX dimension, not a technical handoff question.</li>
@@ -608,21 +312,21 @@
               <p class="cs-section-summary">Three architectural changes. Design completed in 3 days; full iteration shipped after standard dev cycle.</p>
               <div class="refined-list">
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-hand-index" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="hand-index" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>"Update Price" instead of "Pay Now" on cards</h5>
                     <p>The card no longer pretended to have live data. Each card showed the saved bill identifier; the price loaded only when the user explicitly tapped "Update Price." This pushed the cost from list-render time to user-initiated action: predictable, controllable, and feedback-clear.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-hourglass-split" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="hourglass-split" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Loading states everywhere</h5>
                     <p>Both the list view and individual cards now had explicit loading states. No more empty screens that looked broken. Users always knew the app was working.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-archive" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="archive" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Saved bill inventory as the core mental model</h5>
                     <p>Users entered the 29 digits <em>once</em>, named the bill (e.g. "Apartment electricity"), and from then on the bill lived in their inventory. Update price → pay → keep history. The inventory system concept fully implemented.</p>
@@ -640,28 +344,28 @@
               <p class="cs-sub-title">Solving the remaining 4 frustrations</p>
               <div class="refined-list">
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-share" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="share" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Receipt sharing for landlords</h5>
                     <p>Users could share digital receipts directly. I wrote in-receipt verification instructions so landlords, who are non-app users, could verify authenticity through Setare Aval's public verification page. Solved frustrations #2 and #5 simultaneously: digital receipts now had administrative weight.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-sort-down" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="sort-down" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Time-ordered bill list</h5>
                     <p>Bills sorted by time-to-pay, with the most urgent on top. Solved frustration #4 (forgetting to pay on time).</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-clock-history" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="clock-history" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Full payment history</h5>
                     <p>Every paid bill stayed in a searchable history view. Solved frustration #6 (no record of what was paid and when).</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-bookmark-check" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="bookmark-check" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Persistent bill identifiers</h5>
                     <p>Once entered, the 13- and 16-digit codes never had to be re-entered, since they were tied permanently to that named bill in inventory. Solved frustration #1 at the structural level.</p>
@@ -670,7 +374,7 @@
               </div>
 
               <div class="cs-key-findings" style="margin:16px 0">
-                <div class="cs-key-findings-header"><i class="bi bi-map"></i> Frustration mapping recap</div>
+                <div class="cs-key-findings-header"><Icon name="map" /> Frustration mapping recap</div>
                 <ul class="cs-key-findings-list">
                   <li class="cs-key-findings-item"><strong>Iteration 2 (architecture)</strong> → solved #1 (flow too difficult) and #3 (physical bills lost)</li>
                   <li class="cs-key-findings-item"><strong>Iteration 3 (features)</strong> → solved #2 (no proof for landlords), #4 (forgetting to pay on time), #5 (paper had administrative value), #6 (no payment history)</li>
@@ -883,21 +587,21 @@
               <div class="cs-section-title">What I'd Do Differently</div>
               <div class="refined-list">
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-wifi" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="wifi" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Model latency as a design dimension from the start</h5>
                     <p>I designed for the ideal data state, not the real one. I now treat "what does this look like at the slowest acceptable network speed?" as a required design exercise, not a technical handoff question. Iteration 1 would not have broken in production.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-diagram-2" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="diagram-2" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Run a smaller pilot before full rollout</h5>
                     <p>Iteration 1 went to 100% of users at launch. If I'd run it on a 5% cohort first, the price-fetch cost would have shown up the same way but with much less business damage and a faster rollback.</p>
                   </div>
                 </div>
                 <div class="refined-item">
-                  <div class="refined-icon"><i class="bi bi-bar-chart-line" style="color:var(--color-primary)"></i></div>
+                  <div class="refined-icon"><Icon name="bar-chart-line" style="color:var(--color-primary)" /></div>
                   <div>
                     <h5>Build the measurement dashboard before iteration 1 ships, not after</h5>
                     <p>We caught the 24-hour drop because DevOps was watching infrastructure metrics, not because I'd instrumented the design for measurement. A senior designer owns the measurement framework as part of the design, not as a post-launch ask.</p>
@@ -957,7 +661,7 @@
                   <div class="linkedin-card-name">Ali YaseriPour</div>
                   <div class="linkedin-card-role">Product Manager · Setare Aval</div>
                 </div>
-                <i class="bi bi-linkedin linkedin-card-icon"></i>
+                <Icon name="linkedin" class="linkedin-card-icon" />
               </a>
 
               <p class="cs-note" style="margin-top:24px">Confidentiality: Market share figures (6%→47%) measured internally against other SetareYek payment categories, not against external competitors. Adoption timeframe of 4.5 months represents design close to peak adoption. Company named with permission. SQL queries and database access were performed with explicit PM approval.</p>
@@ -1008,19 +712,8 @@
         </div>
       </div>
     </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Masih Sadri. Crafted with empathy and care.</p>
-      <p>Built from scratch by Masih ❤️</p>
-    </div>
-  </footer>
-
-  <script src="../js/navigation.js"></script>
-  <script src="../js/animations.js"></script>
-  <script src="../js/case-study.js"></script>
-  <script src="../js/contact-modal.js"></script>
-</body>
-</html>
+  <script>
+    import '../../scripts/case-study.js';
+    import '../../scripts/code-blocks.js';
+  </script>
+</Base>

@@ -1,100 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
-  <title>Resume | Masih Sadri</title>
-  <meta name="description" content="Resume of Masih Sadri, Senior Product Designer: 6+ years in trust & safety, fintech and marketplaces at Divar, Setare Aval, Persol and BimeBazar. Download the PDF." />
-  <meta property="og:title" content="Resume | Masih Sadri" />
-  <meta property="og:description" content="Resume of Masih Sadri, Senior Product Designer: 6+ years in trust & safety, fintech and marketplaces at Divar, Setare Aval, Persol and BimeBazar. Download the PDF." />
-  <meta property="og:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Masih Sadri Portfolio" />
-  <meta property="og:url" content="https://mrsadri.github.io/Portfolio/resume.html" />
-  <link rel="canonical" href="https://mrsadri.github.io/Portfolio/resume.html" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Resume | Masih Sadri" />
-  <meta name="twitter:description" content="Resume of Masih Sadri, Senior Product Designer: 6+ years in trust & safety, fintech and marketplaces at Divar, Setare Aval, Persol and BimeBazar. Download the PDF." />
-  <meta name="twitter:image" content="https://mrsadri.github.io/Portfolio/images/og-image.png" />
-  <meta name="twitter:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/resume.css" />
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "umgef0oawe");
-  </script>
-  <script src="js/theme.js"></script>
-  <script src="js/track.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/resume.css';
+---
+<Base title="Resume | Masih Sadri" description="Resume of Masih Sadri, Senior Product Designer: 6+ years in trust & safety, fintech and marketplaces at Divar, Setare Aval, Persol and BimeBazar. Download the PDF." path="resume.html" ogType="website" bodyClass="page-resume">
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="container">
-      <nav class="nav-inner" aria-label="Main navigation">
-        <a href="./" class="nav-logo">Masih Sadri</a>
-        <div class="nav-links">
-          <a href="./" class="nav-link">Home</a>
-          <a href="my-story.html" class="nav-link">My Story</a>
-          <a href="./#section-case-studies" class="nav-link">Case Studies</a>
-          <a href="contact.html" class="nav-link">Contact</a>
-          <a href="resume.html" class="nav-link">Resume</a>
-        </div>
-        <div class="nav-actions">
-          <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
-            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
-          </button>
-        </div>
-        <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label="Open navigation menu"><i class="bi bi-list"></i></button>
-      </nav>
-    </div>
-  </header>
-  <div id="mobile-drawer-overlay" class="mobile-drawer-overlay"></div>
-  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
-    <div class="mobile-drawer-header">
-      <h3>Navigate</h3>
-      <button class="mobile-drawer-close" id="nav-mobile-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-    </div>
-    <ul class="mobile-nav-list">
-      <li><a href="./" class="mobile-nav-link">Home</a></li>
-      <li><a href="my-story.html" class="mobile-nav-link">My Story</a></li>
-      <li><a href="./#section-case-studies" class="mobile-nav-link">Case Studies</a></li>
-      <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
-      <li><a href="resume.html" class="mobile-nav-link">Resume</a></li>
-    </ul>
-    <div class="mobile-drawer-divider"></div>
-    <div class="mobile-drawer-socials">
-      <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://t.me/masihsadri" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-    </div>
-    <div class="mobile-theme-row">
-      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Toggle dark/light mode">
-            <i class="bi bi-moon icon-moon" aria-hidden="true"></i><i class="bi bi-sun icon-sun" aria-hidden="true"></i>
-          </button>
-    </div>
-  </div>
-
-  <main id="main-content">
 
     <!-- RESUME HEADER -->
     <div class="resume-header">
@@ -104,22 +14,22 @@
           <p class="resume-role">Senior Product Designer</p>
           <div class="resume-contact-links">
             <a href="https://www.linkedin.com/in/msadri/" target="_blank" rel="noopener noreferrer" class="resume-contact-link">
-              <i class="bi bi-linkedin"></i> LinkedIn
+              <Icon name="linkedin" /> LinkedIn
             </a>
             <a href="./" class="resume-contact-link">
-              <i class="bi bi-globe"></i> Portfolio
+              <Icon name="globe" /> Portfolio
             </a>
             <a href="https://www.figma.com/@msadri" target="_blank" rel="noopener noreferrer" class="resume-contact-link">
-              <i class="bi bi-vector-pen"></i> Figma Community
+              <Icon name="vector-pen" /> Figma Community
             </a>
             <a href="mailto:sadrimasih@gmail.com" class="resume-contact-link">
-              <i class="bi bi-envelope"></i> sadrimasih@gmail.com
+              <Icon name="envelope" /> sadrimasih@gmail.com
             </a>
             <span class="resume-contact-link">
-              <i class="bi bi-geo-alt"></i> Yerevan, Armenia
+              <Icon name="geo-alt" /> Yerevan, Armenia
             </span>
             <a href="tel:+37493572105" class="resume-contact-link">
-              <i class="bi bi-telephone"></i> +374 93 572 105
+              <Icon name="telephone" /> +374 93 572 105
             </a>
           </div>
           <p class="resume-availability">Relocating to Germany &middot; also open to Austria, the EU and the UK &middot; Visa sponsorship required</p>
@@ -127,7 +37,7 @@
                (e.g. "EU Blue Card eligible"), and name target cities if you have them (e.g. Berlin, Munich, Vienna). -->
           <p class="resume-summary">Senior Product Designer with <strong>6+ years</strong> building trust, safety, and conversion experiences for digital products at regional consumer scale (<strong>50M+ users</strong>). I work end-to-end across research, design, and usability testing, validating decisions with my own <strong>SQL and behavioural analysis</strong>. Domain depth across fintech, marketplaces, classifieds, and insurance. Co-led an open-source design system (Morph) adopted by <strong>8.7K+ designers globally</strong>. English fluent (IELTS 7.5 speaking, C1).</p>
           <a href="Masih-Sadri-Resume.pdf" class="btn btn-primary resume-download-btn" download>
-            <i class="bi bi-download"></i> Download Resume (PDF)
+            <Icon name="download" /> Download Resume (PDF)
           </a>
         </div>
       </div>
@@ -445,24 +355,10 @@
           <div class="lets-talk-actions">
             <a href="contact.html" class="btn btn-primary" data-contact-modal data-contact-page="contact.html">Get in Touch</a>
             <a href="Masih-Sadri-Resume.pdf" class="btn btn-outlined" download>
-              <i class="bi bi-download"></i> Download PDF
+              <Icon name="download" /> Download PDF
             </a>
           </div>
         </div>
       </div>
     </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Masih Sadri. Crafted with empathy and care.</p>
-      <p>Built from scratch by Masih ❤️</p>
-    </div>
-  </footer>
-
-  <script src="js/navigation.js"></script>
-  <script src="js/animations.js"></script>
-  <script src="js/contact-modal.js"></script>
-</body>
-</html>
+</Base>

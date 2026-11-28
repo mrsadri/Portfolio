@@ -1,0 +1,28 @@
+---
+// Language switcher. Text label first (flags stand for countries, not languages).
+// TODO(masih): optional thiings.co icon next to the label. After checking the thiings.co licence,
+// save a PNG (e.g. a Brezel for DE, a teacup for EN) as src/assets/images/thiings/lang-de.png and
+// lang-en.png, then uncomment the <Img> below. Add a footer credit "3D icons: thiings.co" if the licence asks for it.
+// import Img from './Img.astro';
+import { url } from '../site';
+import { ui, alternateFor, type Lang } from '../i18n';
+
+interface Props { lang: Lang; path: string; variant?: 'header' | 'drawer' }
+const { lang, path, variant = 'header' } = Astro.props;
+const t = ui[lang];
+const alt = alternateFor(path, lang);
+const other = lang === 'en' ? 'de' : 'en';
+const title = alt.exists ? t.langSwitchTitle : t.langMissing;
+---
+<a
+  href={url(alt.href)}
+  class:list={['lang-switch', `lang-switch-${variant}`]}
+  hreflang={other}
+  lang={other}
+  title={title}
+  data-track={`lang_switch_${other}`}
+>
+  {/* <Img src={`images/thiings/lang-${other}.png`} alt="" width={20} height={20} class="lang-switch-icon" /> */}
+  <span class="lang-switch-short" aria-hidden="true">{t.langSwitchShort}</span>
+  <span class="sr-only">{t.langSwitch}</span>
+</a>

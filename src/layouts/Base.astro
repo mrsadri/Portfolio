@@ -1,0 +1,122 @@
+---
+// Shared page shell: <head> (SEO, Open Graph, hreflang), header, drawer, footer, modals, scripts.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces/opsz.css';
+import '../styles/variables.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/animations.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { absUrl, url, CLARITY_ID } from '../site';
+import { ui, alternateFor, type Lang } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of this page inside the site, e.g. 'resume.html' or 'case-studies/x.html'. '' = home. */
+  path: string;
+  lang?: Lang;
+  ogType?: 'website' | 'article' | 'profile';
+  ogTitle?: string;
+  noindex?: boolean;
+  /** Extra class on <body>, e.g. 'page-home' */
+  bodyClass?: string;
+}
+
+const { title, description, path, lang = 'en', ogType = 'website', ogTitle, noindex = false, bodyClass = '' } = Astro.props;
+const t = ui[lang];
+const canonical = absUrl(path);
+const alt = alternateFor(path, lang);
+const enPath = lang === 'en' ? path : alt.exists ? alt.href : null;
+const dePath = lang === 'de' ? path : alt.exists ? alt.href : null;
+const ogImage = absUrl('images/og-image.png');
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  {!noindex && <link rel="canonical" href={canonical} />}
+  {!noindex && enPath !== null && <link rel="alternate" hreflang="en" href={absUrl(enPath)} />}
+  {!noindex && dePath !== null && <link rel="alternate" hreflang="de" href={absUrl(dePath)} />}
+  {!noindex && enPath !== null && <link rel="alternate" hreflang="x-default" href={absUrl(enPath)} />}
+
+  <link rel="icon" type="image/svg+xml" href={url('images/favicon.svg')} />
+  <link rel="icon" type="image/png" sizes="32x32" href={url('images/favicon-32x32.png')} />
+  <link rel="icon" type="image/png" sizes="16x16" href={url('images/favicon-16x16.png')} />
+  <link rel="apple-touch-icon" href={url('images/apple-touch-icon.png')} />
+
+  {!noindex && (
+    <>
+      <meta property="og:title" content={ogTitle ?? title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
+      <meta property="og:type" content={ogType} />
+      <meta property="og:site_name" content="Masih Sadri Portfolio" />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={ogTitle ?? title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage} />
+    </>
+  )}
+
+  <!-- Theme before first paint: stored choice, else the OS setting -->
+  <script is:inline>
+    (function () {
+      var mode;
+      try { mode = localStorage.getItem('color-mode'); } catch (e) {}
+      if (mode !== 'light' && mode !== 'dark') {
+        mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', mode);
+    })();
+  </script>
+
+  <!-- Microsoft Clarity. Consent is sent from ConsentBanner; without consent Clarity runs without cookies. -->
+  <script is:inline define:vars={{ CLARITY_ID }}>
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", CLARITY_ID);
+  </script>
+  <slot name="head" />
+</head>
+<body class={bodyClass} data-lang={lang}>
+  <a class="skip-link" href="#main-content">{t.skip}</a>
+
+  <Header lang={lang} path={path} />
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <Footer lang={lang} />
+  <ContactModal lang={lang} />
+  <ConsentBanner lang={lang} />
+  <slot name="after" />
+
+  <script>
+    import '../scripts/theme.js';
+    import '../scripts/navigation.js';
+    import '../scripts/animations.js';
+    import '../scripts/track.js';
+    import '../scripts/contact-modal.js';
+  </script>
+</body>
+</html>

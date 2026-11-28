@@ -1,0 +1,53 @@
+/* Styles specific to case-studies/morph-design-system.html (moved from an inline <style> block) */
+    .morph-stat-pills { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; }
+    .morph-stat-pill {
+      display: inline-flex; align-items: baseline; gap: 8px;
+      background: var(--color-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+    }
+    .morph-stat-pill strong { color: var(--color-primary); font-weight: 700; }
+    .morph-stat-pill span { color: var(--color-text-secondary); }
+
+    .decision-card {
+      background: var(--color-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .decision-card h4 { font-size: 1rem; font-weight: 600; color: var(--color-text-primary); margin: 0 0 6px; }
+    .decision-card .decision-tag {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+    .decision-card p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0 0 8px; line-height: 1.65; }
+    .decision-card p:last-child { margin-bottom: 0; }
+    .decision-card .decision-label { font-weight: 600; color: var(--color-text-primary); }
+
+    .morph-link-row {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 20px;
+    }
+    .morph-link-row a {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      color: var(--color-text-primary);
+      text-decoration: none;
+      transition: all .15s ease;
+    }
+    .morph-link-row a:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+  

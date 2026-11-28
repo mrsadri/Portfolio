@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import { url, LINKEDIN } from '../site';
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const t = ui[lang];
+const home = lang === 'de' ? url('de/') : url('');
+const p = (en: string, de: string | null) => url(lang === 'de' && de !== null ? de : en);
+
+const links = [
+  { href: home, label: t.nav.home },
+  { href: p('my-story.html', null), label: t.nav.story },
+  { href: home + '#section-case-studies', label: t.nav.work },
+  { href: p('contact.html', 'de/contact.html'), label: t.nav.contact },
+];
+const resumeHref = p('resume.html', 'de/resume.html');
+---
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner" aria-label={t.navLabel}>
+      <a href={home} class="nav-logo">Masih Sadri</a>
+
+      <div class="nav-links">
+        {links.map((l) => <a href={l.href} class="nav-link">{l.label}</a>)}
+        <a href={resumeHref} class="nav-link nav-link-resume" data-track="nav_resume">{t.nav.resume}</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class="nav-icon-btn" title="LinkedIn" aria-label="LinkedIn">
+          <Icon name="linkedin" />
+        </a>
+        <LangSwitch lang={lang} path={path} />
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label={t.theme} title={t.themeTitle}>
+          <Icon name="moon" class="icon-moon" /><Icon name="sun" class="icon-sun" />
+        </button>
+      </div>
+
+      <button class="nav-mobile-toggle" id="nav-mobile-open" aria-label={t.openMenu} aria-expanded="false" aria-controls="mobile-drawer">
+        <Icon name="list" />
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div id="mobile-drawer-overlay" class="mobile-drawer-overlay" aria-hidden="true"></div>
+<div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label={t.navigate} aria-modal="true">
+  <div class="mobile-drawer-header">
+    <p class="mobile-drawer-title">{t.navigate}</p>
+    <button class="mobile-drawer-close" id="nav-mobile-close" aria-label={t.closeMenu}>
+      <Icon name="x-lg" />
+    </button>
+  </div>
+  <ul class="mobile-nav-list">
+    {links.map((l) => <li><a href={l.href} class="mobile-nav-link">{l.label}</a></li>)}
+    <li><a href={resumeHref} class="mobile-nav-link">{t.nav.resume}</a></li>
+  </ul>
+  <div class="mobile-drawer-divider"></div>
+  <div class="mobile-drawer-socials">
+    <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="LinkedIn">
+      <Icon name="linkedin" />
+    </a>
+    <LangSwitch lang={lang} path={path} variant="drawer" />
+    <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label={t.theme} title={t.themeTitle}>
+      <Icon name="moon" class="icon-moon" /><Icon name="sun" class="icon-sun" />
+    </button>
+  </div>
+</div>
