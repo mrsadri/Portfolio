@@ -1,0 +1,21 @@
+---
+// Shows the email address as text with a copy button.
+// mailto: links do nothing for visitors without a desktop mail app (most webmail users),
+// so the address must always be visible and copyable.
+import Icon from './Icon.astro';
+import { EMAIL } from '../site';
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang; class?: string; showAddress?: boolean }
+const { lang, class: className = '', showAddress = true } = Astro.props;
+const t = ui[lang];
+---
+<span class={`copy-email ${className}`}>
+  {showAddress && <span class="copy-email-address">{EMAIL}</span>}
+  <button type="button" class="copy-email-btn" data-copy={EMAIL} data-copied-label={t.copied} {...(showAddress ? { 'aria-label': t.copyEmail, title: t.copyEmail } : {})}>
+    <Icon name="copy" class="copy-email-icon" />
+    <Icon name="check2" class="copy-email-done" />
+    {!showAddress && <span class="copy-email-label">{t.copyEmail}</span>}
+  </button>
+  <span class="copy-email-status sr-only" role="status" aria-live="polite"></span>
+</span>

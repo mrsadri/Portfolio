@@ -26,6 +26,8 @@ export interface CaseStudy {
   /** German 60-second summary (only for case studies that have a German page) */
   summaryDe?: CaseStudy['summary'];
   heroImage?: { src: string; alt: string; altDe?: string; width: number; height: number };
+  /** Optional 16:10 crop for the home card; falls back to heroImage */
+  cardImage?: { src: string; width: number; height: number };
   /** Shown while no hero image exists (dev only) */
   heroTodo?: string;
   next: string; // slug of the next case study
@@ -69,7 +71,8 @@ export const caseStudies: CaseStudy[] = [
       ],
       jump: { research: '#digging', solution: '#solution', impact: '#impact' },
     },
-    heroImage: { src: 'images/divar-new-interface.png', alt: 'The secure call screen: buyers see a Divar proxy number instead of the seller’s real number', width: 726, height: 774 },
+    heroImage: { src: 'images/divar-secure-call-hero.png', alt: 'The secure call screen: buyers see a Divar proxy number instead of the seller’s real number', width: 860, height: 900 },
+    cardImage: { src: 'images/divar-secure-call-card.png', width: 1376, height: 860 },
     de: { tag: 'Trust & Safety', title: 'Wie die Belästigungsmeldungen um 60 % sanken', cardStat: 'Eine Funktion, die 1,2 Mio. Nutzer pro Woche verwenden', companyDetail: 'Kleinanzeigen-Marktplatz', thumbValue: '▼60 %', thumbLabel: 'Belästigungsmeldungen' },
     next: 'setare-yek',
     midpointBefore: 'solution',
@@ -165,13 +168,13 @@ export const caseStudies: CaseStudy[] = [
     readTime: '3 min read',
     heroImage: { src: 'images/setare-aval-interview-session.avif', alt: 'Setare Aval customer engagement interview session', width: 955, height: 1024 },
     summary: {
-      problem: 'Growth had plateaued because the funnel leaked after the first purchase. Activation treated every user the same, and referrals gave nothing back, so people churned after their first benefit.',
+      problem: 'Growth had plateaued because the funnel leaked after the first purchase. Activation treated every user the same, and referral loops went unrewarded, so users churned after their first benefit.',
       role: 'End-to-end product designer, bridging product, marketing, customer success and engineering. Feb 2021 – Jan 2022.',
       insight: 'Users wanted tangible milestones, and high-intent cohorts responded to educational nudges more than to promotions.',
       decision: 'Lifecycle messaging by intent (explorers, earners, loyalists), a gamified referral journey with tiered rewards, and a growth guild with a 2-week experiment cadence.',
       results: [
         { value: '2×', label: 'retained revenue', how: 'Within 6 months of staged rollout' },
-        { value: '+60K', label: 'daily active users', how: 'Referral programme participants who became daily actives' },
+        { value: '+60K', label: 'daily active users', how: 'Referral program participants who became daily actives' },
       ],
       jump: { research: '#insights', solution: '#solution', impact: '#solution' },
     },
