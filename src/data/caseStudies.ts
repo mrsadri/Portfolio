@@ -59,7 +59,7 @@ export const caseStudies: CaseStudy[] = [
     summary: {
       problem:
         "Harassment reports flooded customer care in Divar's clothing category. Sellers deleted listings or left, and the calls continued because their numbers were already exposed.",
-      role: 'Senior UX Designer, the only designer on the project, with a product manager and the dev team. May–June 2023.',
+      role: 'UX Designer, the only designer on the project, with a product manager and the dev team. May–June 2023.',
       insight:
         'Harassers matched phone numbers to WhatsApp profiles, and experienced sellers were already protecting themselves by hiding their numbers.',
       decision:
@@ -124,7 +124,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Morph: Building the Most-Adopted RTL Design System on Figma Community',
     company: 'Setare Aval',
     companyDetail: 'Open source · CC BY 4.0',
-    cardStat: '8,700+ designers have copied Morph from Figma Community, still growing four years after launch.',
+    cardStat: '9,000+ designers have copied Morph from Figma Community, still growing four years after launch.',
     chips: ['design system', 'RTL', 'open source', 'leadership'],
     readTime: '7 min read',
     recap: {
@@ -132,26 +132,26 @@ export const caseStudies: CaseStudy[] = [
       bullets: [
         'Co-led with the UX manager and managed 3 new hires personally, interviewing 40+ candidates.',
         "Built HSL-based theming before Figma had variables; the system mapped onto Figma's later abstractions cleanly.",
-        '8,700+ designers globally have copied Morph; still growing four years after launch under CC BY 4.0.',
+        '9,000+ designers globally have copied Morph; still growing four years after launch under CC BY 4.0.',
       ],
     },
     summary: {
       problem:
         'In 2019 the team worked in Adobe XD with painful handoff and no shared design language, and there was no serious Persian/RTL design system to start from.',
-      role: 'Design System Lead, co-led with UX manager Hossein Mahmoudvand. I ran the architecture and hired and onboarded 3 junior designers.',
+      role: 'Design System Lead, co-led with UX manager Hossein Mahmoudvand. I ran the architecture and hired and onboarded 4 junior designers.',
       insight:
         'RTL had to be the primary mode, not a mirrored afterthought, and colours defined in HSL could theme the whole system before Figma had variables.',
       decision:
         'HSL over RGB, cutting the Jalali calendar and clock from v1 to ship on time, and arguing for an open CC BY 4.0 licence so anyone could use it.',
       results: [
-        { value: '8.7K+', label: 'designers using Morph', how: 'Copies on Figma Community, still growing' },
-        { value: '677', label: 'hearts on Figma Community', how: 'Public file, plus 22 comments' },
+        { value: '9K+', label: 'designers using Morph', how: 'Copies on Figma Community, still growing' },
+        { value: '692', label: 'hearts on Figma Community', how: 'Public file, plus 22 comments' },
         { value: '4,000+', label: 'icons shipped', how: 'Plus 864 buttons, 1,488 text fields, 240 modals' },
       ],
       jump: { research: '#origin', solution: '#decisions', impact: '#results' },
     },
     heroImage: { src: 'images/morph-hero.png', alt: 'Morph Design System cover from Figma Community: version 2.0, auto layout, multi-variational components', altDe: 'Titelbild des Morph-Designsystems aus der Figma Community: Version 2.0, Auto Layout, Komponenten mit vielen Varianten', width: 1440, height: 960 },
-    de: { tag: 'Designsysteme & Führung', title: 'Morph: das meistgenutzte RTL-Designsystem in der Figma Community', cardStat: 'Mehr als 8.700 Designer haben Morph aus der Figma Community übernommen.', companyDetail: 'Open Source · CC BY 4.0', thumbValue: '8.700+', thumbLabel: 'Designer nutzen Morph' },
+    de: { tag: 'Designsysteme & Führung', title: 'Morph: das meistgenutzte RTL-Designsystem in der Figma Community', cardStat: 'Mehr als 9.000 Designer haben Morph aus der Figma Community übernommen.', companyDetail: 'Open Source · CC BY 4.0', thumbValue: '9.000+', thumbLabel: 'Designer nutzen Morph' },
     next: 'divar',
     midpointBefore: 'decisions',
   },

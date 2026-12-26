@@ -27,7 +27,7 @@ export const resume = {
   availability: 'Relocating to Germany · also open to Austria, the EU and the UK · 4 weeks notice',
   permit: 'Work permit via the EU Blue Card (degree recognised as equivalent in anabin; needs a job offer, no sponsorship fees for the employer)',
   summary:
-    'Senior Product Designer with **7+ years** building trust, safety, and conversion experiences for digital products at regional consumer scale (**50M+ users**). I work end-to-end across research, design, and usability testing, and validate decisions with my own **SQL and behavioural analysis**. Domain depth across fintech, marketplaces, classifieds, and insurance. Co-led an open-source design system (Morph) adopted by **8.7K+ designers globally**.',
+    'Senior Product Designer with **7+ years** building trust, safety, and conversion experiences for digital products at regional consumer scale (**50M+ users**). I work end-to-end across research, design, and usability testing, and validate decisions with my own **SQL and behavioural analysis**. Domain depth across fintech, marketplaces, classifieds, and insurance. Co-led an open-source design system (Morph) adopted by **9K+ designers globally**.',
 
   experience: [
     {
@@ -79,13 +79,13 @@ export const resume = {
       highlights: [
         { theme: 'Market Share', text: 'Solo designer on the bill payment redesign; grew payment share **from 6% to 47%** of internal payment volume in 4.5 months across 3 design iterations and 2 weeks of solo usability testing. Reframed bill payment from a transaction to an inventory system after mapping 6 distinct user frustrations.', link: { label: 'case study', href: SITE + 'case-studies/setare-yek-bill-payment.html' } },
         { theme: 'Growth Features', text: 'Self-proposed two growth features outside the PM brief: family package visibility and gift-payment auto-referral. Auto-referral acquired **~20,000 new active users** in the first 2 months (~1 in 3 referral conversion).' },
-        { theme: 'Design System', text: 'Co-led Morph Design System: RTL-first, HSL-based theming (before Figma had variables), accessibility-tested on every component. Open-sourced under CC BY 4.0; **8.7K+ designers** have adopted it on Figma Community, still growing four years after launch. Hired and onboarded 3 junior designers from 40+ candidates.', link: { label: 'case study', href: SITE + 'case-studies/morph-design-system.html' } },
+        { theme: 'Design System', text: 'Co-led Morph Design System: RTL-first, HSL-based theming (before Figma had variables), accessibility-tested on every component. Open-sourced under CC BY 4.0; **9K+ designers** have adopted it on Figma Community, still growing four years after launch. Hired and onboarded 4 junior designers from 40+ candidates.', link: { label: 'case study', href: SITE + 'case-studies/morph-design-system.html' } },
       ],
     },
   ] as Job[],
 
   teaching: [
-    { org: 'MarziUXD', role: 'Product Design Mentor', type: 'Remote (Barcelona)', period: 'Dec 2024 – Present', text: 'Mentored 90+ designers on UI fundamentals, Figma workflows, and defending design decisions in stakeholder reviews.' },
+    { org: 'MarziUXD', role: 'Product Design Mentor', type: 'Remote (Barcelona)', period: 'Dec 2024 – Jun 2026', text: 'Mentored 90+ designers on UI fundamentals, Figma workflows, and defending design decisions in stakeholder reviews.' },
     { org: 'Rahnema College', role: 'Design Mentor / Course Instructor', type: 'Seasonal', period: '2022 – Present', text: 'Twice awarded Top Course Instructor for bridging theory and industry practice; mentored 200+ designers using gamified pedagogy.' },
   ],
 
@@ -100,7 +100,7 @@ export const resume = {
 
   recognition: [
     { theme: 'Harassment Reduction', text: '60% fewer harassment reports; Secure Call System used by 1.2M users every week.' },
-    { theme: 'Morph Design System', text: '8.7K+ adoptions on Figma Community, 677 hearts; adopted unofficially by other regional companies including Blu Bank.' },
+    { theme: 'Morph Design System', text: '9K+ adoptions on Figma Community, 692 hearts; adopted unofficially by other regional companies including Blu Bank.' },
     { theme: 'Bill Payment Growth', text: '6% → 47% of internal payment volume; verifiable through PM Ali YaseriPour reference.' },
     { theme: 'Rahnema College', text: 'Twice awarded Top Course Instructor.' },
   ],
@@ -134,7 +134,7 @@ export const resumeDe: typeof resume = {
   availability: 'Umzug nach Deutschland geplant · auch offen für Österreich, die übrige EU und Großbritannien · Kündigungsfrist 4 Wochen',
   permit: 'Arbeitserlaubnis über die Blaue Karte EU (Abschluss laut anabin gleichwertig; Voraussetzung ist ein Jobangebot, keine Gebühren für Arbeitgeber)',
   summary:
-    'Senior Product Designer mit **über 7 Jahren** Erfahrung in Trust & Safety und Conversion für digitale Produkte mit großer Reichweite (**über 50 Mio. Nutzer**). Ich arbeite durchgängig von der Nutzerforschung über das Design bis zum Usability-Test und überprüfe Entscheidungen mit eigenen **SQL- und Verhaltensanalysen**. Branchen: Fintech, Marktplätze, Kleinanzeigen und Versicherungen. Mitverantwortlich für das Open-Source-Designsystem Morph, das **mehr als 8.700 Designer** nutzen.',
+    'Senior Product Designer mit **über 7 Jahren** Erfahrung in Trust & Safety und Conversion für digitale Produkte mit großer Reichweite (**über 50 Mio. Nutzer**). Ich arbeite durchgängig von der Nutzerforschung über das Design bis zum Usability-Test und überprüfe Entscheidungen mit eigenen **SQL- und Verhaltensanalysen**. Branchen: Fintech, Marktplätze, Kleinanzeigen und Versicherungen. Mitverantwortlich für das Open-Source-Designsystem Morph, das **mehr als 9.000 Designer** nutzen.',
   experience: [
     {
       company: 'BimeBazar',
@@ -185,12 +185,12 @@ export const resumeDe: typeof resume = {
       highlights: [
         { theme: 'Marktanteil', text: 'Alleiniger Designer beim Redesign der Rechnungszahlung: Anteil am internen Zahlungsvolumen in 4,5 Monaten **von 6 % auf 47 %** gesteigert, mit 3 Iterationen und 2 Wochen eigenen Usability-Tests. Nach der Analyse von 6 Nutzerproblemen wurde die Zahlung als Verwaltung gespeicherter Rechnungen neu gedacht.', link: { label: 'Fallstudie', href: resume.experience[3].highlights[0].link!.href } },
         { theme: 'Wachstumsfunktionen', text: 'Zwei Wachstumsfunktionen über das Briefing hinaus selbst vorgeschlagen: Übersicht über Familientarife und automatische Empfehlung bei Geschenkzahlungen. Letztere brachte in 2 Monaten **rund 20.000 neue aktive Nutzer** (etwa jede dritte Empfehlung konvertierte).' },
-        { theme: 'Designsystem', text: 'Designsystem Morph mitverantwortet: RTL-first, Farbthemen auf HSL-Basis (vor Figma-Variablen), jede Komponente auf Barrierefreiheit getestet. Open Source unter CC BY 4.0; **mehr als 8.700 Designer** nutzen es in der Figma Community. 3 Junior-Designer aus über 40 Bewerbungen eingestellt und eingearbeitet.', link: { label: 'Fallstudie', href: resume.experience[3].highlights[2].link!.href } },
+        { theme: 'Designsystem', text: 'Designsystem Morph mitverantwortet: RTL-first, Farbthemen auf HSL-Basis (vor Figma-Variablen), jede Komponente auf Barrierefreiheit getestet. Open Source unter CC BY 4.0; **mehr als 9.000 Designer** nutzen es in der Figma Community. 4 Junior-Designer aus über 40 Bewerbungen eingestellt und eingearbeitet.', link: { label: 'Fallstudie', href: resume.experience[3].highlights[2].link!.href } },
       ],
     },
   ],
   teaching: [
-    { org: 'MarziUXD', role: 'Mentor für Produktdesign', type: 'Remote (Barcelona)', period: 'Dez. 2024 – heute', text: 'Über 90 Designer begleitet: UI-Grundlagen, Figma-Workflows und das Vertreten von Designentscheidungen gegenüber Stakeholdern.' },
+    { org: 'MarziUXD', role: 'Mentor für Produktdesign', type: 'Remote (Barcelona)', period: 'Dez. 2024 – Juni 2026', text: 'Über 90 Designer begleitet: UI-Grundlagen, Figma-Workflows und das Vertreten von Designentscheidungen gegenüber Stakeholdern.' },
     { org: 'Rahnema College', role: 'Design-Mentor / Kursleiter', type: 'saisonal', period: '2022 – heute', text: 'Zweimal als bester Kursleiter ausgezeichnet, weil ich Theorie und Praxis verbinde; über 200 Designer mit spielerischen Lehrmethoden begleitet.' },
   ],
   skills: [
@@ -203,7 +203,7 @@ export const resumeDe: typeof resume = {
   ],
   recognition: [
     { theme: 'Weniger Belästigung', text: '60 % weniger Belästigungsmeldungen; das Secure-Call-System nutzen jede Woche 1,2 Mio. Menschen.' },
-    { theme: 'Designsystem Morph', text: 'Mehr als 8.700 Übernahmen in der Figma Community, 677 Likes; inoffiziell auch von Unternehmen der Region genutzt, darunter Blu Bank.' },
+    { theme: 'Designsystem Morph', text: 'Mehr als 9.000 Übernahmen in der Figma Community, 692 Likes; inoffiziell auch von Unternehmen der Region genutzt, darunter Blu Bank.' },
     { theme: 'Wachstum Rechnungszahlung', text: '6 % → 47 % des internen Zahlungsvolumens; bestätigt durch Referenz von PM Ali YaseriPour.' },
     { theme: 'Rahnema College', text: 'Zweimal als bester Kursleiter ausgezeichnet.' },
   ],

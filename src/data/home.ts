@@ -6,11 +6,11 @@ export const home = {
     title: 'Masih Sadri | Senior Product Designer',
     ogTitle: 'Masih Sadri | Product Designer Portfolio',
     description:
-      'Senior Product Designer specialising in trust, safety, and conversion. End-to-end research, design, and SQL validation. Open-sourced design system used by 8.7K+ designers.',
+      'Senior Product Designer specialising in trust, safety, and conversion. End-to-end research, design, and SQL validation. Open-sourced design system used by 9K+ designers.',
     eyebrow: 'Hello, I am',
     role: 'Senior Product Designer',
     subtitle:
-      'Specialising in trust, safety, and conversion. End-to-end research, design, and SQL validation. Open-sourced design system used by 8.7K+ designers.',
+      'Specialising in trust, safety, and conversion. End-to-end research, design, and SQL validation. Open-sourced design system used by 9K+ designers.',
     tags: [
       { label: 'Trust & Safety', slug: 'divar' },
       { label: 'Conversion', slug: 'setare-yek' },
@@ -24,7 +24,7 @@ export const home = {
     readCase: 'Read case study →',
     metrics: [
       { value: '60%', label: 'Fewer harassment reports', desc: "Sole designer at Divar's Trust & Safety; safeguarded 1.2M weekly users." },
-      { value: '8.7K+', label: 'Designers using Morph globally', desc: 'Co-led an open-source RTL design system on Figma Community.' },
+      { value: '9K+', label: 'Designers using Morph globally', desc: 'Co-led an open-source RTL design system on Figma Community.' },
       { value: '6%→47%', label: 'Bill payment share growth', desc: "Redesigned SetareYek's bill payment feature through research and iterative design." },
       { value: '1.8x', label: 'Lift in qualified leads', desc: "Redesigned Persol's sign-up funnel end-to-end, removing friction and boosting lead generation in 3 months." },
     ],
@@ -70,11 +70,11 @@ export const home = {
     title: 'Masih Sadri | Senior Product Designer',
     ogTitle: 'Masih Sadri | Portfolio – Senior Product Designer',
     description:
-      'Senior Product Designer mit Schwerpunkt Trust & Safety und Conversion: Nutzerforschung, Design und Validierung mit SQL. Mein Open-Source-Designsystem nutzen mehr als 8.700 Designerinnen und Designer.',
+      'Senior Product Designer mit Schwerpunkt Trust & Safety und Conversion: Nutzerforschung, Design und Validierung mit SQL. Mein Open-Source-Designsystem nutzen mehr als 9.000 Designerinnen und Designer.',
     eyebrow: 'Hallo, ich bin',
     role: 'Senior Product Designer',
     subtitle:
-      'Schwerpunkt Trust & Safety und Conversion. Von der Nutzerforschung über das Design bis zur Validierung mit SQL. Mein Open-Source-Designsystem nutzen mehr als 8.700 Designerinnen und Designer.',
+      'Schwerpunkt Trust & Safety und Conversion. Von der Nutzerforschung über das Design bis zur Validierung mit SQL. Mein Open-Source-Designsystem nutzen mehr als 9.000 Designerinnen und Designer.',
     tags: [
       { label: 'Trust & Safety', slug: 'divar' },
       { label: 'Conversion', slug: 'setare-yek' },
@@ -88,7 +88,7 @@ export const home = {
     readCase: 'Zur Fallstudie (EN) →',
     metrics: [
       { value: '60 %', label: 'weniger Belästigungsmeldungen', desc: 'Einziger Designer im Trust-&-Safety-Projekt bei Divar; das System schützt jede Woche 1,2 Mio. Nutzer.' },
-      { value: '8.700+', label: 'Designer nutzen Morph', desc: 'Mitverantwortlich für ein Open-Source-RTL-Designsystem in der Figma Community.' },
+      { value: '9.000+', label: 'Designer nutzen Morph', desc: 'Mitverantwortlich für ein Open-Source-RTL-Designsystem in der Figma Community.' },
       { value: '6 % → 47 %', label: 'Anteil der Rechnungszahlungen', desc: 'Rechnungszahlung in der SetareYek-App neu gestaltet, mit Nutzerforschung und Iterationen.' },
       { value: '1,8x', label: 'mehr qualifizierte Leads', desc: 'Registrierungs-Funnel bei Persol neu gestaltet; mehr Leads innerhalb von 3 Monaten.' },
     ],
