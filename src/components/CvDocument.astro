@@ -59,7 +59,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
         <span><a href={`mailto:${r.email}`}>{r.email}</a></span><span><a href={r.linkedin.href}>{r.linkedin.label}</a></span><span><a href={r.portfolio.href}>{r.portfolio.label}</a></span>
       </p>
       <p class="contact">
-        <span>{r.phone.label} ({r.phone.note})</span><span>{L.telegram}: <a href={r.telegram.href}>{r.telegram.label}</a></span><span>{r.location}</span>
+        <span>{r.phone.label} ({r.phone.note})</span><span>{L.telegram}: <a href={r.telegram.href}>{r.telegram.label}</a></span>
       </p>
       <p class="avail">{r.availability} | <em>{r.permit}</em></p>
     </header>

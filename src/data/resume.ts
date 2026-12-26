@@ -24,7 +24,6 @@ export const resume = {
   figma: { label: 'Figma Community', href: 'https://www.figma.com/@msadri' },
   phone: { label: '+98 912 565 4675', href: 'tel:+989125654675', note: 'WhatsApp' },
   telegram: { label: '@masihsadri', href: 'https://t.me/masihsadri' },
-  location: 'Yerevan, Armenia',
   availability: 'Relocating to Germany · also open to Austria, the EU and the UK · 4 weeks notice',
   permit: 'Work permit via the EU Blue Card (degree recognised as equivalent in anabin; needs a job offer, no sponsorship fees for the employer)',
   summary:
@@ -131,7 +130,6 @@ export function md(text: string): string {
 export const resumeDe: typeof resume = {
   ...resume,
   title: 'Senior Product Designer',
-  location: 'Jerewan, Armenien',
   phone: { ...resume.phone, note: 'WhatsApp' },
   availability: 'Umzug nach Deutschland geplant · auch offen für Österreich, die übrige EU und Großbritannien · Kündigungsfrist 4 Wochen',
   permit: 'Arbeitserlaubnis über die Blaue Karte EU (Abschluss laut anabin gleichwertig; Voraussetzung ist ein Jobangebot, keine Gebühren für Arbeitgeber)',
