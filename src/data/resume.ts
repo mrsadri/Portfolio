@@ -38,8 +38,9 @@ export const resume = {
       type: 'Remote, full-time',
       period: 'Aug 2025 – Present',
       highlights: [
-        { theme: 'Retention Analysis', text: 'Conducted SQL cohort analysis on the renewal pipeline; identified a **6-percentage-point gap (34% vs 28%)** caused by discontinuing physical insurance letters. Presented findings to leadership; the cost-cutting decision was reversed despite the $0.50–$1/customer mailing cost, given the $4/customer re-engagement spend it offset.' },
-        { theme: 'Campaign Design', text: 'Designed a gamified Wheel of Fortune campaign end-to-end (strategic brief → final-pixel delivery); **28% sales lift** across two run-cycles during peak car-insurance renewal seasons (Q4 2025 + Feb 2026).' },
+        { theme: 'Retention Analysis', text: 'Ran a SQL cohort analysis on renewals: **29% of customers who got a mailed policy renewed, against 25%** of those who did not. Took it to leadership, who reversed a decision to cut the mailing.' },
+        { theme: 'Renewal Calendar', text: 'Designed a mini calendar of upcoming renewals for the partner dashboard, working with the product lead. Renewals rose **12% in relative terms**, measured by the data team.' },
+        { theme: 'Campaign Design', text: 'Designed a gamified Wheel of Fortune campaign end-to-end (strategic brief → final-pixel delivery); **two in three active partners** played it during its 17-day run.' },
         { theme: 'AI-Driven Efficiency', text: 'Architected and shipped a comprehensive digital Brand Book using AI-assisted workflows (Claude, Cursor); deployed as a documented public reference on GitHub.' },
         { theme: 'End-to-End Ownership', text: 'Sole designer across both B2B and B2B2C product lines; runs discovery, stakeholder workshops, contextual inquiry, and design alignment with cross-functional teams.' },
       ],
@@ -144,8 +145,9 @@ export const resumeDe: typeof resume = {
       type: 'Remote, Vollzeit',
       period: 'Aug. 2025 – heute',
       highlights: [
-        { theme: 'Kundenbindung', text: 'SQL-Kohortenanalyse der Vertragsverlängerungen: Das Einstellen gedruckter Versicherungsbriefe kostete **6 Prozentpunkte (34 % vs. 28 %)**. Nach meiner Präsentation nahm die Geschäftsführung die Sparmaßnahme zurück, trotz 0,50–1 $ Versandkosten pro Kunde, da sie 4 $ Reaktivierungskosten pro Kunde verursachte.' },
-        { theme: 'Kampagnendesign', text: 'Eine spielerische Glücksrad-Kampagne durchgängig gestaltet (vom Briefing bis zum finalen Design); **28 % mehr Verkäufe** in zwei Durchläufen während der Hauptsaison für Kfz-Versicherungen (Q4 2025 und Feb. 2026).' },
+        { theme: 'Kundenbindung', text: 'SQL-Kohortenanalyse der Vertragsverlängerungen: **29 % der Kunden mit zugeschickter Police verlängerten, ohne nur 25 %**. Nach meiner Präsentation nahm die Geschäftsführung die Entscheidung zurück, den Versand einzustellen.' },
+        { theme: 'Verlängerungskalender', text: 'Einen kleinen Kalender mit anstehenden Verlängerungen für das Partner-Dashboard gestaltet, gemeinsam mit dem Product Lead. Die Verlängerungen stiegen **relativ um 12 %**, gemessen vom Datenteam.' },
+        { theme: 'Kampagnendesign', text: 'Eine spielerische Glücksrad-Kampagne durchgängig gestaltet (vom Briefing bis zum finalen Design); **zwei von drei aktiven Partnern** spielten in den 17 Tagen mit.' },
         { theme: 'KI-gestützte Effizienz', text: 'Ein umfassendes digitales Brand Book mit KI-gestützten Workflows (Claude, Cursor) aufgebaut und als öffentliche Referenz auf GitHub veröffentlicht.' },
         { theme: 'Durchgängige Verantwortung', text: 'Einziger Designer für die B2B- und B2B2C-Produktlinien: Discovery, Stakeholder-Workshops, Contextual Inquiry und Abstimmung mit funktionsübergreifenden Teams.' },
       ],
