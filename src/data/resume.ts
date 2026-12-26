@@ -60,9 +60,10 @@ export const resume = {
     {
       company: 'Divar',
       context: 'Leading regional classifieds platform · 53M+ annual users',
+      about: 'Joined as UX Designer; Senior UX Designer from June 2023.',
       role: 'Senior UX Designer',
       type: 'Hybrid, full-time',
-      period: 'Apr 2022 – Sep 2024',
+      period: 'Apr 2022 – Nov 2024',
       highlights: [
         { theme: 'Trust & Safety', text: 'Solo designer on the Secure Call System, a proxy-call infrastructure that protects sellers from harassment. Reduced harassment-tagged calls **60% (600 → 240/day)** within 8 weeks; **1.2M weekly users** now rely on it. Validated the hypothesis with SQL and a 1,000-seller behavioural sample.', link: { label: 'case study', href: SITE + 'case-studies/divar-secure-call.html' } },
         { theme: 'Search Experience', text: 'Designed the Nearby Cities search feature from concept to launch in 2 weeks; reduced search bounce rate **25%** with a phased nationwide rollout over 2 months.' },
@@ -166,9 +167,10 @@ export const resumeDe: typeof resume = {
     {
       company: 'Divar',
       context: 'Führende Kleinanzeigen-Plattform der Region · über 53 Mio. Nutzer pro Jahr',
+      about: 'Einstieg als UX Designer; ab Juni 2023 Senior UX Designer.',
       role: 'Senior UX Designer',
       type: 'Hybrid, Vollzeit',
-      period: 'Apr. 2022 – Sep. 2024',
+      period: 'Apr. 2022 – Nov. 2024',
       highlights: [
         { theme: 'Trust & Safety', text: 'Einziger Designer des Secure-Call-Systems, einer Proxy-Anruf-Infrastruktur, die Verkäufer vor Belästigung schützt. Belästigungsanrufe innerhalb von 8 Wochen um **60 % gesenkt (600 → 240 pro Tag)**; **1,2 Mio. Nutzer pro Woche** verlassen sich heute darauf. Hypothese mit SQL und einer Verhaltensstichprobe von 1.000 Verkäufern validiert.', link: { label: 'Fallstudie', href: resume.experience[2].highlights[0].link!.href } },
         { theme: 'Suche', text: 'Die Suchfunktion „Städte in der Nähe“ in 2 Wochen vom Konzept bis zum Launch gestaltet; Absprungrate der Suche um **25 %** gesenkt, landesweiter Rollout in Phasen über 2 Monate.' },
