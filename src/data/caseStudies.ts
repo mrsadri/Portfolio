@@ -250,17 +250,17 @@ export const caseStudies: CaseStudy[] = [
     title: 'Reversing a Cost-Cutting Decision with SQL Cohort Analysis',
     company: 'BimeBazar',
     companyDetail: 'Analyst work, presented to leadership',
-    cardStat: 'A cohort analysis showed that stopping physical insurance letters cost 6 points of renewal (34% vs 28%). Leadership reversed the decision.',
+    cardStat: '29% of customers who got a mailed policy renewed, against 25% of those who did not. Leadership reversed the decision to cut the mailing.',
     chips: ['SQL', 'retention', 'NDA'],
     recap: {
-      headline: 'How a cohort analysis showed that cutting physical letters cost 6 points of renewal',
+      headline: 'How a cohort analysis linked mailed policies to more renewals',
       bullets: [
         'Company wanted to reduce costs by motivating users to skip physical receipts.',
-        'My SQL cohort analysis found a 6-percentage-point renewal gap (34% vs 28%) for customers who stopped receiving them.',
+        'My SQL cohort analysis found that 29% of customers who got a mailed policy renewed, against 25% of those who did not.',
         'I presented the findings to leadership, who reversed the decision.',
       ],
     },
-    de: { tag: 'SQL-Kohortenanalyse', title: 'Eine Sparmaßnahme mit SQL-Kohortenanalyse rückgängig gemacht', cardStat: 'Ohne gedruckte Versicherungsbriefe sank die Verlängerungsquote um 6 Prozentpunkte (34 % vs. 28 %). Die Geschäftsführung nahm die Entscheidung zurück.', companyDetail: 'Analyse, der Geschäftsführung präsentiert' },
+    de: { tag: 'SQL-Kohortenanalyse', title: 'Eine Sparmaßnahme mit SQL-Kohortenanalyse rückgängig gemacht', cardStat: '29 % der Kunden mit zugeschickter Police verlängerten, ohne nur 25 %. Die Geschäftsführung nahm die Entscheidung zurück, den Versand einzustellen.', companyDetail: 'Analyse, der Geschäftsführung präsentiert' },
     next: 'divar',
   },
 ];
