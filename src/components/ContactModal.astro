@@ -1,9 +1,9 @@
 ---
 // "Get in touch" dialog. Booking a call first, then email (with a copyable address,
-// since mailto: does nothing without a desktop mail app). EU recruiters rarely use Telegram.
+// since mailto: does nothing without a desktop mail app).
 import Icon from './Icon.astro';
 import CopyEmail from './CopyEmail.astro';
-import { url, EMAIL, LINKEDIN, TELEGRAM, INTRO_CALL_URL } from '../site';
+import { url, EMAIL, LINKEDIN, INTRO_CALL_URL } from '../site';
 import { ui, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -22,7 +22,6 @@ const t = ui[lang];
     <p class="cm-alt-row">
       {t.modalAlt}:
       <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-      <a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a> ·
       <a href={url(lang === 'de' ? 'de/contact.html' : 'contact.html')}>{lang === 'de' ? 'Kontaktseite' : 'Contact page'}</a>
     </p>
   </div>

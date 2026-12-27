@@ -355,3 +355,9 @@ h3.skill-category-title {
   margin-top: 10px;
   font-size: 0.875rem;
 }
+
+/* Phones: long labels sit in the text instead of forcing a wide column */
+@media (max-width: 639px) {
+  .exp-highlight { display: block; position: relative; padding-left: 20px; }
+  .exp-highlight::before { position: absolute; left: 0; }
+}

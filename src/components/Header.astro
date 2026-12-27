@@ -46,7 +46,8 @@ const resumeHref = p('resume.html', 'de/resume.html');
 </header>
 
 <div id="mobile-drawer-overlay" class="mobile-drawer-overlay" aria-hidden="true"></div>
-<div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label={t.navigate} aria-modal="true">
+<!-- inert while closed: no Tab stops, not read aloud (src/scripts/navigation.js) -->
+<div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label={t.navigate} aria-modal="true" inert>
   <div class="mobile-drawer-header">
     <p class="mobile-drawer-title">{t.navigate}</p>
     <button class="mobile-drawer-close" id="nav-mobile-close" aria-label={t.closeMenu}>

@@ -1,0 +1,62 @@
+---
+import ShortCase from '../../components/ShortCase.astro';
+---
+<ShortCase
+  slug="crm"
+  description="Case study: how I moved from designer to product manager of a partner CRM, from evidence and business rules to a dashboard built around launch."
+  meta={[
+    { label: 'Company', value: 'BimeBazar, Shoraka partner portal' },
+    { label: 'Role', value: 'Product manager and design lead' },
+    { label: 'Status', value: 'Launched December 2026' },
+  ]}
+  sections={[
+    { id: 'evidence', label: 'Starting from complaints' },
+    { id: 'rules', label: 'Rules before screens' },
+    { id: 'scope', label: 'What I left out' },
+    { id: 'measuring', label: 'What I am measuring' },
+  ]}
+>
+  <div id="evidence" class="cs-section">
+    <h2 class="cs-section-title">Starting from complaints</h2>
+    <p class="cs-section-summary">Insurance partners had no place to see a customer. Each customer's details were scattered across orders, and every question began with a tracking code.</p>
+    <p class="cs-section-summary">I sorted about six months of partner reports. Roughly 15% were about customers and their records. The count used keywords, so it is approximate.</p>
+    <div class="cs-key-findings">
+      <div class="cs-key-findings-header">What partners told us</div>
+      <ul class="cs-key-findings-list">
+        <li class="cs-key-findings-item">One had made 35 sales and could see only 5 of them.</li>
+        <li class="cs-key-findings-item">One asked customers for the same details again at every purchase.</li>
+        <li class="cs-key-findings-item">One kept a separate list of drivers and expiry dates outside the portal, to know whom to call.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="rules" class="cs-section">
+    <h2 class="cs-section-title">Rules before screens</h2>
+    <p class="cs-section-summary">The root cause was not a missing page. The product had no idea of “a customer”, only orders. So before I designed anything, I wrote down how a customer should work: who owns the record, what can change, and what a partner sees when data is missing.</p>
+    <p class="cs-section-summary">One example: if a commission is not known yet, the page says “still calculating”, never “zero”. To a partner, zero means they were not paid.</p>
+    <p class="cs-section-summary">Design, engineering and QA all worked from the same document.</p>
+  </div>
+
+  <div id="scope" class="cs-section">
+    <h2 class="cs-section-title">What I left out</h2>
+    <p class="cs-section-summary">No partner should open the new page and find it empty. So the first phase was data only: building a record for each customer from past orders.</p>
+    <ul class="cs-bullets">
+      <li class="cs-bullet"><strong>First release:</strong> customer list, search, profile, policies and notes.</li>
+      <li class="cs-bullet"><strong>Later:</strong> a new instalments view, customer documents and work lists.</li>
+      <li class="cs-bullet"><strong>Left out for now:</strong> bulk messages to customers, because of the risk of spam and leaked data.</li>
+    </ul>
+  </div>
+
+  <div id="measuring" class="cs-section">
+    <h2 class="cs-section-title">Launched December 2026. What I am measuring</h2>
+    <p class="cs-section-summary">It is too early for results, so I claim none. I built the dashboard around the launch, with a baseline from before it, and wrote down five expectations:</p>
+    <ol class="cs-numbered-list cs-steps">
+      <li>More policies are renewed with the same partner.</li>
+      <li>Renewals happen earlier, not on the last day.</li>
+      <li>Fewer customers are left without a renewal.</li>
+      <li>A larger share of long-standing customers stays active.</li>
+      <li>Partners write more notes about their customers.</li>
+    </ol>
+    <p class="cs-section-summary u-mt24">The first renewal numbers are due in late January 2027. I will add them here, whichever way they go.</p>
+  </div>
+</ShortCase>

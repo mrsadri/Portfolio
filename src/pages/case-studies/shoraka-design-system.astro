@@ -1,0 +1,77 @@
+---
+import ShortCase from '../../components/ShortCase.astro';
+---
+<ShortCase
+  slug="sds"
+  description="Case study: a token-driven design system for a B2B insurance portal, and the AI agent I wrote that compares the Figma file and drafts each release note."
+  meta={[
+    { label: 'Company', value: 'BimeBazar, Shoraka partner portal' },
+    { label: 'Role', value: 'Design system owner, author of the agent' },
+    { label: 'Tools', value: 'Figma Variables, Figma MCP, Claude' },
+  ]}
+  sections={[
+    { id: 'problem', label: 'The problem' },
+    { id: 'tokens', label: 'Tokens and themes' },
+    { id: 'agent', label: 'How the agent works' },
+    { id: 'note', label: 'A release note' },
+    { id: 'limits', label: 'What it cannot do' },
+  ]}
+>
+  <div id="problem" class="cs-section">
+    <h2 class="cs-section-title">The problem</h2>
+    <p class="cs-section-summary">Shoraka is the portal insurance partners use to sell. When its design system changed, we wrote a note above each component. To stay up to date, front-end developers had to go through all of those notes, one by one.</p>
+    <p class="cs-section-summary">That took a lot of time, and changes were still missed. Design and code drifted apart. Once we deprecated a component, and the front-end team did not notice, because they were only checking the change notes.</p>
+    <p class="cs-section-summary">Figma keeps a list of versions, but it does not tell a plugin what changed between them. So I needed something that could look at the whole file.</p>
+  </div>
+
+  <div id="tokens" class="cs-section">
+    <h2 class="cs-section-title">Tokens and themes</h2>
+    <p class="cs-section-summary">The system is built on Figma Variables, in layers. Components use names that describe a purpose, not raw colours or sizes.</p>
+    <ul class="cs-bullets">
+      <li class="cs-bullet"><strong>373 variables in 6 collections</strong> (September 2026 export): colour, size, responsive and typography, with primitives kept separate.</li>
+      <li class="cs-bullet"><strong>Light and dark</strong> themes across desktop, tablet and mobile, from the same components.</li>
+      <li class="cs-bullet"><strong>Exports for code</strong> as CSS variables and standard design-token files.</li>
+    </ul>
+  </div>
+
+  <div id="agent" class="cs-section">
+    <h2 class="cs-section-title">How the agent works</h2>
+    <p class="cs-section-summary">I wrote a Claude agent that makes its own history. It stores a snapshot of the file and compares the live file with it before each release.</p>
+    <ol class="cs-numbered-list cs-steps">
+      <li><strong>Compare.</strong> It matches items by their permanent Figma ID, so a renamed component is not mistaken for a deleted one.</li>
+      <li><strong>Classify.</strong> It sorts changes into added, changed and removed, flags breaking ones, and suggests a major, minor or patch release.</li>
+      <li><strong>Ask.</strong> When the comparison shows that something changed but not why, it asks me. It does not guess.</li>
+      <li><strong>Draft.</strong> It writes a title and a note ready to paste into Figma.</li>
+      <li><strong>Wait.</strong> The snapshot moves forward only after I confirm the version is saved, so a preview never swallows later edits.</li>
+    </ol>
+    <p class="cs-section-summary u-mt24">I tested it by running it twice on an unchanged file: 793 components, zero false differences.</p>
+  </div>
+
+  <div id="note" class="cs-section">
+    <h2 class="cs-section-title">A release note</h2>
+    <p class="cs-section-summary">This is the format, shortened and reconstructed from a real release in which one filter component was split.</p>
+    <pre class="cs-release-note" tabindex="0" aria-label="Example release note"><code>major · FTT restructure
+
+Changed
+- BREAKING: "RTL - Filter Tag Toggle and Selective"
+  renamed to "RTL - Filter Tag Toggle". Instances using
+  the old name must be relinked.
+
+Removed
+- BREAKING: multi-select behaviour removed from
+  "RTL - Filter Tag Toggle". Use "Dropdown" instead.
+
+Added
+- "Dropdown": now hosts the multi-select list, with
+  checkboxes, results and clear-all actions.</code></pre>
+  </div>
+
+  <div id="limits" class="cs-section">
+    <h2 class="cs-section-title">What it cannot do</h2>
+    <ul class="cs-bullets">
+      <li class="cs-bullet">It knows nothing from before its first snapshot.</li>
+      <li class="cs-bullet">It cannot say who made an edit, only who ran the comparison. The note never credits a person for a change.</li>
+      <li class="cs-bullet">I have not measured the time it saves, so I make no claim about it.</li>
+    </ul>
+  </div>
+</ShortCase>

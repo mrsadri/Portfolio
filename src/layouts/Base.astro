@@ -6,14 +6,14 @@ import '../styles/variables.css';
 import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/components.css';
-import '../styles/animations.css';
 import '../styles/utilities.css';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactModal from '../components/ContactModal.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
-import { absUrl, url, CLARITY_ID } from '../site';
+import { absUrl, url } from '../site';
+import { metaFor } from '../seo';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import { ui, alternateFor, type Lang } from '../i18n';
@@ -27,25 +27,27 @@ interface Props {
   ogType?: 'website' | 'article' | 'profile';
   ogTitle?: string;
   noindex?: boolean;
+  /** Never load Clarity here, and show no consent bar (locked case study) */
+  noAnalytics?: boolean;
   /** Extra class on <body>, e.g. 'page-home' */
   bodyClass?: string;
 }
 
-const { title, description, path, lang = 'en', ogType = 'website', ogTitle, noindex = false, bodyClass = '' } = Astro.props;
+const { title, description, path, lang = 'en', ogType = 'website', ogTitle, noindex = false, noAnalytics = false, bodyClass = '' } = Astro.props;
 const t = ui[lang];
 const canonical = absUrl(path);
 const alt = alternateFor(path, lang);
 const enPath = lang === 'en' ? path : alt.exists ? alt.href : null;
 const dePath = lang === 'de' ? path : alt.exists ? alt.href : null;
-const ogImage = absUrl('images/og-image.png');
+const meta = metaFor(path, lang, title, description);
 ---
 <!DOCTYPE html>
 <html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141008" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f1eb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)" />
   <title>{title}</title>
   <meta name="description" content={description} />
   {noindex && <meta name="robots" content="noindex" />}
@@ -67,10 +69,10 @@ const ogImage = absUrl('images/og-image.png');
     <>
       <meta property="og:title" content={ogTitle ?? title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={ogImage} />
+      <meta property="og:image" content={meta.image} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="Masih Sadri, Senior Product Designer: trust, safety and conversion" />
+      <meta property="og:image:alt" content={meta.imageAlt} />
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content="Masih Sadri Portfolio" />
       <meta property="og:url" content={canonical} />
@@ -78,9 +80,11 @@ const ogImage = absUrl('images/og-image.png');
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={ogTitle ?? title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image" content={meta.image} />
     </>
   )}
+
+  {meta.jsonLd && !noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', ...meta.jsonLd }).replace(/</g, '\\u003c')} />}
 
   <!-- Theme before first paint: stored choice, else the OS setting -->
   <script is:inline>
@@ -94,24 +98,22 @@ const ogImage = absUrl('images/og-image.png');
       try {
         var c = localStorage.getItem('clarity-consent');
         if (c === 'granted' || c === 'denied') document.documentElement.setAttribute('data-consent', c);
+        // ?notrack=1 keeps Clarity off in this browser; ?notrack=0 turns it back on
+        var n = new URLSearchParams(location.search).get('notrack');
+        if (n === '1') localStorage.setItem('notrack', '1');
+        if (n === '0') localStorage.removeItem('notrack');
+        if (localStorage.getItem('notrack') === '1') document.documentElement.setAttribute('data-notrack', '1');
       } catch (e) {}
     })();
   </script>
 
-  <!-- Microsoft Clarity. Consent is sent from ConsentBanner; without consent Clarity runs without cookies. -->
-  <script is:inline define:vars={{ CLARITY_ID }}>
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", CLARITY_ID);
-  </script>
   <slot name="head" />
 </head>
 <body class={bodyClass} data-lang={lang}>
   <a class="skip-link" href="#main-content">{t.skip}</a>
 
   <Header lang={lang} path={path} />
+  {!noAnalytics && <ConsentBanner lang={lang} />}
 
   <main id="main-content">
     <slot />
@@ -119,14 +121,13 @@ const ogImage = absUrl('images/og-image.png');
 
   <Footer lang={lang} />
   <ContactModal lang={lang} />
-  <ConsentBanner lang={lang} />
   <slot name="after" />
 
   <script>
     import '../scripts/theme.js';
     import '../scripts/navigation.js';
-    import '../scripts/animations.js';
     import '../scripts/track.js';
+    import '../scripts/analytics.js';
     import '../scripts/contact-modal.js';
     import '../scripts/copy-email.js';
   </script>

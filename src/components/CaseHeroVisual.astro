@@ -10,7 +10,7 @@ const { lang = 'en' } = Astro.props;
 const cs = bySlug(Astro.props.slug);
 ---
 {cs.heroImage ? (
-  <figure class="cs-hero-visual fade-in delay-2">
+  <figure class="cs-hero-visual">
     <Img src={cs.heroImage.src} alt={lang === 'de' && cs.heroImage.altDe ? cs.heroImage.altDe : cs.heroImage.alt} width={cs.heroImage.width} height={cs.heroImage.height} loading="eager" sizes="(min-width: 1024px) 440px, 100vw" />
   </figure>
 ) : cs.heroTodo ? (

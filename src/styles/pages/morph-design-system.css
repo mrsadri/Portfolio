@@ -21,7 +21,7 @@
     .decision-card h4, .decision-card .h4 { font-size: 1rem; font-weight: 600; color: var(--color-text-primary); margin: 0 0 6px; }
     .decision-card .decision-tag {
       display: inline-block;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;

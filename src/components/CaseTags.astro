@@ -1,0 +1,14 @@
+---
+// Quiet labels on a case study card: the field first (outlined), then the skills. Not links.
+import { bySlug, tagsDe } from '../data/caseStudies';
+import type { Lang } from '../i18n';
+
+interface Props { slug: string; lang?: Lang }
+const { slug, lang = 'en' } = Astro.props;
+const { domain, skills } = bySlug(slug).tags;
+const label = (tag: string) => (lang === 'de' ? tagsDe[tag] ?? tag : tag);
+---
+<ul class="case-tags" role="list" aria-label={lang === 'de' ? 'Themen' : 'Topics'}>
+  {domain.map((d) => <li class="case-tag case-tag-domain">{label(d)}</li>)}
+  {skills.map((s) => <li class="case-tag">{label(s)}</li>)}
+</ul>

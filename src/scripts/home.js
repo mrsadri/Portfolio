@@ -1,4 +1,4 @@
-// Home page: Quick Recap dialog and testimonial scroller.
+// Home page: Quick Recap dialog.
 const dataEl = document.getElementById('recap-data');
 const dialog = document.getElementById('recap-modal');
 
@@ -28,18 +28,5 @@ if (dataEl && dialog) {
 
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
-  });
-}
-
-// Testimonials: CSS scroll-snap; the buttons scroll by one card.
-const scroller = document.getElementById('testimonial-scroller');
-if (scroller) {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('[data-scroll]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const card = scroller.querySelector('.testimonial-card');
-      const step = card ? card.getBoundingClientRect().width + 24 : scroller.clientWidth;
-      scroller.scrollBy({ left: Number(btn.dataset.scroll) * step, behavior: reduce ? 'auto' : 'smooth' });
-    });
   });
 }

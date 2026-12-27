@@ -6,15 +6,16 @@ export interface Result { value: string; label: string; how: string }
 export interface CaseStudy {
   slug: string;
   href: string; // path inside the site
-  status: 'published' | 'nda';
+  status: 'published' | 'locked'; // locked: password page, no Quick Recap, never a "next" case
   tag: string;
   title: string;
   company: string;
   companyDetail: string;
   cardStat: string;
-  chips: string[];
+  /** Card labels: what field it is in, then what I did. German labels: tagsDe below. */
+  tags: { domain: string[]; skills: string[] };
   readTime?: string;
-  recap: { headline: string; bullets: string[] };
+  recap?: { headline: string; bullets: string[] };
   summary?: {
     problem: string;
     role: string;
@@ -32,11 +33,116 @@ export interface CaseStudy {
   heroTodo?: string;
   next: string; // slug of the next case study
   /** German card text (the case studies themselves are English for now) */
-  de?: { tag: string; title: string; cardStat: string; companyDetail: string; thumbValue?: string; thumbLabel?: string };
+  de?: { tag: string; title: string; cardStat: string; companyDetail: string; company?: string; thumbValue?: string; thumbLabel?: string };
   midpointBefore?: string; // id of the section the midpoint "next case study" card goes before
 }
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'leitner',
+    href: 'case-studies/german-learning-app.html',
+    status: 'published',
+    tag: 'AI and Code',
+    title: 'I Built a German Learning App with AI Agents',
+    company: 'DaF Leitner Box',
+    companyDetail: 'Open-source web app',
+    cardStat: 'A live React app with 3,420 words and 60 stories, in a repository set up so AI agents can work in it safely.',
+    tags: { domain: ['EdTech'], skills: ['Product Builder', 'AI Agents', 'React and Supabase'] },
+    readTime: '3 min read',
+    recap: {
+      headline: 'How I designed and built a live German learning app with AI agents',
+      bullets: [
+        'Live and open source: 3,420 words on spaced repetition and 60 graded stories.',
+        'Agents work inside written rules, a component gallery, and tests on every pull request.',
+        '35 people registered, 23 reviewed at least once, and 4 were active in the last 30 days.',
+      ],
+    },
+    summary: {
+      problem: 'My German class had 3,420 words to learn and no single place to review them.',
+      role: 'Designer, builder and product owner. I built it with Claude, from the database to the interface.',
+      insight: 'AI agents write code quickly. What they need from me is clear limits: what they may change, what to reuse and how their work is checked.',
+      decision: 'I put those limits in the repository: written rules, a gallery of shared components, tests on every pull request, and no release without my explicit approval.',
+      results: [
+        { value: '3,420', label: 'words, plus 60 stories', how: 'Live in the app, on spaced repetition' },
+        { value: '35', label: 'registered learners', how: '23 reviewed at least once, December 2026' },
+        { value: '4', label: 'active in the last 30 days', how: 'Mostly friends, not the target users yet' },
+      ],
+      jump: { research: '#why', solution: '#agents', impact: '#numbers' },
+    },
+    heroImage: { src: 'images/leitner-hero.png', alt: 'The Stories page of DaF Leitner Box, as a visitor sees it without signing in', width: 1600, height: 1000 },
+    de: { tag: 'KI und Code', title: 'Eine Deutsch-Lern-App, gebaut mit KI-Agenten', cardStat: 'Eine laufende React-App mit 3.420 Wörtern und 60 Geschichten, in einem Repository, in dem KI-Agenten sicher arbeiten können.', companyDetail: 'Open-Source-Web-App' },
+    next: 'setare-yek',
+  },
+  {
+    slug: 'sds',
+    href: 'case-studies/shoraka-design-system.html',
+    status: 'published',
+    tag: 'Design Systems and AI',
+    title: 'A Design System That Writes Its Own Release Notes',
+    company: 'BimeBazar',
+    companyDetail: 'Shoraka Design System',
+    cardStat: 'A token-driven system with light and dark themes, and an AI agent that compares the Figma file and drafts each release note.',
+    tags: { domain: ['Insurance', 'B2B'], skills: ['Design Systems', 'Figma Variables', 'AI Agents'] },
+    readTime: '3 min read',
+    recap: {
+      headline: 'How an AI agent I wrote keeps our design system documented',
+      bullets: [
+        'Built on Figma Variables, with light and dark themes for desktop, tablet and mobile.',
+        'The agent compares the live file with its last snapshot, flags breaking changes and drafts the note.',
+        'It asks when it does not know why something changed, and waits for my confirmation.',
+      ],
+    },
+    summary: {
+      problem: 'Design changes were written as notes above each component. Front-end developers had to check them one by one, still missed some, and design and code drifted apart.',
+      role: 'I own the Shoraka Design System end to end, and I wrote the agent.',
+      insight: 'Notes only show what someone remembered to write. Comparing the whole file shows what changed, and the agent asks me why.',
+      decision: 'The agent keeps its own snapshots, matches items by permanent ID, flags breaking changes and drafts the note. Nothing counts as released until I confirm it.',
+      results: [
+        { value: '373', label: 'design variables', how: 'In 6 collections, September 2026 export' },
+        { value: '793', label: 'components compared', how: 'Per run, down to properties inside each variant' },
+        { value: '0', label: 'false differences', how: 'Two runs on an unchanged file' },
+      ],
+      jump: { research: '#problem', solution: '#agent', impact: '#note' },
+    },
+    heroImage: { src: 'images/sds-hero.png', alt: 'Diagram: the agent compares the saved snapshot with the live Figma file, asks one question, and drafts a release note', width: 1600, height: 1000 },
+    de: { tag: 'Designsysteme und KI', title: 'Ein Designsystem, das seine Release Notes selbst schreibt', cardStat: 'Ein tokenbasiertes System mit hellem und dunklem Theme und ein KI-Agent, der die Figma-Datei vergleicht und jede Release Note entwirft.', companyDetail: 'Shoraka Design System' },
+    next: 'divar',
+  },
+  {
+    slug: 'crm',
+    href: 'case-studies/partner-crm.html',
+    status: 'published',
+    tag: 'Product Ownership · B2B',
+    title: 'From Designer to Product Manager of a Partner CRM',
+    company: 'BimeBazar',
+    companyDetail: 'Customer Management module',
+    cardStat: 'I wrote the PRD, the business rules and the launch dashboard for a CRM that insurance partners use. Launched in December 2026.',
+    tags: { domain: ['Insurance', 'B2B'], skills: ['Business Rules', 'PRD', 'Analytics'] },
+    readTime: '3 min read',
+    recap: {
+      headline: 'How I took a partner CRM from support complaints to launch as its product manager',
+      bullets: [
+        'About 15% of partner reports were about customers and their records.',
+        'I wrote the PRD and its business rules before designing the screens, and split the work into phases.',
+        'Launched in December 2026. The dashboard has a baseline; results are not in yet.',
+      ],
+    },
+    summary: {
+      problem: 'Insurance partners could not see their customers in one place. Details were scattered across orders, and partners kept their own lists outside the portal.',
+      role: 'Product manager and design lead: PRD, business rules, Jira tasks, and alignment between design, engineering and QA.',
+      insight: 'The product had no idea of “a customer”, only orders. A new page on top of that would not have fixed anything.',
+      decision: 'Rules before screens, and data before the menu: every partner should find their past customers already there on day one.',
+      results: [
+        { value: '~15%', label: 'of partner reports', how: 'Were about customers and their records. Keyword count, about six months' },
+        { value: '5', label: 'expectations to test', how: 'Each compared with a baseline from before launch' },
+        { value: 'Jan 2027', label: 'first renewal numbers', how: 'Launched December 2026, no result claimed yet' },
+      ],
+      jump: { research: '#evidence', solution: '#rules', impact: '#measuring' },
+    },
+    heroImage: { src: 'images/crm-hero.png', alt: 'Simplified drawing of a customer profile with contact details, policies and notes, using invented data', width: 1600, height: 1000 },
+    de: { tag: 'Produktverantwortung · B2B', title: 'Vom Designer zum Produktmanager eines Partner-CRM', cardStat: 'PRD, Geschäftsregeln und Launch-Dashboard für ein CRM, mit dem Versicherungspartner arbeiten. Launch im Dezember 2026.', companyDetail: 'Modul Kundenverwaltung' },
+    next: 'leitner',
+  },
   {
     slug: 'divar',
     href: 'case-studies/divar-secure-call.html',
@@ -46,7 +152,7 @@ export const caseStudies: CaseStudy[] = [
     company: 'Divar',
     companyDetail: 'Classified ads marketplace',
     cardStat: 'A feature used by 1.2 million users per week',
-    chips: ['trust & safety', 'SQL research', 'impact at scale'],
+    tags: { domain: ['Marketplace', 'Trust and Safety'], skills: ['UX Research', 'SQL', 'Piloting'] },
     readTime: '8 min read',
     recap: {
       headline: 'How a proxy-calling system cut harassment reports on Divar by 60%',
@@ -74,7 +180,7 @@ export const caseStudies: CaseStudy[] = [
     heroImage: { src: 'images/divar-secure-call-hero.png', alt: 'The secure call screen: buyers see a Divar proxy number instead of the seller’s real number', width: 860, height: 900 },
     cardImage: { src: 'images/divar-secure-call-card.png', width: 1376, height: 860 },
     de: { tag: 'Trust & Safety', title: 'Wie die Belästigungsmeldungen um 60 % sanken', cardStat: 'Eine Funktion, die 1,2 Mio. Nutzer pro Woche verwenden', companyDetail: 'Kleinanzeigen-Marktplatz', thumbValue: '▼60 %', thumbLabel: 'Belästigungsmeldungen' },
-    next: 'setare-yek',
+    next: 'morph',
     midpointBefore: 'solution',
   },
   {
@@ -86,7 +192,7 @@ export const caseStudies: CaseStudy[] = [
     company: 'Setare Aval',
     companyDetail: 'SetareYek fintech app',
     cardStat: '6%→47% bill payment share growth',
-    chips: ['fintech', 'user research', 'growth'],
+    tags: { domain: ['Fintech'], skills: ['Product Design', 'User Research', 'Usability Testing'] },
     readTime: '10 min read',
     recap: {
       headline: "How I redesigned SetareYek's bill payment to grow its payment share from 6% to 47%",
@@ -113,7 +219,7 @@ export const caseStudies: CaseStudy[] = [
     },
     heroImage: { src: 'images/setare-yek-hero.png', alt: 'Diagram: the paper habits users already had (notebook of bill codes, reminders, photocopied receipts) mapped to the saved-bill inventory, due-date sorting and shareable receipts', altDe: 'Diagramm: die Papier-Gewohnheiten der Nutzer (Notizbuch mit Rechnungscodes, Erinnerungen, kopierte Belege) und ihre digitale Entsprechung: gespeicherte Rechnungen, Sortierung nach Fälligkeit, teilbare Belege', width: 1800, height: 1350 },
     de: { tag: 'Produktdesign & Wachstum', title: 'Von 6 % auf 47 %: Wie eine kaum genutzte Funktion zum Kernangebot wurde', cardStat: 'Anteil der Rechnungszahlungen von 6 % auf 47 % gesteigert', companyDetail: 'Fintech-App SetareYek', thumbValue: '6 % → 47 %', thumbLabel: 'Anteil der Rechnungszahlungen' },
-    next: 'morph',
+    next: 'sds',
     midpointBefore: 'iter1',
   },
   {
@@ -125,12 +231,12 @@ export const caseStudies: CaseStudy[] = [
     company: 'Setare Aval',
     companyDetail: 'Open source · CC BY 4.0',
     cardStat: '9,000+ designers have copied Morph from Figma Community, still growing four years after launch.',
-    chips: ['design system', 'RTL', 'open source', 'leadership'],
+    tags: { domain: ['Open Source'], skills: ['Design Systems', 'RTL', 'Accessibility', 'Hiring'] },
     readTime: '7 min read',
     recap: {
       headline: 'How I co-led Morph, the most-adopted RTL design system on Figma Community',
       bullets: [
-        'Co-led with the UX manager and managed 3 new hires personally, interviewing 40+ candidates.',
+        'Co-led with the UX manager and managed 4 new hires personally, interviewing 40+ candidates.',
         "Built HSL-based theming before Figma had variables; the system mapped onto Figma's later abstractions cleanly.",
         '9,000+ designers globally have copied Morph; still growing four years after launch under CC BY 4.0.',
       ],
@@ -152,7 +258,7 @@ export const caseStudies: CaseStudy[] = [
     },
     heroImage: { src: 'images/morph-hero.png', alt: 'Morph Design System cover from Figma Community: version 2.0, auto layout, multi-variational components', altDe: 'Titelbild des Morph-Designsystems aus der Figma Community: Version 2.0, Auto Layout, Komponenten mit vielen Varianten', width: 1440, height: 960 },
     de: { tag: 'Designsysteme & Führung', title: 'Morph: das meistgenutzte RTL-Designsystem in der Figma Community', cardStat: 'Mehr als 9.000 Designer haben Morph aus der Figma Community übernommen.', companyDetail: 'Open Source · CC BY 4.0', thumbValue: '9.000+', thumbLabel: 'Designer nutzen Morph' },
-    next: 'divar',
+    next: 'leitner',
     midpointBefore: 'decisions',
   },
   {
@@ -164,7 +270,7 @@ export const caseStudies: CaseStudy[] = [
     company: 'Setare Aval',
     companyDetail: 'Lifecycle and referral design',
     cardStat: 'Doubled retained revenue in 6 months with lifecycle messaging and a gamified referral journey.',
-    chips: ['retention', 'growth'],
+    tags: { domain: ['Telecom', 'Fintech'], skills: ['Retention', 'Gamification', 'Lifecycle Messaging'] },
     readTime: '3 min read',
     heroImage: { src: 'images/setare-aval-interview-session.avif', alt: 'Setare Aval customer engagement interview session', width: 955, height: 1024 },
     summary: {
@@ -187,7 +293,7 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     de: { tag: 'Bindung & Wachstum', title: 'Aus Einmalkunden werden Stammkunden bei Setare Aval', cardStat: 'Wiederkehrender Umsatz in 6 Monaten verdoppelt, durch Lifecycle-Kommunikation und ein spielerisches Empfehlungsprogramm.', companyDetail: 'Lifecycle- und Empfehlungsdesign' },
-    next: 'divar',
+    next: 'leitner',
   },
   {
     slug: 'portfolio',
@@ -198,7 +304,7 @@ export const caseStudies: CaseStudy[] = [
     company: 'This portfolio',
     companyDetail: 'Research with Microsoft Clarity',
     cardStat: '21 days of visitor data showed people read one screen and leave. I redesigned the site for a 60-second reader.',
-    chips: ['analytics', 'UX research', 'redesign'],
+    tags: { domain: ['Personal Product'], skills: ['Web Analytics', 'Front-end with AI'] },
     readTime: '6 min read',
     recap: {
       headline: 'What 21 days of real visitor data taught me about my own portfolio',
@@ -239,31 +345,52 @@ export const caseStudies: CaseStudy[] = [
       jump: { research: '#measuring', solution: '#changes', impact: '#results' },
     },
     heroImage: { src: 'images/portfolio/chart-01-scroll-dropoff.png', alt: 'Chart: scroll drop-off by page. Most desktop readers leave the case studies on the first screen.', altDe: 'Diagramm: Scroll-Abbruch je Seite. Die meisten Desktop-Leser verlassen die Fallstudien auf dem ersten Bildschirm.', width: 1797, height: 1152 },
-    de: { tag: 'Produktdenken · Analyse', title: 'Mein Portfolio als Produkt gestaltet', cardStat: '21 Tage Besucherdaten zeigten: Besucher lesen einen Bildschirm und gehen. Ich habe die Website für Leser mit 60 Sekunden neu gestaltet.', companyDetail: 'Analyse mit Microsoft Clarity' },
-    next: 'divar',
+    de: { tag: 'Produktdenken · Analyse', title: 'Mein Portfolio als Produkt gestaltet', cardStat: '21 Tage Besucherdaten zeigten: Besucher lesen einen Bildschirm und gehen. Ich habe die Website für Leser mit 60 Sekunden neu gestaltet.', companyDetail: 'Analyse mit Microsoft Clarity', company: 'Dieses Portfolio' },
+    next: 'leitner',
   },
   {
-    slug: 'bimebazar',
-    href: '',
-    status: 'nda',
+    // Under NDA. This repository is public: keep numbers, summary and page text out of it.
+    // The page is encrypted with scripts/lock-case.mjs.
+    slug: 'retention',
+    href: 'case-studies/retention-analysis.html',
+    status: 'locked',
     tag: 'SQL Cohort Analysis',
-    title: 'Reversing a Cost-Cutting Decision with SQL Cohort Analysis',
+    title: 'A Retention Analysis That Changed a Leadership Decision',
     company: 'BimeBazar',
-    companyDetail: 'Analyst work, presented to leadership',
-    cardStat: '29% of customers who got a mailed policy renewed, against 25% of those who did not. Leadership reversed the decision to cut the mailing.',
-    chips: ['SQL', 'retention', 'NDA'],
-    recap: {
-      headline: 'How a cohort analysis linked mailed policies to more renewals',
-      bullets: [
-        'Company wanted to reduce costs by motivating users to skip physical receipts.',
-        'My SQL cohort analysis found that 29% of customers who got a mailed policy renewed, against 25% of those who did not.',
-        'I presented the findings to leadership, who reversed the decision.',
-      ],
-    },
-    de: { tag: 'SQL-Kohortenanalyse', title: 'Eine Sparmaßnahme mit SQL-Kohortenanalyse rückgängig gemacht', cardStat: '29 % der Kunden mit zugeschickter Police verlängerten, ohne nur 25 %. Die Geschäftsführung nahm die Entscheidung zurück, den Versand einzustellen.', companyDetail: 'Analyse, der Geschäftsführung präsentiert' },
-    next: 'divar',
+    companyDetail: '',
+    cardStat: '',
+    tags: { domain: ['Insurance'], skills: ['SQL', 'Cohort Analysis'] },
+    heroImage: { src: 'images/locked-cover.jpg', alt: '', width: 1600, height: 1000 },
+    de: { tag: 'SQL-Kohortenanalyse', title: 'Eine Analyse zur Kundenbindung, die eine Entscheidung der Geschäftsführung änderte', cardStat: '', companyDetail: '' },
+    next: 'leitner',
   },
 ];
+
+/** German labels for `tags`. A label that is the same in both languages is left out. */
+export const tagsDe: Record<string, string> = {
+  'AI Agents': 'KI-Agenten',
+  'React and Supabase': 'React und Supabase',
+  Insurance: 'Versicherung',
+  'Design Systems': 'Designsysteme',
+  'Figma Variables': 'Figma-Variablen',
+  'Business Rules': 'Geschäftsregeln',
+  Analytics: 'Analyse',
+  Marketplace: 'Marktplatz',
+  'UX Research': 'UX-Forschung',
+  Piloting: 'Pilotierung',
+  'Product Design': 'Produktdesign',
+  'User Research': 'Nutzerforschung',
+  'Usability Testing': 'Usability-Tests',
+  Accessibility: 'Barrierefreiheit',
+  Hiring: 'Recruiting',
+  Telecom: 'Mobilfunk',
+  Retention: 'Kundenbindung',
+  'Lifecycle Messaging': 'Lifecycle-Messaging',
+  'Personal Product': 'Eigenes Produkt',
+  'Web Analytics': 'Webanalyse',
+  'Front-end with AI': 'Frontend mit KI',
+  'Cohort Analysis': 'Kohortenanalyse',
+};
 
 export const bySlug = (slug: string) => {
   const cs = caseStudies.find((c) => c.slug === slug);

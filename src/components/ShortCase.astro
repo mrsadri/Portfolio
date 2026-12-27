@@ -1,0 +1,74 @@
+---
+// Page shell for the short case studies (about 3 minutes): hero, 60-second summary, outline, body, next steps.
+// Title, subtitle, numbers and image come from src/data/caseStudies.ts; the page only adds its sections.
+import Base from '../layouts/Base.astro';
+import RelatedCases from './RelatedCases.astro';
+import CaseSummary from './CaseSummary.astro';
+import CaseHeroVisual from './CaseHeroVisual.astro';
+import NextStepBar from './NextStepBar.astro';
+import { bySlug } from '../data/caseStudies';
+import { url } from '../site';
+import '../styles/case-study.css';
+
+interface Props {
+  slug: string;
+  description: string;
+  meta: { label: string; value: string }[];
+  sections: { id: string; label: string }[];
+}
+const { slug, description, meta, sections } = Astro.props;
+const cs = bySlug(slug);
+---
+<Base title={`${cs.title} | Masih Sadri`} description={description} path={cs.href} ogType="article" bodyClass="page-case-study">
+  <section class="cs-overview u-pb0">
+    <div class="container cs-hero-grid">
+      <div class="cs-hero-text">
+        <p class="eyebrow u-mb8">Case Study · {cs.tag}</p>
+        <h1 class="cs-overview-title">{cs.title}</h1>
+        <p class="cs-overview-subtitle">{cs.cardStat}</p>
+        <div class="cs-meta-grid">
+          {meta.map((m) => <div class="cs-meta-item"><div class="cs-meta-label">{m.label}</div><div class="cs-meta-value">{m.value}</div></div>)}
+        </div>
+        <slot name="hero" />
+      </div>
+      <CaseHeroVisual slug={slug} />
+    </div>
+  </section>
+
+  <CaseSummary slug={slug} />
+
+  <section class="cs-body-band">
+    <div class="container">
+      <div class="cs-layout">
+        <nav class="cs-outline" aria-label="Section outline">
+          <div class="cs-outline-title">Contents</div>
+          <ul class="cs-outline-list">
+            {sections.map((s) => <li><a href={`#${s.id}`} class="cs-outline-link">{s.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="cs-content"><slot /></div>
+      </div>
+    </div>
+  </section>
+
+  <RelatedCases slug={slug} />
+
+  <section class="lets-talk">
+    <div class="container">
+      <div class="lets-talk-inner">
+        <p class="eyebrow u-center-mb12">Let's Connect</p>
+        <h2>Want to see how this was made?</h2>
+        <p>Give me 20 minutes and I will walk you through the work, including what I would do differently.</p>
+        <div class="lets-talk-actions">
+          <a href={url('contact.html')} class="btn btn-primary" data-contact-modal>Get in Touch</a>
+          <a href={url('#section-case-studies')} class="btn btn-outlined">All Case Studies</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/case-study.js';
+    import '../scripts/zoom.js';
+  </script>
+  <NextStepBar slug={slug} />
+</Base>

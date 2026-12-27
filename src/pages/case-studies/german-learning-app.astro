@@ -1,0 +1,71 @@
+---
+import ShortCase from '../../components/ShortCase.astro';
+const APP = 'https://daf-leitner-box.vercel.app';
+const REPO = 'https://github.com/mrsadri/daf-leitner-box';
+---
+<ShortCase
+  slug="leitner"
+  description="Case study: how I designed and built an open-source German learning app with AI agents, and set up the repository so they can work in it safely."
+  meta={[
+    { label: 'Product', value: 'DaF Leitner Box, open source' },
+    { label: 'Role', value: 'Designer, builder and product owner' },
+    { label: 'Timeline', value: 'Since October 2026' },
+  ]}
+  sections={[
+    { id: 'why', label: 'Why I built it' },
+    { id: 'agents', label: 'Making the repo safe for agents' },
+    { id: 'guests', label: 'Letting people in first' },
+    { id: 'numbers', label: 'Honest numbers' },
+  ]}
+>
+  <div slot="hero" class="lets-talk-actions u-start">
+    <a href={APP} class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-track="leitner_open_app">Read a story, no sign-in</a>
+    <a href={REPO} class="btn btn-outlined" target="_blank" rel="noopener noreferrer" data-track="leitner_open_code">See the code</a>
+  </div>
+
+  <div id="why" class="cs-section">
+    <h2 class="cs-section-title">Why I built it</h2>
+    <p class="cs-section-summary">I am learning German with a class, and we all had the same problem: 3,420 words across 30 lessons, and no single place to review them. So I built one.</p>
+    <ul class="cs-bullets">
+      <li class="cs-bullet"><strong>Review:</strong> every course word on spaced repetition, with Persian and English meanings.</li>
+      <li class="cs-bullet"><strong>Read:</strong> 60 short graded stories. Tap any word to see its meaning and save it to your box.</li>
+      <li class="cs-bullet"><strong>Keep going:</strong> progress syncs across devices, and a leaderboard lets classmates compare.</li>
+    </ul>
+  </div>
+
+  <div id="agents" class="cs-section">
+    <h2 class="cs-section-title">Making the repo safe for agents</h2>
+    <p class="cs-section-summary">I built the app with AI agents. They write code quickly, and they can break things for real learners just as quickly. Most of my design work went into the limits they work inside.</p>
+    <div class="cs-key-findings">
+      <div class="cs-key-findings-header">Four layers, all in the public repository</div>
+      <ul class="cs-key-findings-list">
+        <li class="cs-key-findings-item"><strong>Written rules.</strong> <a href={`${REPO}/blob/main/CLAUDE.md`} target="_blank" rel="noopener noreferrer">One file</a> tells an agent what it must never do. The first rule: never touch the production database.</li>
+        <li class="cs-key-findings-item"><strong>A component gallery.</strong> Shared buttons, dialogs and fields live in one place, so an agent reuses them instead of drawing new ones.</li>
+        <li class="cs-key-findings-item"><strong>Tests on every pull request.</strong> Unit, database and browser tests run in CI, including tests of who can read which row.</li>
+        <li class="cs-key-findings-item"><strong>A human gate.</strong> An agent may merge and deploy only after I write one exact sentence naming the pull request.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="guests" class="cs-section">
+    <h2 class="cs-section-title">Letting people in first</h2>
+    <p class="cs-section-summary">At first, a visitor saw only a sign-in screen, in Persian. In November I turned that around.</p>
+    <ul class="cs-bullets">
+      <li class="cs-bullet">Visitors now land on Stories and can read the first story of any book, with its quiz, without an account.</li>
+      <li class="cs-bullet">Sign-in comes when it is useful: to save a word or continue the book. Guest progress moves into the new account.</li>
+      <li class="cs-bullet">New visitors get English. People who already used the app in Persian keep Persian.</li>
+    </ul>
+  </div>
+
+  <div id="numbers" class="cs-section">
+    <h2 class="cs-section-title">Honest numbers</h2>
+    <p class="cs-section-summary">The app works and people signed up. Most of them did not stay.</p>
+    <div class="cs-metrics-row">
+      <div class="cs-metric-card"><div class="cs-metric-value">35</div><div class="cs-metric-label">Registered</div><div class="cs-metric-desc">December 2026</div></div>
+      <div class="cs-metric-card"><div class="cs-metric-value">23</div><div class="cs-metric-label">Tried it</div><div class="cs-metric-desc">Reviewed at least once</div></div>
+      <div class="cs-metric-card"><div class="cs-metric-value">4</div><div class="cs-metric-label">Active</div><div class="cs-metric-desc">In the last 30 days</div></div>
+    </div>
+    <p class="cs-section-summary u-mt24">Many of these learners are close friends, so I asked them why they stopped. The answer was about who I had invited, more than about the app: they came because they know me, and they were not the people it is for.</p>
+    <p class="cs-section-summary">So these numbers do not tell me yet whether the app works for its real audience. My next steps are user research with people who are actively learning German, a round of refinement based on it, and then a release on the App Store.</p>
+  </div>
+</ShortCase>

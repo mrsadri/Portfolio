@@ -17,12 +17,12 @@
   else if (path.endsWith('contact.html')) pageType = 'contact';
   else if (path.endsWith('my-story.html')) pageType = 'my_story';
   else if (document.querySelector('.not-found')) pageType = '404';
-  tag('page_type', pageType);
-  tag('theme', document.documentElement.getAttribute('data-theme') || 'unknown');
-  if (pageType === 'case_study') {
-    const slug = path.split('/').pop().replace('.html', '');
-    tag('case_study', slug);
-  }
+  // Clarity loads only after consent, which can be long after this script ran
+  document.addEventListener('analytics-ready', () => {
+    tag('page_type', pageType);
+    tag('theme', document.documentElement.getAttribute('data-theme') || 'unknown');
+    if (pageType === 'case_study') tag('case_study', path.split('/').pop().replace('.html', ''));
+  });
 
   // Click events. An explicit data-track attribute wins; otherwise the link target decides.
   document.addEventListener('click', e => {

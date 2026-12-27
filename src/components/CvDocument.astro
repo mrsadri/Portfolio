@@ -10,6 +10,8 @@ const { lang } = Astro.props;
 const r = resumeFor(lang);
 const L = resumeLabels[lang];
 
+// Visits from the PDF carry their own tag in Clarity
+const fromCv = (u: string) => (u.startsWith(resumeFor('en').portfolio.href) ? `${u}?utm_source=cv` : u);
 const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 <!DOCTYPE html>
@@ -29,18 +31,18 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     a { color: #1f2328; text-decoration: underline; text-decoration-color: #b8b8b8; text-underline-offset: 2px; }
     strong { font-weight: 700; }
     h1 { font-size: 22pt; font-weight: 750; letter-spacing: -0.01em; line-height: 1.1; }
-    .role { color: #b0552f; font-size: 12.5pt; font-weight: 500; margin: 2px 0 6px; }
+    .role { color: #87532f; font-size: 12.5pt; font-weight: 500; margin: 2px 0 6px; }
     .contact { color: #57606a; font-size: 8.8pt; }
     .contact span + span::before { content: ' | '; color: #b8b8b8; }
     .avail { font-size: 8.8pt; margin-top: 3px; color: #57606a; }
-    .avail em { color: #b0552f; font-style: italic; }
-    h2 { font-size: 10pt; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1.4px solid #b0552f; padding-bottom: 3px; margin: 13px 0 7px; break-after: avoid; }
+    .avail em { color: #87532f; font-style: italic; }
+    h2 { font-size: 10pt; font-weight: 750; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1.4px solid #87532f; padding-bottom: 3px; margin: 13px 0 7px; break-after: avoid; }
     .summary { text-align: justify; }
     .job { margin-bottom: 9px; break-inside: avoid; }
     .job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
     .job-title { font-weight: 700; font-size: 10pt; }
     .period { font-style: italic; color: #57606a; white-space: nowrap; font-size: 9pt; }
-    .context { color: #b0552f; font-style: italic; font-size: 8.8pt; }
+    .context { color: #87532f; font-style: italic; font-size: 8.8pt; }
     .about { color: #57606a; font-style: italic; font-size: 8.6pt; margin-top: 1px; }
     ul { padding-left: 15px; margin-top: 3px; }
     li { margin-bottom: 2px; }
@@ -56,7 +58,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
       <h1>{r.name}</h1>
       <p class="role">{r.title}</p>
       <p class="contact">
-        <span><a href={`mailto:${r.email}`}>{r.email}</a></span><span><a href={r.linkedin.href}>{r.linkedin.label}</a></span><span><a href={r.portfolio.href}>{r.portfolio.label}</a></span>
+        <span><a href={`mailto:${r.email}`}>{r.email}</a></span><span><a href={r.linkedin.href}>{r.linkedin.label}</a></span><span><a href={fromCv(r.portfolio.href)}>{r.portfolio.label}</a></span>
       </p>
       <p class="contact">
         <span>{r.phone.label} ({r.phone.note})</span><span>{L.telegram}: <a href={r.telegram.href}>{r.telegram.label}</a></span>
@@ -80,11 +82,16 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
           {job.highlights.map((h) => (
             <li>
               <Fragment set:html={md(h.text)} />
-              {h.link && <> (<a href={h.link.href}>{h.link.label}</a>)</>}
+              {h.link && <> (<a href={fromCv(h.link.href)}>{h.link.label}</a>)</>}
             </li>
           ))}
         </ul>
       </div>
+    ))}
+
+    <h2>{L.projects}</h2>
+    {r.projects.map((x) => (
+      <p class="line"><strong>{x.name}</strong> <span class="muted">· {x.context} · {x.period}</span><br /><Fragment set:html={md(x.text)} /> ({x.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)})</p>
     ))}
 
     <h2>{L.teaching}</h2>
@@ -96,11 +103,6 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     <div class="skills">
       {r.skills.map((g) => <p><strong>{g.title}:</strong> {g.items.join(' · ')}</p>)}
     </div>
-
-    <h2>{L.recognition}</h2>
-    <ul>
-      {r.recognition.map((x) => <li><strong>{x.theme}:</strong> {x.text}</li>)}
-    </ul>
 
     <h2>{L.certsEdu}</h2>
     <ul>

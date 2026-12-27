@@ -128,7 +128,7 @@
 }
 
 .cs-outline-title {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -179,7 +179,7 @@
 }
 
 .cs-section-eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -299,7 +299,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -552,7 +552,8 @@
 
   /* Flowchart */
   .flowchart-wrapper { padding: 16px 8px; }
-  .flowchart-wrapper .flowchart-svg { min-width: 360px; }
+  /* Keeps the text at 12px; the wrapper scrolls sideways */
+  .flowchart-wrapper .flowchart-svg { min-width: 965px; }
 }
 
 /* ============ FLOWCHART ============ */
@@ -578,40 +579,31 @@
 }
 
 /* Nodes */
-.fc-diamond { fill: #bbf7d0; stroke: #16a34a; stroke-width: 1.5; }
-.fc-box     { fill: #ede9fe; stroke: #7c3aed; stroke-width: 1.5; }
+.fc-diamond { fill: var(--color-brand-accent); stroke: var(--color-primary); stroke-width: 1.5; }
+.fc-box     { fill: var(--color-bg); stroke: var(--color-text-secondary); stroke-width: 1.5; }
 
 /* Connectors */
-.fc-line      { stroke: #9ca3af; stroke-width: 1.5; fill: none; }
-.fc-arrowhead { fill: #9ca3af; }
+.fc-line      { stroke: var(--color-text-secondary); stroke-width: 1.5; fill: none; }
+.fc-arrowhead { fill: var(--color-text-secondary); }
 
 /* Text */
 .fc-diamond-text {
   font-family: var(--font-family);
   font-size: 9.5px;
-  fill: #14532d;
+  fill: var(--color-text-primary);
   text-anchor: middle;
 }
 .fc-box-text {
   font-family: var(--font-family);
   font-size: 10.5px;
-  fill: #4c1d95;
+  fill: var(--color-text-primary);
   text-anchor: middle;
 }
 .fc-edge-label {
   font-family: var(--font-family);
-  font-size: 11px;
-  fill: #6b7280;
+  font-size: 0.75rem;
+  fill: var(--color-text-secondary);
 }
-
-/* Dark mode */
-[data-theme="dark"] .fc-diamond { fill: #14532d; stroke: #4ade80; }
-[data-theme="dark"] .fc-box     { fill: #2e1065; stroke: #a78bfa; }
-[data-theme="dark"] .fc-line    { stroke: #6b7280; }
-[data-theme="dark"] .fc-arrowhead { fill: #6b7280; }
-[data-theme="dark"] .fc-diamond-text { fill: #bbf7d0; }
-[data-theme="dark"] .fc-box-text     { fill: #e9d5ff; }
-[data-theme="dark"] .fc-edge-label   { fill: #9ca3af; }
 
 /* ============ HERO WITH PRODUCT VISUAL ============ */
 .cs-hero-grid {
@@ -878,4 +870,188 @@ details.cs-about[open] {
 h2.cs-section-title {
   font-family: var(--font-family);
   letter-spacing: normal;
+}
+
+/* Short case studies (ShortCase.astro) */
+.lets-talk-actions.u-start { justify-content: flex-start; margin-top: 24px; }
+
+.cs-release-note {
+  margin: 16px 0;
+  padding: 20px;
+  overflow-x: auto;
+  background: var(--color-bg-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+ol.cs-steps {
+  display: block;
+  list-style: decimal;
+}
+ol.cs-steps li { margin-bottom: 8px; color: var(--color-text-secondary); font-weight: 400; }
+ol.cs-steps strong { color: var(--color-text-primary); }
+
+/* ============ LOCKED CASE STUDY (UNDER NDA) ============ */
+.cs-locked {
+  min-height: 60vh;
+}
+
+.cs-locked-inner {
+  max-width: 640px;
+}
+
+.cs-locked-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--color-link);
+  margin-bottom: 12px;
+}
+
+.cs-locked .cs-overview-title {
+  margin-bottom: 16px;
+}
+
+.cs-locked-text {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  margin: 16px 0;
+}
+
+.unlock-form {
+  margin: 24px 0 8px;
+}
+
+.unlock-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.unlock-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.unlock-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 11px 16px;
+  font: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-bg-paper);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.unlock-row input:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.unlock-row input[aria-invalid="true"] {
+  border-color: #c92a2a;
+}
+
+.unlock-status {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+}
+
+.cs-locked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ============ ENLARGE IMAGES ============ */
+.zoom-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoom-trigger:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.zoom-dialog {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(23, 21, 19, 0.88);
+}
+
+.zoom-dialog::backdrop {
+  background: none;
+}
+
+.zoom-scroll {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  padding: 72px 16px 24px;
+  cursor: zoom-out;
+}
+
+.zoom-scroll > * {
+  display: block;
+  margin: auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 96px);
+  background: var(--color-bg-paper);
+  border-radius: var(--radius-xs);
+}
+
+/* A drawing has no pixel size of its own; on a phone it stays wide enough to read and scrolls */
+.zoom-scroll > .zoom-figure {
+  flex: none;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+  padding: 16px;
+}
+
+.zoom-figure > svg {
+  display: block;
+  width: max(100vw - 64px, 965px);
+  max-width: 1200px;
+  height: auto;
+}
+
+.zoom-close {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1f1915;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
 }

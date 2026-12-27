@@ -1,0 +1,44 @@
+---
+// Free career talk for designers, shared by /mentoring.html and /de/mentoring.html. Linked from the
+// footer only, so the contact page stays about hiring. Nothing paid is offered on this site, so it
+// stays a personal site.
+import Icon from './Icon.astro';
+import { INTRO_CALL_URL } from '../site';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const text = {
+  en: {
+    eyebrow: 'For designers',
+    title: 'Free career talk',
+    desc: "I've mentored 200+ designers. Book a free 20-minute talk directly on my calendar.",
+    card: { duration: '20 min', title: 'Career talk (free)', desc: 'We talk about career paths and work experience. Pick a time on my calendar; to confirm, please donate $1 to a charity of your choice.', cta: 'Pick a time' },
+  },
+  de: {
+    eyebrow: 'Für Designerinnen und Designer',
+    title: 'Kostenloses Karrieregespräch',
+    desc: 'Ich habe über 200 Designerinnen und Designer begleitet. Buchen Sie direkt in meinem Kalender ein kostenloses 20-Minuten-Gespräch.',
+    card: { duration: '20 Min.', title: 'Karrieregespräch (kostenlos)', desc: 'Wir sprechen über Karrierewege und Berufserfahrung. Wählen Sie einen Termin in meinem Kalender; zur Bestätigung bitte 1 $ an eine gemeinnützige Organisation Ihrer Wahl spenden.', cta: 'Termin wählen' },
+  },
+}[lang];
+---
+<section class="contact-hero">
+  <div class="container">
+    <p class="eyebrow u-center-mb8">{text.eyebrow}</p>
+    <h1>{text.title}</h1>
+    <p class="contact-hero-desc">{text.desc}</p>
+  </div>
+</section>
+
+<section class="mentorship-section">
+  <div class="container">
+    <div class="mentorship-card">
+      <span class="mentorship-duration">{text.card.duration}</span>
+      <h2>{text.card.title}</h2>
+      <p>{text.card.desc}</p>
+      <a href={INTRO_CALL_URL} class="btn btn-primary u-fit" target="_blank" rel="noopener noreferrer" data-track="booking_career_talk"><Icon name="calendar-check" /> {text.card.cta}</a>
+    </div>
+  </div>
+</section>

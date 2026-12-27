@@ -1,0 +1,48 @@
+---
+// Password page of the case study that is under NDA. The readable text is not in this repository;
+// see scripts/lock-case.mjs. Until the encrypted file exists, the page only offers ways to ask for the password.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CaseTags from '../../components/CaseTags.astro';
+import { bySlug } from '../../data/caseStudies';
+import { url, EMAIL, TELEGRAM } from '../../site';
+import '../../styles/case-study.css';
+
+const cs = bySlug('retention');
+const locked = Object.values(import.meta.glob<{ default: object }>('../../data/locked/retention-analysis.json', { eager: true }))[0]?.default;
+const message = 'Hi Masih, could you send me the password for the retention analysis case study?';
+const byEmail = `mailto:${EMAIL}?subject=${encodeURIComponent('Password for the retention case study')}&body=${encodeURIComponent(message)}`;
+const byTelegram = `${TELEGRAM}?text=${encodeURIComponent(message)}`;
+---
+<Base title={`${cs.title} | Masih Sadri`} description="A case study under NDA. Ask Masih Sadri for access." path={cs.href} bodyClass="page-case-study" noindex noAnalytics>
+  <div id="locked-root">
+    <section class="cs-locked">
+      <div class="container cs-locked-inner">
+        <p class="cs-locked-label"><Icon name="lock-fill" /> Under NDA</p>
+        <h1 class="cs-overview-title">{cs.title}</h1>
+        <CaseTags slug={cs.slug} />
+        <p class="cs-locked-text">How a SQL cohort analysis on renewals led leadership to reverse a cost cut.</p>
+        {locked && (
+          <form id="unlock-form" class="unlock-form">
+            <label for="unlock-password">Password</label>
+            <div class="unlock-row">
+              <input id="unlock-password" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="unlock-status" />
+              <button type="submit" class="btn btn-primary">Open case study</button>
+            </div>
+            <p id="unlock-status" class="unlock-status" role="status"></p>
+          </form>
+        )}
+        <p class="cs-locked-text">Don't have the password? Email me or message me on Telegram and I'll send it to you.</p>
+        <div class="cs-locked-actions">
+          <a href={byEmail} class="btn btn-outlined"><Icon name="envelope" /> Ask by email</a>
+          <a href={byTelegram} target="_blank" rel="noopener noreferrer" class="btn btn-outlined"><Icon name="telegram" /> Ask on Telegram</a>
+        </div>
+        <p class="cs-locked-text"><a href={url('#section-case-studies')}>See the open case studies</a></p>
+      </div>
+    </section>
+  </div>
+  {locked && <script type="application/json" id="locked-payload" set:html={JSON.stringify(locked)} />}
+  <script>
+    import '../../scripts/unlock-case.js';
+  </script>
+</Base>
