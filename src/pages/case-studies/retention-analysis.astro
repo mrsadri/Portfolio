@@ -1,16 +1,18 @@
 ---
 // Password page of the case study that is under NDA. The readable text is not in this repository;
-// see scripts/lock-case.mjs. Until the encrypted file exists, the page only offers "Ask for access".
+// see scripts/lock-case.mjs. Until the encrypted file exists, the page only offers ways to ask for the password.
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import CaseTags from '../../components/CaseTags.astro';
 import { bySlug } from '../../data/caseStudies';
-import { url, EMAIL } from '../../site';
+import { url, EMAIL, TELEGRAM } from '../../site';
 import '../../styles/case-study.css';
 
 const cs = bySlug('retention');
 const locked = Object.values(import.meta.glob<{ default: object }>('../../data/locked/retention-analysis.json', { eager: true }))[0]?.default;
-const ask = `mailto:${EMAIL}?subject=${encodeURIComponent('Access to the retention case study')}&body=${encodeURIComponent('Hi Masih,\n\nCould you send me the password for the retention analysis case study?\n\nCompany and role:\n\nThanks,')}`;
+const message = 'Hi Masih, could you send me the password for the retention analysis case study?';
+const byEmail = `mailto:${EMAIL}?subject=${encodeURIComponent('Password for the retention case study')}&body=${encodeURIComponent(message)}`;
+const byTelegram = `${TELEGRAM}?text=${encodeURIComponent(message)}`;
 ---
 <Base title={`${cs.title} | Masih Sadri`} description="A case study under NDA. Ask Masih Sadri for access." path={cs.href} bodyClass="page-case-study" noindex noAnalytics>
   <div id="locked-root">
@@ -20,7 +22,7 @@ const ask = `mailto:${EMAIL}?subject=${encodeURIComponent('Access to the retenti
         <h1 class="cs-overview-title">{cs.title}</h1>
         <CaseTags slug={cs.slug} />
         <p class="cs-locked-text">How a SQL cohort analysis on renewals led leadership to reverse a cost cut.</p>
-        {locked ? (
+        {locked && (
           <form id="unlock-form" class="unlock-form">
             <label for="unlock-password">Password</label>
             <div class="unlock-row">
@@ -29,13 +31,13 @@ const ask = `mailto:${EMAIL}?subject=${encodeURIComponent('Access to the retenti
             </div>
             <p id="unlock-status" class="unlock-status" role="status"></p>
           </form>
-        ) : (
-          <p class="cs-locked-text">I share this one on request, and I can walk you through it in a call.</p>
         )}
+        <p class="cs-locked-text">Don't have the password? Email me or message me on Telegram and I'll send it to you.</p>
         <div class="cs-locked-actions">
-          <a href={ask} class:list={['btn', locked ? 'btn-outlined' : 'btn-primary']}><Icon name="envelope" /> Ask for access</a>
-          <a href={url('#section-case-studies')} class="btn btn-outlined">See the open case studies</a>
+          <a href={byEmail} class="btn btn-outlined"><Icon name="envelope" /> Ask by email</a>
+          <a href={byTelegram} target="_blank" rel="noopener noreferrer" class="btn btn-outlined"><Icon name="telegram" /> Ask on Telegram</a>
         </div>
+        <p class="cs-locked-text"><a href={url('#section-case-studies')}>See the open case studies</a></p>
       </div>
     </section>
   </div>

@@ -104,7 +104,7 @@ export const resume = {
     { title: 'Product', items: ['PRDs', 'Business Rules', 'Jira Backlog', 'Prioritisation', 'Stakeholder Alignment'] },
     { title: 'Accessibility', items: ['WCAG-Aware Practice', 'a11y Plugin Testing', 'Screen Reader & Tab Order', 'Contrast & HSL Theming'] },
     { title: 'Domain Depth', items: ['Trust & Safety', 'Privacy-First Design', 'Conversion Optimisation', 'Fintech', 'Marketplace', 'Insurance'] },
-    { title: 'Languages', items: ['English: C1 (IELTS 7.0 overall, 2022)', 'German: learning, B1 level, exam in February 2027', 'Persian: native'] },
+    { title: 'Languages', items: ['English: C1 (IELTS 7.0 overall, 2022)', 'German: learning, B1 level, exam in April 2027', 'Persian: native'] },
   ],
 
   recognition: [
@@ -215,7 +215,7 @@ export const resumeDe: typeof resume = {
     { title: 'Produkt', items: ['PRDs', 'Geschäftsregeln', 'Jira-Backlog', 'Priorisierung', 'Stakeholder-Abstimmung'] },
     { title: 'Barrierefreiheit', items: ['Arbeit nach WCAG', 'Tests mit a11y-Plugins', 'Screenreader & Tab-Reihenfolge', 'Kontrast & HSL-Farbthemen'] },
     { title: 'Branchen', items: ['Trust & Safety', 'Privacy by Design', 'Conversion-Optimierung', 'Fintech', 'Marktplätze', 'Versicherungen'] },
-    { title: 'Sprachen', items: ['Deutsch: im Lernen, Niveau B1, Prüfung im Februar 2027', 'Englisch: C1 (IELTS 7,0 gesamt, 2022)', 'Persisch: Muttersprache'] },
+    { title: 'Sprachen', items: ['Deutsch: im Lernen, Niveau B1, Prüfung im April 2027', 'Englisch: C1 (IELTS 7,0 gesamt, 2022)', 'Persisch: Muttersprache'] },
   ],
   recognition: [
     { theme: 'Weniger Belästigung', text: '60 % weniger als Belästigung markierte Anrufe; das Secure-Call-System nutzen jede Woche 1,2 Mio. Menschen.' },
@@ -237,8 +237,8 @@ export const resumeDe: typeof resume = {
 
 /** Section labels for the web resume and the PDF. */
 export const resumeLabels = {
-  en: { experience: 'Professional Experience', experienceShort: 'Experience', projects: 'Independent Product', teaching: 'Mentorship & Teaching', skills: 'Skills', recognition: 'Selected Recognition', certs: 'Certifications', certsEdu: 'Certifications & Education', education: 'Education', summary: 'Summary', languages: 'Languages: English C1 (IELTS 7.0 overall, 2022), German (learning, B1 level, exam in February 2027), Persian (native).', read: 'Read the', download: 'Download Resume (PDF)', downloadShort: 'Download PDF', pdf: 'Masih-Sadri-Resume.pdf', talkEyebrow: 'Open to Opportunities', talkTitle: "Let's Work Together", talkText: "Interested in bringing me onto your team? Let's discuss how I can help drive impact for your product.", talkCta: 'Get in Touch', contactHref: 'contact.html', telegram: 'Telegram' },
-  de: { experience: 'Berufserfahrung', experienceShort: 'Berufserfahrung', projects: 'Eigenes Produkt', teaching: 'Mentoring & Lehre', skills: 'Kenntnisse', recognition: 'Auszeichnungen & Anerkennung', certs: 'Zertifikate', certsEdu: 'Zertifikate & Ausbildung', education: 'Ausbildung', summary: 'Profil', languages: 'Sprachen: Deutsch (im Lernen, Niveau B1, Prüfung im Februar 2027), Englisch C1 (IELTS 7,0 gesamt, 2022), Persisch (Muttersprache).', read: 'Zur', download: 'Lebenslauf herunterladen (PDF)', downloadShort: 'PDF herunterladen', pdf: 'Masih-Sadri-Lebenslauf.pdf', talkEyebrow: 'Offen für neue Aufgaben', talkTitle: 'Sprechen wir miteinander', talkText: 'Sie suchen Verstärkung für Ihr Team? Sprechen wir darüber, wie ich Ihr Produkt voranbringen kann.', talkCta: 'Kontakt aufnehmen', contactHref: 'de/contact.html', telegram: 'Telegram' },
+  en: { experience: 'Professional Experience', experienceShort: 'Experience', projects: 'Independent Product', teaching: 'Mentorship & Teaching', skills: 'Skills', recognition: 'Selected Recognition', certs: 'Certifications', certsEdu: 'Certifications & Education', education: 'Education', summary: 'Summary', languages: 'Languages: English C1 (IELTS 7.0 overall, 2022), German (learning, B1 level, exam in April 2027), Persian (native).', read: 'Read the', download: 'Download Resume (PDF)', downloadShort: 'Download PDF', pdf: 'Masih-Sadri-Resume.pdf', talkEyebrow: 'Open to Opportunities', talkTitle: "Let's Work Together", talkText: "Interested in bringing me onto your team? Let's discuss how I can help drive impact for your product.", talkCta: 'Get in Touch', contactHref: 'contact.html', telegram: 'Telegram' },
+  de: { experience: 'Berufserfahrung', experienceShort: 'Berufserfahrung', projects: 'Eigenes Produkt', teaching: 'Mentoring & Lehre', skills: 'Kenntnisse', recognition: 'Auszeichnungen & Anerkennung', certs: 'Zertifikate', certsEdu: 'Zertifikate & Ausbildung', education: 'Ausbildung', summary: 'Profil', languages: 'Sprachen: Deutsch (im Lernen, Niveau B1, Prüfung im April 2027), Englisch C1 (IELTS 7,0 gesamt, 2022), Persisch (Muttersprache).', read: 'Zur', download: 'Lebenslauf herunterladen (PDF)', downloadShort: 'PDF herunterladen', pdf: 'Masih-Sadri-Lebenslauf.pdf', talkEyebrow: 'Offen für neue Aufgaben', talkTitle: 'Sprechen wir miteinander', talkText: 'Sie suchen Verstärkung für Ihr Team? Sprechen wir darüber, wie ich Ihr Produkt voranbringen kann.', talkCta: 'Kontakt aufnehmen', contactHref: 'de/contact.html', telegram: 'Telegram' },
 } as const;
 
 export const resumeFor = (lang: 'en' | 'de') => (lang === 'de' ? resumeDe : resume);

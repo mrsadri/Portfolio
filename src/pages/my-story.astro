@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import '../styles/my-story.css';
 ---
-<Base title="My Story | Masih Sadri" description="The person behind the work: mountaineering, wood carving, teaching 200+ designers, and the books that shape the work of Masih Sadri, Design Lead." path="my-story.html" ogType="website" bodyClass="page-story">
+<Base title="My Story | Masih Sadri" description="The person behind the work: mountaineering, wood carving, teaching 200+ designers, and what Masih Sadri, Design Lead, is reading now." path="my-story.html" ogType="website" bodyClass="page-story">
 
 
     <!-- HERO -->
@@ -51,56 +51,15 @@ import '../styles/my-story.css';
       </div>
     </section>
 
-    <!-- READING JOURNEY -->
+    <!-- NOW READING -->
     <section class="reading-section">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Learning &amp; Growth</p>
-          <h2>Design Books Guiding My Craft</h2>
-        </div>
-        <div class="books-grid">
-
-          <div class="book-card">
-            <Img src="images/books/design-of-everyday-things.jpg" alt="The Design of Everyday Things book cover" class="book-cover" loading="lazy" />
-            <div class="book-info">
-              <div class="book-label">Read in 2018 · Revisited 2024</div>
-              <div class="book-title">The Design of Everyday Things</div>
-              <div class="book-author">Don Norman</div>
-              <p class="book-summary">It reinforced my habit of prototyping error states first, which I needed for Divar's secure calling.</p>
-            </div>
-          </div>
-
-          <div class="book-card">
-            <Img src="images/books/sprint.jpg" alt="Sprint book cover" class="book-cover" loading="lazy" />
-            <div class="book-info">
-              <div class="book-label">Read in 2020</div>
-              <div class="book-title">Sprint</div>
-              <div class="book-author">Jake Knapp &amp; the GV Design Team</div>
-              <p class="book-summary">We prototyped and launched a loyalty program at Setare Aval with a 4-day version of this playbook.</p>
-            </div>
-          </div>
-
-          <div class="book-card">
-            <Img src="images/books/creative-confidence.jpg" alt="Creative Confidence book cover" class="book-cover" loading="lazy" />
-            <div class="book-info">
-              <div class="book-label">Read in 2021</div>
-              <div class="book-title">Creative Confidence</div>
-              <div class="book-author">Tom &amp; David Kelley</div>
-              <p class="book-summary">It led me to build my courses at Rahnema College around projects.</p>
-            </div>
-          </div>
-
-          <div class="book-card highlighted">
-            <Img src="images/books/ai-and-ux.jpg" alt="AI and UX book cover" class="book-cover" loading="lazy" />
-            <div class="book-info">
-              <div class="book-now-reading">📖 Now Reading</div>
-              <div class="book-label">In progress · Q4 2025</div>
-              <div class="book-title">AI and UX: Why Artificial Intelligence Needs User Experience</div>
-              <div class="book-author">Gavin Lew and Robert M. Schumacher Jr.</div>
-              <p class="book-summary">I'm reading how design methods change when a model's answer is only probably right.</p>
-            </div>
-          </div>
-
+      <div class="container now-reading">
+        <Img src="images/books/dont-make-me-think.jpg" alt="Cover of Don't Make Me Think, Revisited by Steve Krug" class="now-reading-cover" loading="lazy" />
+        <div>
+          <p class="eyebrow">Now reading</p>
+          <h2>Don't Make Me Think</h2>
+          <p class="now-reading-author">Steve Krug</p>
+          <p class="now-reading-note">This is the book I'm reading at the moment.</p>
         </div>
       </div>
     </section>

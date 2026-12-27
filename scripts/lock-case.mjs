@@ -11,7 +11,7 @@ import { resolve, relative, isAbsolute } from 'node:path';
 import { webcrypto as crypto } from 'node:crypto';
 
 const ITERATIONS = 600_000;
-const MIN_LENGTH = 12;
+const MIN_LENGTH = 10;
 const root = process.cwd();
 const source = resolve(root, process.argv[2] ?? '../portfolio-private/retention-analysis/content.html');
 const target = resolve(root, 'src/data/locked/retention-analysis.json');
@@ -20,7 +20,7 @@ const fail = (message) => { console.error(`[lock] ${message}`); process.exit(1);
 
 const password = process.env.STATICRYPT_PASSWORD;
 if (!password) fail('Set STATICRYPT_PASSWORD first.');
-// Anyone can download the ciphertext and guess offline, so a short password would not protect it.
+// The password is a light barrier: Masih gives it to anyone who asks. This only stops typos and very short ones.
 if (password.length < MIN_LENGTH) fail(`The password needs at least ${MIN_LENGTH} characters.`);
 const inside = relative(root, source);
 if (!inside.startsWith('..') && !isAbsolute(inside)) fail('Keep the readable source outside the repository.');
