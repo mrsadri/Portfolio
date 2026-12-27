@@ -14,8 +14,8 @@ export const GET: APIRoute = async ({ props }) => {
   // Diagrams and screenshots stay whole, because cropping cuts their text. Tall pictures are photos: crop them.
   const fit = width / height < 1.2 ? 'cover' : 'contain';
   const body = await sharp(await readFile(join(process.cwd(), 'src/assets', src)))
-    .flatten({ background: '#faf9f5' })
-    .resize(1200, 630, { fit, background: '#faf9f5' })
+    .flatten({ background: '#f6f1eb' })
+    .resize(1200, 630, { fit, background: '#f6f1eb' })
     .jpeg({ quality: 85 })
     .toBuffer();
   return new Response(new Uint8Array(body), { headers: { 'Content-Type': 'image/jpeg' } });

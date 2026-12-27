@@ -538,7 +538,7 @@ a.stat-card:focus-visible {
 }
 
 .cm-dialog::backdrop {
-  background: rgba(10, 8, 4, 0.55);
+  background: rgba(23, 21, 19, 0.55);
   backdrop-filter: blur(3px);
 }
 

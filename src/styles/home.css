@@ -112,7 +112,7 @@
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(168, 78, 40, 0.38);
+  box-shadow: 0 6px 18px rgba(95, 58, 34, 0.34);
   z-index: 1;
 }
 
@@ -685,7 +685,7 @@ a.hero-tag::after {
 .germany-icons img {
   width: 48px;
   height: 48px;
-  filter: drop-shadow(0 4px 8px rgba(26, 17, 8, 0.12));
+  filter: drop-shadow(0 4px 8px rgba(31, 25, 21, 0.12));
 }
 
 /* 5 featured case studies: the first one takes a full row, the other four pair up */
