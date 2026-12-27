@@ -1,9 +1,9 @@
 ---
-// Mentoring for designers, shared by /mentoring.html and /de/mentoring.html. Linked from the footer only,
-// so the contact page stays about hiring.
+// Free career talk for designers, shared by /mentoring.html and /de/mentoring.html. Linked from the
+// footer only, so the contact page stays about hiring. Nothing paid is offered on this site, so it
+// stays a personal site.
 import Icon from './Icon.astro';
-import CopyEmail from './CopyEmail.astro';
-import { EMAIL, INTRO_CALL_URL } from '../site';
+import { INTRO_CALL_URL } from '../site';
 import type { Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -12,31 +12,17 @@ const { lang } = Astro.props;
 const text = {
   en: {
     eyebrow: 'For designers',
-    title: 'Mentorship and portfolio reviews',
-    desc: "I've mentored 200+ designers. Book a free 20-minute talk directly, or email me about a 75-minute mentorship session.",
-    cards: [
-      { duration: '20 min', title: 'Career talk (free)', desc: 'We talk about career paths and work experience. Pick a time on my calendar; to confirm, please donate $1 to a charity of your choice.', cta: 'Pick a time', kind: 'book' },
-      { duration: '75 min', title: 'Design mentorship (paid)', desc: 'Weekly sessions to grow your UX/UI skills: portfolio reviews, critique and career advice. Email me with your goals and I will reply with the price and terms.', cta: 'Email to ask about price', kind: 'email' },
-    ],
-    mailSubject: 'Design mentorship (75 min)',
-    mailBody: 'Hi Masih,\n\nI am interested in 75-minute mentorship sessions.\n\nAbout me (role, experience):\nWhat I want to work on:\nMy time zone:\n\nCould you send me the price and terms?\n\nThanks,',
+    title: 'Free career talk',
+    desc: "I've mentored 200+ designers. Book a free 20-minute talk directly on my calendar.",
+    card: { duration: '20 min', title: 'Career talk (free)', desc: 'We talk about career paths and work experience. Pick a time on my calendar; to confirm, please donate $1 to a charity of your choice.', cta: 'Pick a time' },
   },
   de: {
     eyebrow: 'Für Designerinnen und Designer',
-    title: 'Mentoring und Portfolio-Reviews',
-    desc: 'Ich habe über 200 Designerinnen und Designer begleitet. Buchen Sie direkt ein kostenloses 20-Minuten-Gespräch oder schreiben Sie mir wegen einer 75-minütigen Mentoring-Sitzung.',
-    cards: [
-      { duration: '20 Min.', title: 'Karrieregespräch (kostenlos)', desc: 'Wir sprechen über Karrierewege und Berufserfahrung. Wählen Sie einen Termin in meinem Kalender; zur Bestätigung bitte 1 $ an eine gemeinnützige Organisation Ihrer Wahl spenden.', cta: 'Termin wählen', kind: 'book' },
-      { duration: '75 Min.', title: 'Design-Mentoring (kostenpflichtig)', desc: 'Wöchentliche Sitzungen für Ihre UX/UI-Fähigkeiten: Portfolio-Reviews, Feedback und Karriereberatung. Schreiben Sie mir Ihre Ziele, ich antworte mit Preis und Konditionen.', cta: 'Preis per E-Mail anfragen', kind: 'email' },
-    ],
-    mailSubject: 'Design-Mentoring (75 Min.)',
-    mailBody: 'Hallo Masih,\n\nich interessiere mich für 75-minütige Mentoring-Sitzungen.\n\nÜber mich (Rolle, Erfahrung):\nWoran ich arbeiten möchte:\nMeine Zeitzone:\n\nKönnten Sie mir Preis und Konditionen schicken?\n\nViele Grüße',
+    title: 'Kostenloses Karrieregespräch',
+    desc: 'Ich habe über 200 Designerinnen und Designer begleitet. Buchen Sie direkt in meinem Kalender ein kostenloses 20-Minuten-Gespräch.',
+    card: { duration: '20 Min.', title: 'Karrieregespräch (kostenlos)', desc: 'Wir sprechen über Karrierewege und Berufserfahrung. Wählen Sie einen Termin in meinem Kalender; zur Bestätigung bitte 1 $ an eine gemeinnützige Organisation Ihrer Wahl spenden.', cta: 'Termin wählen' },
   },
 }[lang];
-
-// 20-min talks are booked on the Google Calendar page. The paid 75-min mentorship is requested
-// by email, so Masih can reply with the price and terms.
-const mentorMail = `mailto:${EMAIL}?subject=${encodeURIComponent(text.mailSubject)}&body=${encodeURIComponent(text.mailBody)}`;
 ---
 <section class="contact-hero">
   <div class="container">
@@ -48,22 +34,11 @@ const mentorMail = `mailto:${EMAIL}?subject=${encodeURIComponent(text.mailSubjec
 
 <section class="mentorship-section">
   <div class="container">
-    <div class="mentorship-grid">
-      {text.cards.map((c) => (
-        <div class="mentorship-card">
-          <span class="mentorship-duration">{c.duration}</span>
-          <h3>{c.title}</h3>
-          <p>{c.desc}</p>
-          {c.kind === 'book' ? (
-            <a href={INTRO_CALL_URL} class="btn btn-primary u-fit" target="_blank" rel="noopener noreferrer" data-track="booking_career_talk"><Icon name="calendar-check" /> {c.cta}</a>
-          ) : (
-            <>
-              <a href={mentorMail} class="btn btn-outlined u-fit" data-track="mentorship_email"><Icon name="envelope" /> {c.cta}</a>
-              <CopyEmail lang={lang} class="mentorship-copy" />
-            </>
-          )}
-        </div>
-      ))}
+    <div class="mentorship-card">
+      <span class="mentorship-duration">{text.card.duration}</span>
+      <h2>{text.card.title}</h2>
+      <p>{text.card.desc}</p>
+      <a href={INTRO_CALL_URL} class="btn btn-primary u-fit" target="_blank" rel="noopener noreferrer" data-track="booking_career_talk"><Icon name="calendar-check" /> {text.card.cta}</a>
     </div>
   </div>
 </section>
