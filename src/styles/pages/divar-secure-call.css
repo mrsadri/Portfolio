@@ -44,7 +44,7 @@
       margin-bottom: 16px;
     }
     .finding-card .card-label {
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -83,11 +83,11 @@
       display: flex;
     }
     .bar-fill { height: 100%; border-radius: 4px; }
-    .bar-fill.blue  { background: var(--color-primary); }
-    .bar-fill.green { background: #37b24d; }
+    .bar-fill.blue  { background: var(--chart-1); }
+    .bar-fill.green { background: var(--chart-2); }
     .bar-fill.gray  { background: var(--color-text-secondary); opacity: 0.4; }
     .bar-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
-    .bar-legend span { font-size: 0.6875rem; color: var(--color-text-primary); }
+    .bar-legend span { font-size: 0.75rem; color: var(--color-text-primary); }
 
     /* ── Code block ── */
     .code-block {
@@ -122,7 +122,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       color: rgba(255, 255, 255, 0.72);
       transition: color 160ms ease;
     }
@@ -137,7 +137,7 @@
     }
     .code-block-lang {
       font-family: 'Courier New', monospace;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -148,7 +148,7 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 6px;
       color: rgba(255, 255, 255, 0.45);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-family: inherit;
       cursor: pointer;
       padding: 4px 10px;
@@ -207,7 +207,7 @@
     .sol-card.chosen {
       border: 2px solid var(--color-primary);
       background: var(--color-brand-muted);
-      box-shadow: 0 0 0 4px rgba(34, 84, 255, 0.08);
+      box-shadow: 0 0 0 4px var(--color-subtle);
     }
     .sol-card-header {
       display: flex;
@@ -216,7 +216,7 @@
       margin-bottom: 10px;
     }
     .sol-num {
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -237,7 +237,7 @@
       color: #a61e1e;
       background: rgba(201, 42, 42, 0.1);
       border: 1px solid rgba(201, 42, 42, 0.2);
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 99px;
@@ -388,7 +388,7 @@
       flex-shrink: 0;
     }
     .ui-mockup-label {
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -402,7 +402,9 @@
     }
 
     /* ── Line chart SVG theme ── */
-    .line-chart-wrap { padding: 8px 16px; }
+    .line-chart-wrap { padding: 8px 16px; overflow-x: auto; }
+    /* On a phone the drawing keeps a readable size and scrolls sideways */
+    @media (max-width: 767px) { .line-chart-wrap svg { min-width: 620px; } }
     .line-chart-wrap svg text { fill: var(--color-text-secondary); }
     .line-chart-wrap svg line { stroke: var(--color-border); }
 

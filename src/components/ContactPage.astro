@@ -1,88 +1,63 @@
 ---
 // Contact page body, shared by /contact.html and /de/contact.html.
-// Employers first (email, LinkedIn), mentorship further down.
+// For employers. Mentoring has its own page (MentoringPage.astro).
 import Icon from './Icon.astro';
 import CopyEmail from './CopyEmail.astro';
-import { url, EMAIL, LINKEDIN, TELEGRAM, GITHUB, INTRO_CALL_URL } from '../site';
+import { url, EMAIL, LINKEDIN, GITHUB, INTRO_CALL_URL } from '../site';
 import type { Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-
 const text = {
   en: {
     eyebrow: 'Contact',
     title: "Let's talk about your team",
-    desc: "I'm looking for a Senior Product Designer role in fintech, marketplace or SaaS, focused on trust, safety or conversion. Relocating to Germany; also open to Austria and the wider EU.",
+    desc: "I'm looking for a Lead Product Designer or Design Lead role. I'm also open to Senior Product Designer roles with real ownership. Relocating to Germany; also open to Austria and the wider EU.",
     hiringTitle: 'Hiring? The fastest ways to reach me',
     methods: [
-      { icon: 'envelope-fill', title: 'Email', desc: 'Best for roles and interview requests. I reply within 24–48 hours.', href: `mailto:${EMAIL}?subject=Senior%20Product%20Designer%20role`, action: EMAIL, external: false },
+      { icon: 'envelope-fill', title: 'Email', desc: 'Best for roles and interview requests. I reply within 24–48 hours.', href: `mailto:${EMAIL}?subject=Design%20Lead%20role`, action: EMAIL, external: false },
       { icon: 'linkedin', title: 'LinkedIn', desc: 'Connect or send a message.', href: LINKEDIN, action: 'View profile', external: true },
-      { icon: 'file-earmark-pdf', title: 'CV (PDF)', desc: 'One page, in English.', href: url('Masih-Sadri-Resume.pdf'), action: 'Download CV', external: false },
-      { icon: 'telegram', title: 'Telegram', desc: 'For a quick chat.', href: TELEGRAM, action: 'Message on Telegram', external: true },
+      { icon: 'file-earmark-pdf', title: 'CV (PDF)', desc: 'Two pages, in English.', href: url('Masih-Sadri-Resume.pdf'), action: 'Download CV', external: false },
     ],
     callTitle: 'Prefer a call?',
     callDesc: 'Book a 20-minute intro call on Google Meet and we can see whether there is a fit.',
     callCta: 'Book a 20-min call',
-    mentorEyebrow: 'For designers',
-    mentorTitle: 'Mentorship and portfolio reviews',
-    mentorDesc: "I've mentored 200+ designers. Book a free 20-minute talk directly, or email me about a 75-minute mentorship session.",
-    mentorCards: [
-      { duration: '20 min', title: 'Career talk (free)', desc: 'We talk about career paths and work experience. Pick a time on my calendar; to confirm, please donate $1 to a charity of your choice.', cta: 'Pick a time', kind: 'book' },
-      { duration: '75 min', title: 'Design mentorship (paid)', desc: 'Weekly sessions to grow your UX/UI skills: portfolio reviews, critique and career advice. Email me with your goals and I will reply with the price and terms.', cta: 'Email to ask about price', kind: 'email' },
-    ],
-    mentorMailSubject: 'Design mentorship (75 min)',
-    mentorMailBody: 'Hi Masih,\n\nI am interested in 75-minute mentorship sessions.\n\nAbout me (role, experience):\nWhat I want to work on:\nMy time zone:\n\nCould you send me the price and terms?\n\nThanks,',
     github: 'Code and side projects on GitHub',
   },
   de: {
     eyebrow: 'Kontakt',
     title: 'Sprechen wir über Ihr Team',
-    desc: 'Ich suche eine Stelle als Senior Product Designer in Fintech, auf Marktplätzen oder im SaaS-Bereich, mit Fokus auf Trust & Safety oder Conversion. Umzug nach Deutschland geplant; offen auch für Österreich und die EU.',
+    desc: 'Ich suche eine Stelle als Lead Product Designer oder Design Lead. Ich bin auch offen für Stellen als Senior Product Designer mit echter Verantwortung. Umzug nach Deutschland geplant; offen auch für Österreich und die EU.',
     hiringTitle: 'Sie stellen ein? So erreichen Sie mich am schnellsten',
     methods: [
-      { icon: 'envelope-fill', title: 'E-Mail', desc: 'Am besten für Stellen und Gesprächsanfragen. Antwort innerhalb von 24–48 Stunden.', href: `mailto:${EMAIL}?subject=Senior%20Product%20Designer`, action: EMAIL, external: false },
+      { icon: 'envelope-fill', title: 'E-Mail', desc: 'Am besten für Stellen und Gesprächsanfragen. Antwort innerhalb von 24–48 Stunden.', href: `mailto:${EMAIL}?subject=Design%20Lead`, action: EMAIL, external: false },
       { icon: 'linkedin', title: 'LinkedIn', desc: 'Vernetzen oder Nachricht senden.', href: LINKEDIN, action: 'Profil ansehen', external: true },
-      { icon: 'file-earmark-pdf', title: 'Lebenslauf (PDF)', desc: 'Eine Seite, auf Englisch.', href: url('Masih-Sadri-Resume.pdf'), action: 'Lebenslauf herunterladen', external: false },
-      { icon: 'telegram', title: 'Telegram', desc: 'Für eine kurze Nachricht.', href: TELEGRAM, action: 'Auf Telegram schreiben', external: true },
+      { icon: 'file-earmark-pdf', title: 'Lebenslauf (PDF)', desc: 'Zwei Seiten, auf Englisch.', href: url('Masih-Sadri-Resume.pdf'), action: 'Lebenslauf herunterladen', external: false },
     ],
     callTitle: 'Lieber ein Gespräch?',
     callDesc: 'Buchen Sie ein 20-minütiges Kennenlerngespräch per Google Meet, um zu sehen, ob es passt.',
     callCta: '20-Min.-Gespräch buchen',
-    mentorEyebrow: 'Für Designer',
-    mentorTitle: 'Mentoring und Portfolio-Reviews',
-    mentorDesc: 'Ich habe über 200 Designer begleitet. Buchen Sie direkt ein kostenloses 20-Minuten-Gespräch oder schreiben Sie mir wegen einer 75-minütigen Mentoring-Sitzung.',
-    mentorCards: [
-      { duration: '20 Min.', title: 'Karrieregespräch (kostenlos)', desc: 'Wir sprechen über Karrierewege und Berufserfahrung. Wählen Sie einen Termin in meinem Kalender; zur Bestätigung bitte 1 $ an eine gemeinnützige Organisation Ihrer Wahl spenden.', cta: 'Termin wählen', kind: 'book' },
-      { duration: '75 Min.', title: 'Design-Mentoring (kostenpflichtig)', desc: 'Wöchentliche Sitzungen für Ihre UX/UI-Fähigkeiten: Portfolio-Reviews, Feedback und Karriereberatung. Schreiben Sie mir Ihre Ziele, ich antworte mit Preis und Konditionen.', cta: 'Preis per E-Mail anfragen', kind: 'email' },
-    ],
-    mentorMailSubject: 'Design-Mentoring (75 Min.)',
-    mentorMailBody: 'Hallo Masih,\n\nich interessiere mich für 75-minütige Mentoring-Sitzungen.\n\nÜber mich (Rolle, Erfahrung):\nWoran ich arbeiten möchte:\nMeine Zeitzone:\n\nKönnten Sie mir Preis und Konditionen schicken?\n\nViele Grüße',
     github: 'Code und Nebenprojekte auf GitHub',
   },
 }[lang];
-
-// 20-min talks are booked on the Google Calendar page. The paid 75-min mentorship is requested
-// by email, so Masih can reply with the price and terms.
-const mentorMail = `mailto:${EMAIL}?subject=${encodeURIComponent(text.mentorMailSubject)}&body=${encodeURIComponent(text.mentorMailBody)}`;
 ---
 <section class="contact-hero">
   <div class="container">
-    <p class="eyebrow fade-up u-center-mb8">{text.eyebrow}</p>
-    <h1 class="fade-up delay-1">{text.title}</h1>
-    <p class="contact-hero-desc fade-up delay-2">{text.desc}</p>
+    <p class="eyebrow u-center-mb8">{text.eyebrow}</p>
+    <h1>{text.title}</h1>
+    <p class="contact-hero-desc">{text.desc}</p>
   </div>
 </section>
 
 <section class="contact-methods-section">
   <div class="container">
-    <div class="section-header fade-up">
+    <div class="section-header">
       <h2>{text.hiringTitle}</h2>
     </div>
     <div class="contact-methods-grid">
-      {text.methods.map((m, i) => (
-        <div class={`contact-method-card fade-up delay-${i}`}>
+      {text.methods.map((m) => (
+        <div class="contact-method-card">
           <div class="contact-method-icon"><Icon name={m.icon} /></div>
           <h3>{m.title}</h3>
           <p>{m.desc}</p>
@@ -93,40 +68,13 @@ const mentorMail = `mailto:${EMAIL}?subject=${encodeURIComponent(text.mentorMail
         </div>
       ))}
     </div>
-    <div class="contact-call fade-up">
+    <div class="contact-call">
       <div>
         <h3>{text.callTitle}</h3>
         <p>{text.callDesc}</p>
       </div>
       <a href={INTRO_CALL_URL} class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-track="booking_intro_call"><Icon name="calendar-check" /> {text.callCta}</a>
     </div>
-  </div>
-</section>
-
-<section class="mentorship-section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <p class="eyebrow">{text.mentorEyebrow}</p>
-      <h2>{text.mentorTitle}</h2>
-      <p>{text.mentorDesc}</p>
-    </div>
-    <div class="mentorship-grid">
-      {text.mentorCards.map((c, i) => (
-        <div class={`mentorship-card fade-up delay-${i}`}>
-          <span class="mentorship-duration">{c.duration}</span>
-          <h3>{c.title}</h3>
-          <p>{c.desc}</p>
-          {c.kind === 'book' ? (
-            <a href={INTRO_CALL_URL} class="btn btn-primary u-fit" target="_blank" rel="noopener noreferrer" data-track="booking_career_talk"><Icon name="calendar-check" /> {c.cta}</a>
-          ) : (
-            <>
-              <a href={mentorMail} class="btn btn-outlined u-fit" data-track="mentorship_email"><Icon name="envelope" /> {c.cta}</a>
-              <CopyEmail lang={lang} class="mentorship-copy" />
-            </>
-          )}
-        </div>
-      ))}
-    </div>
-    <p class="contact-github fade-up"><a href={GITHUB} target="_blank" rel="noopener noreferrer"><Icon name="github" /> {text.github}</a></p>
+    <p class="contact-github"><a href={GITHUB} target="_blank" rel="noopener noreferrer"><Icon name="github" /> {text.github}</a></p>
   </div>
 </section>

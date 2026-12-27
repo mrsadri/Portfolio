@@ -5,7 +5,7 @@ import { LEGAL } from '../../site';
 import '../../styles/legal.css';
 ---
 <Base title="Datenschutz | Masih Sadri" description="Datenschutzerklärung dieses Portfolios: Hosting bei GitHub Pages und Analyse mit Microsoft Clarity." path="de/datenschutz.html" lang="de" bodyClass="page-legal">
-  <LegalPage title="Datenschutzerklärung" updated="Stand: 28. November 2026" todo="Text prüfen lassen (z. B. mit dem e-recht24-Generator oder anwaltlich). Sorgfältiger Entwurf, keine Rechtsberatung.">
+  <LegalPage title="Datenschutzerklärung" updated="Stand: 27. Dezember 2026" todo="Text prüfen lassen (z. B. mit dem e-recht24-Generator oder anwaltlich). Sorgfältiger Entwurf, keine Rechtsberatung.">
     <h2>Verantwortlicher</h2>
     <p>{LEGAL.name}, <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>{LEGAL.address && <>, {LEGAL.address}</>}.</p>
 
@@ -15,9 +15,9 @@ import '../../styles/legal.css';
     <h2>Analyse: Microsoft Clarity</h2>
     <p>Ich nutze Microsoft Clarity (Microsoft Corporation), um zu verstehen, wie Besucher diese Website nutzen, zum Beispiel welche Seiten gelesen werden und wo das Scrollen endet, und sie so zu verbessern. Clarity erfasst Klicks, Scrollen und Mausbewegungen und erstellt Heatmaps und Sitzungsaufzeichnungen. Eingegebener Text wird maskiert.</p>
     <ul>
-      <li><strong>Ohne Ihre Einwilligung</strong> läuft Clarity ohne Cookies.</li>
-      <li><strong>Mit Ihrer Einwilligung</strong> („Akzeptieren“ im Banner) darf Clarity Cookies setzen, um wiederholte Besuche zu erkennen. Rechtsgrundlage: Ihre Einwilligung, Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.</li>
-      <li>Sie können Ihre Wahl jederzeit ändern: <button type="button" class="link-button" data-consent-reset>Cookie-Auswahl zurücksetzen</button>.</li>
+      <li>Clarity wird erst geladen, wenn Sie im Banner „Akzeptieren“ wählen. Wenn Sie ablehnen oder nichts auswählen, wird es nicht geladen und Microsoft erhält über diese Website keine Daten.</li>
+      <li>Nach Ihrer Einwilligung darf Clarity Cookies setzen, um wiederholte Besuche zu erkennen. Rechtsgrundlage: Ihre Einwilligung, Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.</li>
+      <li>Sie können Ihre Einwilligung jederzeit widerrufen. Dabei werden auch die Clarity-Cookies dieser Website gelöscht: <button type="button" class="link-button" data-consent-reset>Cookie-Auswahl zurücksetzen</button>.</li>
     </ul>
     <p>Daten können in den USA verarbeitet werden. Siehe die <a href="https://privacy.microsoft.com/de-de/privacystatement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Microsoft</a>.</p>
 
@@ -30,10 +30,4 @@ import '../../styles/legal.css';
     <h2>Ihre Rechte</h2>
     <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit sowie das Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde. Kontakt: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.</p>
   </LegalPage>
-  <script>
-    document.querySelector('[data-consent-reset]')?.addEventListener('click', () => {
-      try { localStorage.removeItem('clarity-consent'); } catch {}
-      location.reload();
-    });
-  </script>
 </Base>

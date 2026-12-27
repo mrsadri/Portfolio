@@ -2,7 +2,7 @@
 // Home page body, shared by / (English) and /de/ (German).
 import Icon from './Icon.astro';
 import Img from './Img.astro';
-import Placeholder from './Placeholder.astro';
+import CaseTags from './CaseTags.astro';
 import { home } from '../data/home';
 import { caseStudies, bySlug } from '../data/caseStudies';
 import { testimonials } from '../data/testimonials';
@@ -12,40 +12,49 @@ import { translations, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = home[lang];
+const resumeHref = url(lang === 'de' ? 'de/resume.html' : 'resume.html');
+// Each number links to its proof: a case study, or the resume (null)
 const metricSlugs = ['divar', 'morph', 'setare-yek', null] as const;
-const featured = ['divar', 'setare-yek', 'morph', 'portfolio'].map(bySlug);
-const more = ['setare-aval', 'bimebazar'].map(bySlug);
+const featured = ['leitner', 'setare-yek', 'sds', 'divar', 'morph'].map(bySlug);
+const more = ['retention', 'crm', 'setare-aval', 'portfolio'].map(bySlug);
 // German home links to the German version of a case study when one exists
 const hasDe = (href: string) => lang === 'de' && translations[href] !== undefined;
 const caseHref = (href: string) => url(hasDe(href) ? translations[href] : href);
 const caseLang = (href: string) => (lang === 'de' && hasDe(href) ? 'de' : 'en');
+// On the German page, links to English pages say so
+const enMark = (href: string) => (lang === 'de' && !hasDe(href) ? ' (EN)' : '');
 const card = (slug: string) => {
   const cs = bySlug(slug);
   return lang === 'de' && cs.de ? { ...cs, ...cs.de } : cs;
 };
 // Recap text for the modal (one source: src/data/caseStudies.ts)
-const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
+const open = caseStudies.filter((c) => c.status === 'published');
+const recaps = Object.fromEntries(open.map((c) => [c.slug, c.recap]));
 ---
 <!-- HERO -->
 <section class="hero-section">
   <div class="container">
     <div class="hero-grid">
       <div class="hero-content">
-        <p class="eyebrow hero-eyebrow fade-up">{t.eyebrow}</p>
-        <h1 class="hero-name fade-up delay-1">Masih Sadri</h1>
-        <p class="hero-title fade-up delay-2">{t.role}</p>
-        <p class="hero-subtitle fade-up delay-3">{t.subtitle}</p>
-        <div class="hero-tags fade-up delay-4">
+        <p class="eyebrow hero-eyebrow">{t.eyebrow}</p>
+        <h1 class="hero-heading">
+          <span class="hero-name">Masih Sadri</span>
+          <span class="hero-title">{t.role}</span>
+          <span class="hero-fit">{t.fit}</span>
+        </h1>
+        <p class="hero-subtitle">{t.subtitle}</p>
+        <p class="hero-subtitle">{t.context}</p>
+        <div class="hero-tags">
           {t.tags.map((tag) => (
-            <a class="hero-tag" href={url(bySlug(tag.slug).href)} data-track={`hero_tag_${tag.slug}`}>{tag.label}</a>
+            <a class="hero-tag" href={url(bySlug(tag.slug).href)} data-track={`hero_tag_${tag.slug}`}>{tag.label}{enMark(bySlug(tag.slug).href)}</a>
           ))}
         </div>
-        <div class="hero-ctas fade-up delay-5">
+        <div class="hero-ctas">
           <a href="#section-case-studies" class="btn btn-primary" data-track="hero_see_work">{t.ctaWork}</a>
-          <a href={url(lang === 'de' ? 'de/resume.html' : 'resume.html')} class="btn btn-outlined" data-track="hero_resume">{t.ctaResume}</a>
+          <a href={resumeHref} class="btn btn-outlined" data-track="hero_resume">{t.ctaResume}</a>
         </div>
       </div>
-      <div class="hero-portrait-wrap fade-in delay-2">
+      <div class="hero-portrait-wrap">
         <div class="hero-portrait-frame">
           <Img src="images/masih-sadri-profile.jpeg" alt={t.portraitAlt} class="hero-portrait" width={336} height={336} loading="eager" />
         </div>
@@ -60,19 +69,13 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
     <div class="metrics-grid">
       {t.metrics.map((m, i) => {
         const slug = metricSlugs[i];
-        return slug ? (
-          <a class={`stat-card fade-up delay-${i}`} href={url(bySlug(slug).href)} data-track={`metric_${slug}`}>
+        return (
+          <a class="stat-card" href={slug ? url(bySlug(slug).href) : resumeHref} data-track={`metric_${slug ?? 'resume'}`}>
             <div class="stat-value">{m.value}</div>
             <div class="stat-label">{m.label}</div>
             <div class="stat-desc">{m.desc}</div>
-            <span class="stat-link-hint">{t.readCase}</span>
+            <span class="stat-link-hint">{slug ? t.readCase : t.readResume}</span>
           </a>
-        ) : (
-          <div class={`stat-card fade-up delay-${i}`}>
-            <div class="stat-value">{m.value}</div>
-            <div class="stat-label">{m.label}</div>
-            <div class="stat-desc">{m.desc}</div>
-          </div>
         );
       })}
     </div>
@@ -82,7 +85,7 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
 <!-- CASE STUDIES: moved up, straight after the proof numbers -->
 <section id="section-case-studies" class="case-studies-section">
   <div class="container">
-    <div class="section-header fade-up">
+    <div class="section-header">
       <p class="eyebrow">{t.workEyebrow}</p>
       <h2>{t.workTitle}</h2>
       <p>{t.workSub}</p>
@@ -92,56 +95,47 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
       {featured.map((cs, i) => {
         const c = card(cs.slug);
         return (
-          <article class:list={['case-study-card', 'fade-up', `delay-${i}`, { featured: i === 0, 'has-thumb': !!cs.heroImage }]}>
-            {cs.heroImage ? (
+          <article class:list={['case-study-card', { featured: i === 0, 'has-thumb': !!cs.heroImage }]}>
+            {cs.heroImage && (
               <div class="cs-thumb">
-                <Img src={(cs.cardImage ?? cs.heroImage).src} alt="" width={(cs.cardImage ?? cs.heroImage).width} height={(cs.cardImage ?? cs.heroImage).height} sizes="(min-width: 1024px) 380px, 100vw" />
+                <Img src={(cs.cardImage ?? cs.heroImage).src} alt="" width={(cs.cardImage ?? cs.heroImage).width} height={(cs.cardImage ?? cs.heroImage).height} sizes="(min-width: 768px) 560px, 100vw" />
               </div>
-            ) : (
-              <>
-                <Placeholder note={`Card thumbnail for ${cs.company}: 1600×1000 px, NDA-safe. Add heroImage for "${cs.slug}" in src/data/caseStudies.ts. Until then the card shows its headline result.`} ratio="16 / 10" />
-                {cs.summary && (
-                  <div class="cs-thumb cs-thumb-stat" aria-hidden="true">
-                    <span class="cs-thumb-value">{lang === 'de' && cs.de ? cs.de.thumbValue : cs.summary.results[0].value}</span>
-                    <span class="cs-thumb-label">{lang === 'de' && cs.de ? cs.de.thumbLabel : cs.summary.results[0].label}</span>
-                  </div>
-                )}
-              </>
             )}
-            <div class="cs-tag">{c.tag}</div>
+            <CaseTags slug={cs.slug} lang={lang} />
             <h3 class="cs-title">{c.title}</h3>
             <div class="cs-platform">{cs.company} <span class="cs-platform-detail">· {c.companyDetail}</span></div>
             <p class="cs-stat">{c.cardStat}</p>
             <div class="cs-footer">
               {cs.readTime && <span class="reading-time"><Icon name="clock" /> {lang === 'de' ? cs.readTime.replace('min read', hasDe(cs.href) ? 'Min.' : 'Min. (EN)') : cs.readTime}</span>}
               <button type="button" class="btn btn-outlined btn-sm" data-recap={cs.slug}>{t.recap}</button>
-              <a href={caseHref(cs.href)} class="btn btn-primary btn-sm cs-card-link" hreflang={caseLang(cs.href)}>{t.viewCase}</a>
+              <a href={caseHref(cs.href)} class="btn btn-primary btn-sm cs-card-link" hreflang={caseLang(cs.href)}>{t.viewCase}{enMark(cs.href)}<span class="sr-only">: {c.title}</span></a>
             </div>
           </article>
         );
       })}
     </div>
 
-    <div class="more-work fade-up">
+    <div class="more-work">
       <h3 class="more-work-title">{t.moreWork}</h3>
       <ul class="more-work-list">
         {more.map((cs) => {
           const c = card(cs.slug);
           return (
             <li class="more-work-item">
-              <div>
-                <span class="more-work-tag">{c.tag} · {cs.company}</span>
-                {cs.status === 'published' ? (
-                  <a href={url(cs.href)} class="more-work-link" hreflang="en">{c.title} →</a>
-                ) : (
-                  <span class="more-work-link more-work-nda">{c.title}</span>
-                )}
-                <p class="more-work-desc">{c.cardStat}</p>
+              <div class="more-work-thumb">
+                <Img src={(cs.cardImage ?? cs.heroImage!).src} alt="" width={288} height={180} />
+                {cs.status === 'locked' && <Icon name="lock-fill" />}
               </div>
-              {cs.status === 'nda' ? (
+              <div class="more-work-body">
+                <CaseTags slug={cs.slug} lang={lang} />
+                <a href={caseHref(cs.href)} class="more-work-link cs-card-link" hreflang={caseLang(cs.href)}>{c.title}{enMark(cs.href)} →</a>
+                <p class="more-work-desc">{c.company}{c.cardStat && ` · ${c.cardStat}`}</p>
+              </div>
+              {cs.status === 'locked' ? (
                 <span class="cs-locked-badge"><Icon name="lock-fill" /> {t.nda}</span>
-              ) : null}
-              <button type="button" class="btn btn-outlined btn-sm" data-recap={cs.slug}>{t.recap}</button>
+              ) : (
+                <button type="button" class="btn btn-outlined btn-sm" data-recap={cs.slug}>{t.recap}</button>
+              )}
             </li>
           );
         })}
@@ -153,21 +147,21 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
 <!-- HOW I WORK + HIRING IN GERMANY -->
 <section class="why-hire-section">
   <div class="container">
-    <div class="section-header fade-up">
+    <div class="section-header">
       <p class="eyebrow">{t.howEyebrow}</p>
       <h2>{t.howTitle}</h2>
     </div>
     <div class="why-hire-grid">
       <div class="differentiators-grid" style="grid-template-columns: 1fr">
-        {t.how.map((h, i) => (
-          <div class={`differentiator-card fade-up delay-${i}`}>
+        {t.how.map((h) => (
+          <div class="differentiator-card">
             <h3 class="differentiator-title">{h.title}</h3>
             <p>{h.text}</p>
           </div>
         ))}
       </div>
       <aside class="why-hire-sidebar">
-        <div class="looking-for-card germany-card fade-up">
+        <div class="looking-for-card germany-card">
           <div class="germany-icons" aria-hidden="true">
             <Img src="images/thiings/pretzel.avif" alt="" width={48} height={48} />
             <Img src="images/thiings/ferris-wheel.avif" alt="" width={48} height={48} />
@@ -185,16 +179,16 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
   </div>
 </section>
 
-<!-- TESTIMONIALS: scroll-snap row, no autoplay -->
+<!-- TESTIMONIALS -->
 <section class="testimonials-section">
   <div class="container">
-    <div class="section-header fade-up">
+    <div class="section-header">
       <h2>{t.testimonialsTitle}</h2>
       <p>{t.testimonialsSub}</p>
       {t.testimonialsNote && <p class="work-note">{t.testimonialsNote}</p>}
     </div>
-    <div class="testimonial-scroller" id="testimonial-scroller" tabindex="0" aria-label={t.testimonialsTitle}>
-      {testimonials.map((q) => (
+    <div class="testimonial-grid">
+      {testimonials.filter((q) => q.home).map((q) => (
         <figure class="testimonial-card" lang="en">
           <blockquote class="testimonial-quote">{q.quote}</blockquote>
           <figcaption class="testimonial-author">
@@ -208,17 +202,13 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
         </figure>
       ))}
     </div>
-    <div class="carousel-controls">
-      <button class="carousel-btn" type="button" data-scroll="-1" aria-label={t.prev} aria-controls="testimonial-scroller"><Icon name="chevron-left" /></button>
-      <button class="carousel-btn" type="button" data-scroll="1" aria-label={t.next} aria-controls="testimonial-scroller"><Icon name="chevron-right" /></button>
-    </div>
   </div>
 </section>
 
 <!-- LET'S TALK -->
 <section id="section-contact" class="lets-talk">
   <div class="container">
-    <div class="lets-talk-inner fade-up">
+    <div class="lets-talk-inner">
       <p class="eyebrow u-center-mb12">{t.talkEyebrow}</p>
       <h2>{t.talkTitle}</h2>
       <p>{t.talkText}</p>
@@ -244,4 +234,4 @@ const recaps = Object.fromEntries(caseStudies.map((c) => [c.slug, c.recap]));
     </div>
   </div>
 </dialog>
-<script type="application/json" id="recap-data" set:html={JSON.stringify({ recaps, hrefs: Object.fromEntries(caseStudies.filter((c) => c.status === 'published').map((c) => [c.slug, url(c.href)])) })} />
+<script type="application/json" id="recap-data" set:html={JSON.stringify({ recaps, hrefs: Object.fromEntries(open.map((c) => [c.slug, caseHref(c.href)])) })} />

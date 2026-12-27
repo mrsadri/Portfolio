@@ -13,7 +13,7 @@ const L = resumeLabels[lang];
   <!-- RESUME HEADER -->
   <div class="resume-header">
     <div class="container">
-      <div class="resume-header-inner fade-up">
+      <div class="resume-header-inner">
         <h1>{r.name}</h1>
         <p class="resume-role">{r.title}</p>
         <div class="resume-contact-links">
@@ -39,8 +39,8 @@ const L = resumeLabels[lang];
     <div class="container">
       <h2 class="resume-section-title">{L.experience}</h2>
       <div class="experience-list">
-        {r.experience.map((job, i) => (
-          <div class={`experience-item fade-up delay-${i}`}>
+        {r.experience.map((job) => (
+          <div class="experience-item">
             <div class="exp-header">
               <div class="exp-company">{job.company} | {job.context}</div>
               <div class="exp-role">{job.role}</div>
@@ -56,10 +56,36 @@ const L = resumeLabels[lang];
                   <span class="exp-highlight-theme">{h.theme}:</span>
                   <span>
                     <Fragment set:html={md(h.text)} />
-                    {h.link && <> <a href={h.link.href.replace('https://mrsadri.github.io/Portfolio/', url(''))}>{L.read} {h.link.label} →</a></>}
+                    {h.link && <> <a href={h.link.href.replace('https://mrsadri.github.io/Portfolio/', url(''))}>{L.read} {h.link.label}{lang === 'de' && ' (EN)'} →</a></>}
                   </span>
                 </div>
               ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INDEPENDENT PRODUCT -->
+  <section class="resume-section">
+    <div class="container">
+      <h2 class="resume-section-title">{L.projects}</h2>
+      <div class="experience-list">
+        {r.projects.map((x) => (
+          <div class="experience-item">
+            <div class="exp-header">
+              <div class="exp-company">{x.context}</div>
+              <div class="exp-role">{x.name}</div>
+              <div class="exp-meta"><span class="exp-period">{x.period}</span></div>
+            </div>
+            <div class="exp-highlights">
+              <div class="exp-highlight">
+                <span>
+                  <Fragment set:html={md(x.text)} />
+                  {x.links.map((l) => <> <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label} →</a></>)}
+                </span>
+              </div>
             </div>
           </div>
         ))}
@@ -72,8 +98,8 @@ const L = resumeLabels[lang];
     <div class="container">
       <h2 class="resume-section-title">{L.teaching}</h2>
       <div class="experience-list">
-        {r.teaching.map((t, i) => (
-          <div class={`experience-item fade-up delay-${i}`}>
+        {r.teaching.map((t) => (
+          <div class="experience-item">
             <div class="exp-header">
               <div class="exp-company">{t.org}</div>
               <div class="exp-role">{t.role}</div>
@@ -95,7 +121,7 @@ const L = resumeLabels[lang];
   <section class="resume-section">
     <div class="container">
       <h2 class="resume-section-title">{L.skills}</h2>
-      <div class="skills-grid fade-up">
+      <div class="skills-grid">
         {r.skills.map((g) => (
           <div class="skill-category-card">
             <h3 class="skill-category-title">{g.title}</h3>
@@ -113,7 +139,7 @@ const L = resumeLabels[lang];
     <div class="container">
       <h2 class="resume-section-title">{L.recognition}</h2>
       <div class="experience-list">
-        <div class="experience-item fade-up">
+        <div class="experience-item">
           <div class="exp-highlights">
             {r.recognition.map((x) => (
               <div class="exp-highlight">
@@ -132,8 +158,8 @@ const L = resumeLabels[lang];
     <div class="container">
       <h2 class="resume-section-title">{L.certs}</h2>
       <div class="certs-list">
-        {r.certifications.map((c, i) => (
-          <div class={`cert-item fade-up delay-${i}`}>
+        {r.certifications.map((c) => (
+          <div class="cert-item">
             <div class="cert-year">{c.date}</div>
             <div class="cert-body">
               <div class="cert-name">{c.name}</div>
@@ -152,7 +178,7 @@ const L = resumeLabels[lang];
       <h2 class="resume-section-title">{L.education}</h2>
       <div class="education-list">
         {r.education.map((e) => (
-          <div class="edu-item fade-up">
+          <div class="edu-item">
             <div class="edu-period">{e.period}</div>
             <div class="edu-title">{e.title}</div>
             <div class="edu-institution">{e.institution}</div>
@@ -166,7 +192,7 @@ const L = resumeLabels[lang];
   <!-- LETS TALK -->
   <section class="lets-talk">
     <div class="container">
-      <div class="lets-talk-inner fade-up">
+      <div class="lets-talk-inner">
         <p class="eyebrow u-center-mb12">{L.talkEyebrow}</p>
         <h2>{L.talkTitle}</h2>
         <p>{L.talkText}</p>

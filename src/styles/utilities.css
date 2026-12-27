@@ -9,14 +9,13 @@
 .u-m0 { margin: 0 !important; }
 .u-mt24 { margin-top: 24px !important; }
 .u-fs-1 { font-size: 1rem !important; }
-.u-fs-tiny { font-size: 0.6rem !important; }
 .u-fit { width: fit-content !important; }
 .u-list-indent { margin-top: 8px !important; padding-left: 16px !important; }
 .u-subhead { font-size: 1.0625rem !important; margin-top: 28px !important; }
 .u-meta-xs { font-size: 0.75rem !important; color: var(--color-text-secondary) !important; }
 .u-meta-sm { font-size: 0.75rem !important; color: var(--color-text-secondary) !important; margin-bottom: 3px !important; }
 .u-caption { font-size: 0.8rem !important; color: var(--color-text-secondary) !important; text-align: center !important; margin-top: 8px !important; font-style: italic !important; }
-.u-green { color: #37b24d !important; }
+.u-green { color: var(--chart-2) !important; }
 .u-border-orange { border-left-color: #f76707 !important; }
 .u-border-red { border-left-color: #e03131 !important; }
 

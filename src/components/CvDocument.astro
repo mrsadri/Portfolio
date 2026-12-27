@@ -10,6 +10,8 @@ const { lang } = Astro.props;
 const r = resumeFor(lang);
 const L = resumeLabels[lang];
 
+// Visits from the PDF carry their own tag in Clarity
+const fromCv = (u: string) => (u.startsWith(resumeFor('en').portfolio.href) ? `${u}?utm_source=cv` : u);
 const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 <!DOCTYPE html>
@@ -56,7 +58,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
       <h1>{r.name}</h1>
       <p class="role">{r.title}</p>
       <p class="contact">
-        <span><a href={`mailto:${r.email}`}>{r.email}</a></span><span><a href={r.linkedin.href}>{r.linkedin.label}</a></span><span><a href={r.portfolio.href}>{r.portfolio.label}</a></span>
+        <span><a href={`mailto:${r.email}`}>{r.email}</a></span><span><a href={r.linkedin.href}>{r.linkedin.label}</a></span><span><a href={fromCv(r.portfolio.href)}>{r.portfolio.label}</a></span>
       </p>
       <p class="contact">
         <span>{r.phone.label} ({r.phone.note})</span><span>{L.telegram}: <a href={r.telegram.href}>{r.telegram.label}</a></span>
@@ -80,11 +82,16 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
           {job.highlights.map((h) => (
             <li>
               <Fragment set:html={md(h.text)} />
-              {h.link && <> (<a href={h.link.href}>{h.link.label}</a>)</>}
+              {h.link && <> (<a href={fromCv(h.link.href)}>{h.link.label}</a>)</>}
             </li>
           ))}
         </ul>
       </div>
+    ))}
+
+    <h2>{L.projects}</h2>
+    {r.projects.map((x) => (
+      <p class="line"><strong>{x.name}</strong> <span class="muted">· {x.context} · {x.period}</span><br /><Fragment set:html={md(x.text)} /> ({x.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)})</p>
     ))}
 
     <h2>{L.teaching}</h2>
@@ -96,11 +103,6 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     <div class="skills">
       {r.skills.map((g) => <p><strong>{g.title}:</strong> {g.items.join(' · ')}</p>)}
     </div>
-
-    <h2>{L.recognition}</h2>
-    <ul>
-      {r.recognition.map((x) => <li><strong>{x.theme}:</strong> {x.text}</li>)}
-    </ul>
 
     <h2>{L.certsEdu}</h2>
     <ul>

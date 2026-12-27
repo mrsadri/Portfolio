@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/build-cv-pdf.mjs",
     "preview": "astro preview",
+    "lock:case": "node scripts/lock-case.mjs",
     "check:todos": "grep -rn \"TODO(masih)\" src || true"
   },
   "dependencies": {

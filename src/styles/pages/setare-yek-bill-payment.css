@@ -81,12 +81,7 @@
       border-color: rgba(224, 49, 49, 0.3);
     }
     .impact-big-card.growth {
-      background: #f0fdf4;
-      border-color: #86efac;
-    }
-    [data-theme="dark"] .impact-big-card.growth {
-      background: rgba(55, 178, 77, 0.08);
-      border-color: rgba(55, 178, 77, 0.3);
+      border-color: var(--color-primary);
     }
     .impact-big-num {
       font-size: 2.5rem;
@@ -97,8 +92,6 @@
       margin-bottom: 8px;
     }
     .impact-big-card.danger .impact-big-num { color: #e03131; }
-    .impact-big-card.growth .impact-big-num { color: #1f7a33; }
-    [data-theme="dark"] .impact-big-card.growth .impact-big-num { color: #51cf66; }
     .impact-big-label { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
     .impact-big-sub   { font-size: 0.75rem; color: var(--color-text-secondary); }
 
@@ -131,7 +124,7 @@
     }
     .frustration-table th {
       text-align: left;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -171,7 +164,7 @@
     .growth-feature-card h5, .growth-feature-card .h5 { font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
     .growth-feature-card p  { font-size: 0.8375rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
     .growth-feature-label {
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;

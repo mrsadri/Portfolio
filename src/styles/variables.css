@@ -22,6 +22,10 @@
   --btn-gradient: linear-gradient(135deg, #b05530, #8f4220); /* white text >= 5:1 */
   --btn-text: #ffffff;
 
+  /* Two chart series; told apart with colour-blind vision too */
+  --chart-1: #b0552f;
+  --chart-2: #007899;
+
   --radius-xs: 8px;
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -65,4 +69,7 @@
   --color-nav-border: rgba(200, 140, 90, 0.2);
   --btn-gradient: linear-gradient(135deg, #9a4a2c, #7a3420); /* text >= 5.4:1 */
   --btn-text: #f5efe6;
+
+  --chart-1: #d9784c;
+  --chart-2: #00a0b3;
 }

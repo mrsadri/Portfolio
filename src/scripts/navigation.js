@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     openBtn?.setAttribute('aria-expanded', 'true');
     overlay?.classList.add('open');
     drawer?.classList.add('open');
+    drawer?.removeAttribute('inert');
     document.body.style.overflow = 'hidden';
     closeBtn?.focus();
   }
@@ -39,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     drawer?.classList.remove('open');
     document.body.style.overflow = '';
     openBtn?.focus();
+    drawer?.setAttribute('inert', '');
   }
 
   openBtn?.addEventListener('click', openDrawer);
@@ -52,9 +54,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Escape key closes drawer
+  // Escape closes the drawer; Tab stays inside it while it is open
   document.addEventListener('keydown', e => {
+    if (!drawerOpen) return;
     if (e.key === 'Escape') closeDrawer();
+    if (e.key !== 'Tab') return;
+    const items = [...drawer.querySelectorAll('a[href], button')];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey ? document.activeElement === first : document.activeElement === last) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  });
+
+  // The menu button disappears on wide screens, so an open drawer must close with it
+  window.addEventListener('resize', () => {
+    if (drawerOpen && openBtn && getComputedStyle(openBtn).display === 'none') closeDrawer();
   });
 
   // ——— Smooth scroll for same-page hash links ———
