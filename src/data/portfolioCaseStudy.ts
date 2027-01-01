@@ -30,14 +30,14 @@ export const timeline = {
     { when: 'Nov 7–28', title: 'Research', text: '21 days of Clarity data, plus a 5-aspect review of design, code, SEO/performance/accessibility, German readiness and analytics.' },
     { when: 'Phase 1', title: 'Trust, dead clicks, sharing', text: 'One set of numbers, clickable tags and metrics, working LinkedIn previews, contrast fixes, Clarity events.', pr: 1 },
     { when: 'Phase 2', title: 'Rebuild for the 60-second reader', text: 'Astro rebuild, 60-second summaries, sticky next step, German pages, privacy and consent, this case study.', pr: 2 },
-    { when: 'Phase 3', title: 'Confirmed facts', text: 'Languages, EU Blue Card route, 7+ years, consistent Divar numbers, CI updates.', pr: 3 },
+    { when: 'Phase 3', title: 'Confirmed facts', text: 'Languages, 7+ years, consistent Divar numbers, CI updates.', pr: 3 },
     { when: 'Phase 4', title: 'CV from the same data', text: 'The PDF CV is now printed from the website data on every deploy, so it can never contradict the site again.', pr: 4 },
   ],
   de: [
     { when: '7.–28. Nov.', title: 'Analyse', text: '21 Tage Clarity-Daten und ein Review in fünf Bereichen: Design, Code, SEO/Performance/Barrierefreiheit, Eignung für den deutschen Markt und Analytics.' },
     { when: 'Phase 1', title: 'Vertrauen, tote Klicks, Teilen', text: 'Einheitliche Zahlen, klickbare Tags und Kennzahlen, funktionierende LinkedIn-Vorschau, Kontrast-Korrekturen, Clarity-Events.', pr: 1 },
     { when: 'Phase 2', title: 'Neu gebaut für Leser mit 60 Sekunden', text: 'Neuaufbau mit Astro, 60-Sekunden-Zusammenfassungen, fester nächster Schritt, deutsche Seiten, Datenschutz und Einwilligung, diese Fallstudie.', pr: 2 },
-    { when: 'Phase 3', title: 'Bestätigte Fakten', text: 'Sprachen, Weg über die Blaue Karte EU, über 7 Jahre Erfahrung, einheitliche Divar-Zahlen, CI-Updates.', pr: 3 },
+    { when: 'Phase 3', title: 'Bestätigte Fakten', text: 'Sprachen, über 7 Jahre Erfahrung, einheitliche Divar-Zahlen, CI-Updates.', pr: 3 },
     { when: 'Phase 4', title: 'Lebenslauf aus denselben Daten', text: 'Der PDF-Lebenslauf wird bei jedem Deploy aus den Website-Daten erzeugt und kann der Website nicht mehr widersprechen.', pr: 4 },
   ],
 };

@@ -21,10 +21,10 @@ const L = resumeLabels[lang];
           <a href={url('')} class="resume-contact-link"><Icon name="globe" /> Portfolio</a>
           <a href={r.figma.href} target="_blank" rel="noopener noreferrer" class="resume-contact-link"><Icon name="vector-pen" /> {r.figma.label}</a>
           <a href={`mailto:${r.email}`} class="resume-contact-link"><Icon name="envelope" /> {r.email}</a>
-          <a href={r.phone.href} class="resume-contact-link"><Icon name="whatsapp" /> {r.phone.label} ({r.phone.note})</a>
+          <a href={r.phone.href} class="resume-contact-link"><Icon name="telephone" /> {r.phone.label}</a>
           <a href={r.telegram.href} target="_blank" rel="noopener noreferrer" class="resume-contact-link"><Icon name="telegram" /> {r.telegram.label}</a>
         </div>
-        <p class="resume-availability">{r.availability} &middot; {r.permit}</p>
+        <p class="resume-availability">{r.availability}</p>
         <p class="resume-summary" set:html={md(r.summary)} />
         <a href={url(L.pdf)} class="btn btn-primary resume-download-btn" download>
           <Icon name="download" /> {L.download}
