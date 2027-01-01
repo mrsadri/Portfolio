@@ -22,10 +22,9 @@ export const resume = {
   linkedin: { label: 'linkedin.com/in/msadri', href: 'https://www.linkedin.com/in/msadri/' },
   portfolio: { label: 'mrsadri.github.io/Portfolio', href: SITE },
   figma: { label: 'Figma Community', href: 'https://www.figma.com/@msadri' },
-  phone: { label: '+98 912 565 4675', href: 'tel:+989125654675', note: 'WhatsApp' },
+  phone: { label: '+49 1575 5993544', href: 'tel:+4915755993544' },
   telegram: { label: '@masihsadri', href: 'https://t.me/masihsadri' },
-  availability: 'Relocating to Germany · also open to Austria, the EU and the UK · 4 weeks notice',
-  permit: 'EU Blue Card route. My degree is listed as equivalent in anabin. I need a job offer.',
+  availability: 'Open to roles in Germany, Austria, the EU and the UK · 4 weeks notice',
   summary:
     'Design lead with **7+ years** shipping to real users at regional consumer scale: **53M+ annual users** at a classifieds platform and 2.8M+ installs in fintech, across B2C, B2B and B2B2C. I lead a design team, own a product area as its PM, and do my own **product analytics in SQL**. I came into design from iOS development and project management, so I run delivery with engineering myself. Co-led Morph, an open-source design system used by **9K+ designers**.',
 
@@ -139,9 +138,7 @@ export function md(text: string): string {
 export const resumeDe: typeof resume = {
   ...resume,
   title: 'Design Lead',
-  phone: { ...resume.phone, note: 'WhatsApp' },
-  availability: 'Umzug nach Deutschland geplant · auch offen für Österreich, die übrige EU und Großbritannien · Kündigungsfrist 4 Wochen',
-  permit: 'Blaue Karte EU. Mein Abschluss ist laut anabin gleichwertig. Voraussetzung ist ein Jobangebot.',
+  availability: 'Offen für Stellen in Deutschland, Österreich, der übrigen EU und Großbritannien · Kündigungsfrist 4 Wochen',
   summary:
     'Design Lead mit **über 7 Jahren** Erfahrung mit Produkten großer Reichweite: **über 53 Mio. Nutzer pro Jahr** auf einer Kleinanzeigen-Plattform und 2,8 Mio. Installationen im Fintech, in B2C, B2B und B2B2C. Ich führe ein Designteam, verantworte einen Produktbereich als PM und mache meine **Produktanalysen in SQL** selbst. Mein Weg ins Design führte über iOS-Entwicklung und Projektmanagement. Mitverantwortlich für das Open-Source-Designsystem Morph, mit **über 9.000 Übernahmen**.',
   experience: [

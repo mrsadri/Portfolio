@@ -49,8 +49,7 @@ export const home = {
     germanyTitle: 'Hiring in Germany?',
     germanyItems: [
       { label: 'Roles', value: 'Design Lead, Lead Product Designer, Senior Product Designer' },
-      { label: 'Location', value: 'Relocating to Germany; also open to Austria and the wider EU' },
-      { label: 'Work permit', value: 'EU Blue Card route. My degree is listed as equivalent in anabin. I need a job offer.' },
+      { label: 'Open to', value: 'Germany, Austria and the wider EU' },
       { label: 'Languages', value: 'English C1 (IELTS 7.0 overall, 2022) · German: learning, B1 level, exam in April 2027 · Persian (native)' },
       { label: 'Experience', value: '7+ years in fintech, marketplaces and insurance, B2C and B2B' },
       { label: 'Notice period', value: '4 weeks' },
@@ -115,8 +114,7 @@ export const home = {
     germanyTitle: 'Sie stellen in Deutschland ein?',
     germanyItems: [
       { label: 'Rollen', value: 'Design Lead, Lead Product Designer, Senior Product Designer' },
-      { label: 'Standort', value: 'Umzug nach Deutschland geplant; auch offen für Österreich und die übrige EU' },
-      { label: 'Arbeitserlaubnis', value: 'Blaue Karte EU. Mein Abschluss ist laut anabin gleichwertig. Voraussetzung ist ein Jobangebot.' },
+      { label: 'Offen für', value: 'Deutschland, Österreich und die übrige EU' },
       { label: 'Sprachen', value: 'Deutsch: im Lernen, Niveau B1, Prüfung im April 2027 · Englisch C1 (IELTS 7,0 gesamt, 2022) · Persisch (Muttersprache)' },
       { label: 'Erfahrung', value: 'Über 7 Jahre in Fintech, Marktplätzen und Versicherungen, B2C und B2B' },
       { label: 'Kündigungsfrist', value: '4 Wochen' },
